@@ -935,7 +935,7 @@ local function tryOn(item, targetCharacter)
         newHead.Massless = true
         newHead.Color = originalHeadColor
         newHead:SetAttribute("CatalogId", tonumber(item.Id) or item.Id)
-        newHead:SetAttribute("DisplayName", tostring(item.Name or "رأس متحرك"))
+        newHead:SetAttribute("DisplayName", tostring(item.Name or "Dynamic Head"))
         newHead:SetAttribute("DynamicHeadBundleId", bundleId)
         local oldNeck = character:FindFirstChild("Neck", true)
         local torsoAttachment = torso:FindFirstChild("NeckRigAttachment")
@@ -3092,7 +3092,7 @@ local function addDynamicHeadCard(item)
     label.Text = tostring(item.Name or "رأس متحرك")
     label.Parent = card
     card.MouseButton1Click:Connect(function()
-        tryOn({Id=assetId, BundleId=tonumber(item.BundleId), Name=tostring(item.Name or "رأس متحرك"), AssetType="DynamicHead"})
+        tryOn({Id=assetId, BundleId=tonumber(item.BundleId), Name=tostring(item.Name or "Dynamic Head"), AssetType="DynamicHead"})
     end)
 end
 
