@@ -1,3 +1,4 @@
+local __RobCatalogStartupOk, __RobCatalogStartupError = xpcall(function()
 -- Made by ban_thid
 -- Are you here to steal this?
 
@@ -5332,3 +5333,47 @@ UserInputService.InputChanged:Connect(function(input)
 		updateMin(input)
 	end
 end)
+
+end, function(err)
+    local message = tostring(err)
+    if debug and debug.traceback then
+        local ok, trace = pcall(debug.traceback, message, 2)
+        if ok and trace then return trace end
+    end
+    return message
+end)
+
+if not __RobCatalogStartupOk then
+    warn("[Rob Catalog] Startup error: " .. tostring(__RobCatalogStartupError))
+    pcall(function()
+        local localPlayer = game:GetService("Players").LocalPlayer
+        local playerGui = localPlayer:WaitForChild("PlayerGui")
+        local oldError = playerGui:FindFirstChild("RobCatalogStartupError")
+        if oldError then oldError:Destroy() end
+        local errorGui = Instance.new("ScreenGui")
+        errorGui.Name = "RobCatalogStartupError"
+        errorGui.ResetOnSpawn = false
+        errorGui.DisplayOrder = 999
+        errorGui.Parent = playerGui
+        local panel = Instance.new("Frame")
+        panel.AnchorPoint = Vector2.new(0.5, 0.5)
+        panel.Position = UDim2.fromScale(0.5, 0.5)
+        panel.Size = UDim2.new(0.92, 0, 0.55, 0)
+        panel.BackgroundColor3 = Color3.fromRGB(35, 20, 28)
+        panel.BorderSizePixel = 0
+        panel.Parent = errorGui
+        Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 12)
+        local label = Instance.new("TextLabel")
+        label.Size = UDim2.new(1, -24, 1, -24)
+        label.Position = UDim2.new(0, 12, 0, 12)
+        label.BackgroundTransparency = 1
+        label.Font = Enum.Font.Code
+        label.TextSize = 13
+        label.TextColor3 = Color3.fromRGB(255, 225, 230)
+        label.TextWrapped = true
+        label.TextXAlignment = Enum.TextXAlignment.Left
+        label.TextYAlignment = Enum.TextYAlignment.Top
+        label.Text = "توقف السكربت أثناء التشغيل. أرسل هذه الرسالة للمساعدة:\n\n" .. tostring(__RobCatalogStartupError)
+        label.Parent = panel
+    end)
+end
