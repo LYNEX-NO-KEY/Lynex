@@ -1,4 +1,3 @@
-local __RobCatalogStartupOk, __RobCatalogStartupError = xpcall(function()
 -- Made by ban_thid
 -- Are you here to steal this?
 
@@ -86,64 +85,36 @@ gui.Parent = player.PlayerGui
 
 local frame = Instance.new("Frame")
 frame.Size = UDim2.new(0, 580, 0, 340)
-frame.Position = UDim2.new(0.5, 0, 0.5, 0)
-frame.AnchorPoint = Vector2.new(0.5, 0.5)
-frame.BackgroundColor3 = Color3.fromRGB(18, 28, 46)
+frame.Position = UDim2.new(0.5, -290, 0.5, -170)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 frame.BorderSizePixel = 0
 frame.Active = true
 frame.Visible = true
 frame.Parent = gui
-local SPECIAL_TAB_ACTIVE = false
 local DEFAULT_FRAME_SIZE = UDim2.new(0, 580, 0, 340)
-local mobileScale = Instance.new("UIScale")
-mobileScale.Parent = frame
-local function updateMobileScale()
-    local camera = workspace.CurrentCamera
-    if not camera then return end
-    local viewport = camera.ViewportSize
-    mobileScale.Scale = math.max(0.42, math.min(1, (viewport.X - 20) / 580, (viewport.Y - 24) / 340))
-end
-updateMobileScale()
-if workspace.CurrentCamera then
-    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateMobileScale)
-end
-local function addModalFit(modal, baseWidth, baseHeight)
-    local scale = Instance.new("UIScale")
-    scale.Parent = modal
-    local function refresh()
-        if not modal.Parent then return end
-        local camera = workspace.CurrentCamera
-        if not camera then return end
-        local viewport = camera.ViewportSize
-        scale.Scale = math.min(1, (viewport.X - 20) / baseWidth, (viewport.Y - 24) / baseHeight)
-    end
-    refresh()
-    local camera = workspace.CurrentCamera
-    if camera then camera:GetPropertyChangedSignal("ViewportSize"):Connect(refresh) end
-end
+local SPECIAL_TAB_ACTIVE = false
 
 local corner = Instance.new("UICorner", frame)
-corner.CornerRadius = UDim.new(0, 14)
+corner.CornerRadius = UDim.new(0, 8)
 
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 44)
 title.Position = UDim2.new(0, 0, 0, 0)
-title.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
-title.Text = "صانع الأفاتار من كتالوج روب"
+title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+title.Text = "Rob's Catalog Avatar Creator"
 title.Font = Enum.Font.GothamBold
 title.TextSize = 20
-title.TextXAlignment = Enum.TextXAlignment.Center
 title.TextColor3 = Color3.fromRGB(255, 255, 255)
 title.Parent = frame
 
 local titleCorner = Instance.new("UICorner", title)
-titleCorner.CornerRadius = UDim.new(0, 14)
+titleCorner.CornerRadius = UDim.new(0, 8)
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.Text = "X"
 closeBtn.Size = UDim2.new(0, 54, 1, 0)
 closeBtn.Position = UDim2.new(1, -54, 0, 0)
-closeBtn.BackgroundColor3 = Color3.fromRGB(34,49,72)
+closeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
 closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 closeBtn.Font = Enum.Font.GothamBold
 closeBtn.TextSize = 20
@@ -155,11 +126,11 @@ closeCorner.CornerRadius = UDim.new(0, 6)
 local searchBar = Instance.new("TextBox")
 searchBar.Size = UDim2.new(0.55,0,0,30)
 searchBar.Position = UDim2.new(0.15, 0, 0, 50)
-searchBar.PlaceholderText = "ابحث في عناصر الكتالوج..."
+searchBar.PlaceholderText = "Search catalog items..."
 searchBar.Text = ""
 searchBar.Visible = false
 searchBar.TextColor3 = Color3.fromRGB(255, 255, 255)
-searchBar.BackgroundColor3 = Color3.fromRGB(34,49,72)
+searchBar.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
 searchBar.Font = Enum.Font.Gotham
 searchBar.TextSize = 14
 searchBar.Parent = frame
@@ -172,7 +143,7 @@ clearSearchBtn.Text = "✖"
 clearSearchBtn.Visible = false
 clearSearchBtn.Size = UDim2.new(0, 30, 0, 30)
 clearSearchBtn.Position = UDim2.new(0.70, 4, 0, 50)
-clearSearchBtn.BackgroundColor3 = Color3.fromRGB(34,49,72)
+clearSearchBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
 clearSearchBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 clearSearchBtn.Font = Enum.Font.GothamBold
 clearSearchBtn.TextSize = 16
@@ -189,7 +160,7 @@ local function makeDedicatedSearchBox(name, placeholder)
     box.PlaceholderText = placeholder
     box.Text = ""
     box.TextColor3 = Color3.fromRGB(255, 255, 255)
-    box.BackgroundColor3 = Color3.fromRGB(34,49,72)
+    box.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
     box.Font = Enum.Font.Gotham
     box.TextSize = 14
     box.Visible = false
@@ -200,7 +171,7 @@ local function makeDedicatedSearchBox(name, placeholder)
     clear.Text = "✖"
     clear.Size = UDim2.new(0, 30, 0, 30)
     clear.Position = UDim2.new(0.70, 4, 0, 50)
-    clear.BackgroundColor3 = Color3.fromRGB(34,49,72)
+    clear.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
     clear.TextColor3 = Color3.fromRGB(255, 255, 255)
     clear.Font = Enum.Font.GothamBold
     clear.TextSize = 16
@@ -211,10 +182,10 @@ local function makeDedicatedSearchBox(name, placeholder)
     return box, clear
 end
 
-local bodyBundleSearchBar, bodyBundleClearSearchBtn = makeDedicatedSearchBox("BodyBundleSearchBox", "ابحث عن حزم الجسم...")
-local dynamicHeadSearchBar, dynamicHeadClearSearchBtn = makeDedicatedSearchBox("DynamicHeadSearchBox", "ابحث عن الرؤوس المتحركة...")
-local layeredClothingSearchBar, layeredClothingClearSearchBtn = makeDedicatedSearchBox("LayeredClothingSearchBox", "ابحث عن الملابس متعددة الطبقات...")
-local catalogSearchBar, catalogClearSearchBtn = makeDedicatedSearchBox("CatalogSearchBox", "ابحث في عناصر الكتالوج...")
+local bodyBundleSearchBar, bodyBundleClearSearchBtn = makeDedicatedSearchBox("BodyBundleSearchBox", "Search body bundles...")
+local dynamicHeadSearchBar, dynamicHeadClearSearchBtn = makeDedicatedSearchBox("DynamicHeadSearchBox", "Search dynamic heads...")
+local layeredClothingSearchBar, layeredClothingClearSearchBtn = makeDedicatedSearchBox("LayeredClothingSearchBox", "Search layered clothing...")
+local catalogSearchBar, catalogClearSearchBtn = makeDedicatedSearchBox("CatalogSearchBox", "Search catalog items...")
 
 local scroll = Instance.new("ScrollingFrame")
 scroll.Size = UDim2.new(0.72,0,1,-132)
@@ -240,7 +211,7 @@ welcomeUI.title.Name = "WelcomeTitle"
 welcomeUI.title.Size = UDim2.new(1, -24, 0, 64)
 welcomeUI.title.Position = UDim2.new(0, 12, 0.5, -48)
 welcomeUI.title.BackgroundTransparency = 1
-welcomeUI.title.Text = "مرحباً بك في صانع الأفاتار من كتالوج روب"
+welcomeUI.title.Text = "Welcome to Rob's Catalog Avatar Creator! (Inspired by Catalog Avatar Creator)"
 welcomeUI.title.TextColor3 = Color3.new(1, 1, 1)
 welcomeUI.title.Font = Enum.Font.GothamBold
 welcomeUI.title.TextSize = 19
@@ -254,7 +225,7 @@ welcomeUI.subtitle.Name = "WelcomeSubtitle"
 welcomeUI.subtitle.Size = UDim2.new(1, -24, 0, 32)
 welcomeUI.subtitle.Position = UDim2.new(0, 12, 0.5, 20)
 welcomeUI.subtitle.BackgroundTransparency = 1
-welcomeUI.subtitle.Text = "اختر قسماً لتخصيص أفاتارك"
+welcomeUI.subtitle.Text = "Select a tab to customize your Avatar"
 welcomeUI.subtitle.TextColor3 = Color3.fromRGB(195, 195, 195)
 welcomeUI.subtitle.Font = Enum.Font.Gotham
 welcomeUI.subtitle.TextSize = 15
@@ -287,7 +258,7 @@ emptyText.Size = UDim2.new(1, -12, 0, 66)
 emptyText.AnchorPoint = Vector2.new(0.5, 0)
 emptyText.Position = UDim2.new(0.5, 0, 0, 148)
 emptyText.BackgroundTransparency = 1
-emptyText.Text = "لم يتم العثور على إكسسوار"
+emptyText.Text = "Couldn't find accessory"
 emptyText.TextWrapped = true
 emptyText.TextColor3 = Color3.new(1, 1, 1)
 emptyText.Font = Enum.Font.GothamBold
@@ -300,7 +271,7 @@ emptyText.Parent = emptyState
 local wearingFrame = Instance.new("Frame")
 wearingFrame.Size = UDim2.new(0.24,0,1,-132)
 wearingFrame.Position = UDim2.new(0.01,0,0,128)
-wearingFrame.BackgroundColor3 = Color3.fromRGB(25,37,58)
+wearingFrame.BackgroundColor3 = Color3.fromRGB(35,35,35)
 wearingFrame.Parent = frame
 wearingFrame.ClipsDescendants = true
 Instance.new("UICorner",wearingFrame)
@@ -328,9 +299,9 @@ for _, typeName in ipairs(layeredClothingTypeNames) do
 end
 local function makeLayeredCategoryItems()
     local labels = {
-        JacketAccessory="سترات", SweaterAccessory="كنزات", PantsAccessory="سراويل",
-        ShortsAccessory="شورت", DressSkirtAccessory="فساتين/تنانير",
-        TShirtAccessory="قمصان قصيرة الأكمام", ShirtAccessory="قمصان"
+        JacketAccessory="Jackets", SweaterAccessory="Sweaters", PantsAccessory="Pants",
+        ShortsAccessory="Shorts", DressSkirtAccessory="Dress/Skirts",
+        TShirtAccessory="T-Shirts", ShirtAccessory="Shirts"
     }
     local widths = {JacketAccessory=90, SweaterAccessory=95, PantsAccessory=80,
         ShortsAccessory=85, DressSkirtAccessory=115, TShirtAccessory=95, ShirtAccessory=80}
@@ -374,7 +345,7 @@ local function updateSearchControls()
     for _, box in ipairs(boxes) do box.Visible = box == activeBox end
     for _, clear in ipairs(clears) do clear.Visible = clear == activeClear end
     if activeBox then
-        activeBox.PlaceholderText = currentIsLayeredClothingTab and "ابحث عن الملابس متعددة الطبقات..." or (currentAssetType == "Anim Packs" and "ابحث عن حزم الحركات..." or (currentAssetType == "Body Bundles" and "ابحث عن حزم الجسم..." or (currentAssetType == Enum.AvatarAssetType.DynamicHead and "ابحث عن الرؤوس المتحركة..." or "ابحث في عناصر الكتالوج...")))
+        activeBox.PlaceholderText = currentIsLayeredClothingTab and "Search layered clothing..." or (currentAssetType == "Anim Packs" and "Search animation packs..." or (currentAssetType == "Body Bundles" and "Search body bundles..." or (currentAssetType == Enum.AvatarAssetType.DynamicHead and "Search dynamic heads..." or "Search catalog items...")))
         activeBox.ZIndex = 20
         activeBox.Position = UDim2.new(0.15, 0, 0, 50)
         activeBox.Size = UDim2.new(0.55, 0, 0, 30)
@@ -395,11 +366,11 @@ local function isSearchableCatalogTab(assetType)
 end
 
 local function getSearchPlaceholder(assetType)
-    if assetType == "Anim Packs" then return "ابحث عن حزم الحركات..." end
-    if currentIsLayeredClothingTab then return "ابحث عن الملابس متعددة الطبقات..." end
-    if assetType == "Body Bundles" then return "ابحث عن حزم الجسم..." end
-    if assetType == Enum.AvatarAssetType.DynamicHead then return "ابحث عن الرؤوس المتحركة..." end
-    return "ابحث في عناصر الكتالوج..."
+    if assetType == "Anim Packs" then return "Search animation packs..." end
+    if currentIsLayeredClothingTab then return "Search layered clothing..." end
+    if assetType == "Body Bundles" then return "Search body bundles..." end
+    if assetType == Enum.AvatarAssetType.DynamicHead then return "Search dynamic heads..." end
+    return "Search catalog items..."
 end
 
 local function setSpecialTabLayout(enabled)
@@ -420,7 +391,7 @@ local function setSpecialTabLayout(enabled)
         scroll.AutomaticCanvasSize = Enum.AutomaticSize.None
     else
         frame.Size = DEFAULT_FRAME_SIZE
-        frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+        frame.Position = UDim2.new(0.5, -290, 0.5, -170)
         updateSearchControls()
         searchBar.Position = UDim2.new(0.15, 0, 0, 50)
         searchBar.Size = UDim2.new(0.55, 0, 0, 30)
@@ -470,7 +441,7 @@ local wearingTitle = Instance.new("TextLabel")
 wearingTitle.Size = UDim2.new(1,0,0,24)
 wearingTitle.Position = UDim2.new(0,0,0,126)
 wearingTitle.BackgroundTransparency = 1
-wearingTitle.Text = "العناصر المرتداة"
+wearingTitle.Text = "Wearing"
 wearingTitle.Font = Enum.Font.GothamBold
 wearingTitle.TextSize = 16
 wearingTitle.TextColor3 = Color3.new(1,1,1)
@@ -573,10 +544,9 @@ wearingLayout.Parent = wearingScroll
 local bundleFrame = Instance.new("Frame")
 bundleFrame.Size = UDim2.new(0,250,0,300)
 bundleFrame.Position = UDim2.new(.5,-125,.5,-150)
-bundleFrame.BackgroundColor3 = Color3.fromRGB(25,37,58)
+bundleFrame.BackgroundColor3 = Color3.fromRGB(35,35,35)
 bundleFrame.Visible = false
 bundleFrame.Parent = gui
-addModalFit(bundleFrame, 250, 300)
 Instance.new("UICorner",bundleFrame)
 
 local bundleClose = Instance.new("TextButton")
@@ -658,7 +628,7 @@ local rgbBox = Instance.new("TextBox")
 rgbBox.Size = UDim2.new(1,0,0,30)
 rgbBox.Position = UDim2.new(0,0,1,-30)
 rgbBox.PlaceholderText = "255,255,255"
-rgbBox.BackgroundColor3 = Color3.fromRGB(34,49,72)
+rgbBox.BackgroundColor3 = Color3.fromRGB(45,45,45)
 rgbBox.TextColor3 = Color3.new(1,1,1)
 rgbBox.Font = Enum.Font.Gotham
 rgbBox.TextSize = 16
@@ -704,7 +674,7 @@ local BodyColors = {
 	Color3.fromRGB(0,255,0),
 	Color3.fromRGB(0,255,128),
 	Color3.fromRGB(0,255,255),
-	Color3.fromRGB(38,184,166),
+	Color3.fromRGB(0,170,255),
 	Color3.fromRGB(0,0,255),
 	Color3.fromRGB(128,0,255),
 	Color3.fromRGB(255,0,255),
@@ -1179,7 +1149,7 @@ updateWearing = function()
 
 		local row = Instance.new("Frame")
 		row.Size = UDim2.new(1,-5,0,32)
-		row.BackgroundColor3 = Color3.fromRGB(34,49,72)
+		row.BackgroundColor3 = Color3.fromRGB(45,45,45)
 		row.Parent = wearingScroll
 
 		Instance.new("UICorner",row)
@@ -1195,7 +1165,7 @@ updateWearing = function()
 		local remove = Instance.new("TextButton")
 		remove.Size = UDim2.new(.35,-5,.8,0)
 		remove.Position = UDim2.new(.65,2,.1,0)
-		remove.Text = "إزالة"
+		remove.Text = "Take Off"
 		remove.Font = Enum.Font.GothamBold
 		remove.TextScaled = true
 		remove.BackgroundColor3 = Color3.fromRGB(170,60,60)
@@ -1733,7 +1703,7 @@ local function openBundle(folder)
 
 		local button = Instance.new("TextButton")
 		button.Size = UDim2.new(1,-5,0,35)
-		button.BackgroundColor3 = Color3.fromRGB(34,49,72)
+		button.BackgroundColor3 = Color3.fromRGB(45,45,45)
 		button.TextColor3 = Color3.new(1,1,1)
 		button.Font = Enum.Font.GothamBold
 		button.TextSize = 16
@@ -1883,7 +1853,7 @@ local function addItem(item)
     end
 	local button = Instance.new("ImageButton")
 	button.Size = UDim2.new(0,100,0,120)
-	button.BackgroundColor3 = Color3.fromRGB(34,49,72)
+	button.BackgroundColor3 = Color3.fromRGB(45,45,45)
 	button.Parent = scroll
 	local imgCorner = Instance.new("UICorner", button)
 	imgCorner.CornerRadius = UDim.new(0,8)
@@ -2033,11 +2003,11 @@ local function addItem(item)
 		tryBtn = Instance.new("TextButton")
 		tryBtn.Size = UDim2.new(1,0,0,25)
 		tryBtn.Position = UDim2.new(0,0,0,95)
-		tryBtn.BackgroundColor3 = Color3.fromRGB(38,184,166)
+		tryBtn.BackgroundColor3 = Color3.fromRGB(0,170,255)
 		tryBtn.TextColor3 = Color3.new(1,1,1)
 		tryBtn.Font = Enum.Font.GothamBold
 		tryBtn.TextSize = 14
-		tryBtn.Text = "تجربة"
+		tryBtn.Text = "Try On"
 		tryBtn.Parent = button
 		Instance.new("UICorner",tryBtn).CornerRadius = UDim.new(0,6)
 
@@ -2139,7 +2109,7 @@ end
 local function bodyBundleMakeButton(parent, text, position, size, color)
     local b = Instance.new("TextButton")
     b.Position = position; b.Size = size
-    b.BackgroundColor3 = color or Color3.fromRGB(40,58,84)
+    b.BackgroundColor3 = color or Color3.fromRGB(55,55,55)
     b.TextColor3 = Color3.new(1,1,1); b.Font = Enum.Font.GothamBold
     b.TextSize = 12; b.Text = text; b.Parent = parent
     Instance.new("UICorner", b).CornerRadius = UDim.new(0,5)
@@ -2168,16 +2138,15 @@ local function openBodyBundlesTab(entry, silentRestore)
     modal.Name = "BodyBundlesWindow"
     modal.Size = UDim2.new(0, 540, 0, 380)
     modal.Position = UDim2.new(0.5,-270,0.5,-190)
-    modal.BackgroundColor3 = Color3.fromRGB(18,28,46)
+    modal.BackgroundColor3 = Color3.fromRGB(30,30,30)
     modal.BorderSizePixel = 0; modal.ZIndex = 90; modal.Parent = gui
     modal.Visible = not silentRestore
-    addModalFit(modal, 540, 380)
     bodyBundleModal = modal
     Instance.new("UICorner", modal).CornerRadius = UDim.new(0,9)
 
     local heading = Instance.new("TextLabel")
     heading.Size = UDim2.new(1,-50,0,34); heading.Position = UDim2.new(0,12,0,4)
-    heading.BackgroundTransparency = 1; heading.Text = "حزم الجسم · R15"
+    heading.BackgroundTransparency = 1; heading.Text = "Body Bundles · R15"
     heading.TextColor3 = Color3.new(1,1,1); heading.Font = Enum.Font.GothamBold
     heading.TextSize = 18; heading.TextXAlignment = Enum.TextXAlignment.Left
     heading.ZIndex = 91; heading.Parent = modal
@@ -2186,7 +2155,7 @@ local function openBodyBundlesTab(entry, silentRestore)
 
     local viewport = Instance.new("ViewportFrame")
     viewport.Size = UDim2.new(0,238,0,320); viewport.Position = UDim2.new(0,12,0,48)
-    viewport.BackgroundColor3 = Color3.fromRGB(18,28,46); viewport.Ambient = Color3.fromRGB(190,190,190)
+    viewport.BackgroundColor3 = Color3.fromRGB(18,18,18); viewport.Ambient = Color3.fromRGB(190,190,190)
     viewport.LightColor = Color3.new(1,1,1); viewport.ZIndex = 91; viewport.Parent = modal
     Instance.new("UICorner", viewport).CornerRadius = UDim.new(0,7)
     local world = Instance.new("WorldModel"); world.Parent = viewport; bodyBundleWorld = world
@@ -2200,7 +2169,7 @@ local function openBodyBundlesTab(entry, silentRestore)
     status.Size = UDim2.new(1,0,0,36); status.Position = UDim2.new(0,0,1,-36)
     status.BackgroundTransparency = 1; status.TextColor3 = Color3.fromRGB(210,210,210)
     status.TextWrapped = true; status.Font = Enum.Font.Gotham; status.TextSize = 11
-    status.Text = isR15 and "اختر حزمة من الكتالوج لمعاينتها." or "حزم الجسم تتطلب شخصية R15."
+    status.Text = isR15 and "Select a bundle from the catalog to preview it." or "Body Bundles requires an R15 character."
     status.ZIndex = 92; status.Parent = right
 
     local selectedBundleId = tonumber(entry and (entry.Id or entry.id or entry.BundleId or entry.bundleId))
@@ -2229,16 +2198,16 @@ local function openBodyBundlesTab(entry, silentRestore)
     end
     local bundleNameLabel = Instance.new("TextLabel")
     bundleNameLabel.Size = UDim2.new(0.65,-4,0,30); bundleNameLabel.Position = UDim2.new(0,0,0,0)
-    bundleNameLabel.BackgroundColor3 = Color3.fromRGB(31,46,69); bundleNameLabel.TextColor3 = Color3.new(1,1,1)
-    bundleNameLabel.Text = tostring(entry and entry.Name or "اختر حزمة من الكتالوج")
+    bundleNameLabel.BackgroundColor3 = Color3.fromRGB(48,48,48); bundleNameLabel.TextColor3 = Color3.new(1,1,1)
+    bundleNameLabel.Text = tostring(entry and entry.Name or "Choose a bundle from the catalog")
     bundleNameLabel.TextTruncate = Enum.TextTruncate.AtEnd
     bundleNameLabel.Font = Enum.Font.Gotham; bundleNameLabel.TextSize = 12
     bundleNameLabel.ZIndex = 92; bundleNameLabel.Parent = right; Instance.new("UICorner",bundleNameLabel).CornerRadius=UDim.new(0,5)
-    local load = bodyBundleMakeButton(right,"إعادة تحميل المعاينة",UDim2.new(0.67,4,0,0),UDim2.new(0.33,-4,0,30),Color3.fromRGB(0,130,205)); load.ZIndex=92
+    local load = bodyBundleMakeButton(right,"Reload Preview",UDim2.new(0.67,4,0,0),UDim2.new(0.33,-4,0,30),Color3.fromRGB(0,130,205)); load.ZIndex=92
 
     local partTitle = Instance.new("TextLabel")
     partTitle.Size = UDim2.new(1,0,0,22); partTitle.Position = UDim2.new(0,0,0,42)
-    partTitle.BackgroundTransparency = 1; partTitle.Text = "أجزاء الجسم المطلوب تطبيقها"
+    partTitle.BackgroundTransparency = 1; partTitle.Text = "Body parts to apply"
     partTitle.TextColor3 = Color3.new(1,1,1); partTitle.Font = Enum.Font.GothamBold
     partTitle.TextSize = 13; partTitle.TextXAlignment = Enum.TextXAlignment.Left
     partTitle.ZIndex = 92; partTitle.Parent = right
@@ -2247,18 +2216,18 @@ local function openBodyBundlesTab(entry, silentRestore)
     local names = {"Head","Torso","Left Arm","Right Arm","Left Leg","Right Leg"}
     for i,name in ipairs(names) do
         local col = (i-1)%2; local row = math.floor((i-1)/2)
-        local b = bodyBundleMakeButton(right,({Head="الرأس",Torso="الجذع",["Left Arm"]="الذراع الأيسر",["Right Arm"]="الذراع الأيمن",["Left Leg"]="الساق اليسرى",["Right Leg"]="الساق اليمنى"})[name] or name,UDim2.new(col*0.5, col==0 and 0 or 4,0,68+row*34),UDim2.new(0.5,-4,0,29))
+        local b = bodyBundleMakeButton(right,name,UDim2.new(col*0.5, col==0 and 0 or 4,0,68+row*34),UDim2.new(0.5,-4,0,29))
         b.ZIndex=92; partButtons[name]=b
         b.MouseButton1Click:Connect(function()
             bodyBundleSelected[name] = not bodyBundleSelected[name]
-            b.BackgroundColor3 = bodyBundleSelected[name] and Color3.fromRGB(0,125,90) or Color3.fromRGB(40,58,84)
+            b.BackgroundColor3 = bodyBundleSelected[name] and Color3.fromRGB(0,125,90) or Color3.fromRGB(55,55,55)
         end)
-        b.BackgroundColor3 = bodyBundleSelected[name] and Color3.fromRGB(0,125,90) or Color3.fromRGB(40,58,84)
+        b.BackgroundColor3 = bodyBundleSelected[name] and Color3.fromRGB(0,125,90) or Color3.fromRGB(55,55,55)
     end
-    local allButton = bodyBundleMakeButton(right,"تحديد الكل",UDim2.new(0,0,0,174),UDim2.new(0.48,-3,0,27),Color3.fromRGB(65,85,115)); allButton.ZIndex=92
-    local noneButton = bodyBundleMakeButton(right,"إلغاء التحديد",UDim2.new(0.52,3,0,174),UDim2.new(0.48,-3,0,27),Color3.fromRGB(75,65,65)); noneButton.ZIndex=92
+    local allButton = bodyBundleMakeButton(right,"Select All",UDim2.new(0,0,0,174),UDim2.new(0.48,-3,0,27),Color3.fromRGB(65,85,115)); allButton.ZIndex=92
+    local noneButton = bodyBundleMakeButton(right,"Select None",UDim2.new(0.52,3,0,174),UDim2.new(0.48,-3,0,27),Color3.fromRGB(75,65,65)); noneButton.ZIndex=92
     local function refreshPartButtons()
-        for name,b in pairs(partButtons) do b.BackgroundColor3 = bodyBundleSelected[name] and Color3.fromRGB(0,125,90) or Color3.fromRGB(40,58,84) end
+        for name,b in pairs(partButtons) do b.BackgroundColor3 = bodyBundleSelected[name] and Color3.fromRGB(0,125,90) or Color3.fromRGB(55,55,55) end
     end
     allButton.MouseButton1Click:Connect(function() for _,n in ipairs(names) do bodyBundleSelected[n]=true end refreshPartButtons() end)
     noneButton.MouseButton1Click:Connect(function() for _,n in ipairs(names) do bodyBundleSelected[n]=false end refreshPartButtons() end)
@@ -2267,13 +2236,13 @@ local function openBodyBundlesTab(entry, silentRestore)
     hipLabel.Size = UDim2.new(1,0,0,22); hipLabel.Position = UDim2.new(0,0,0,211)
     hipLabel.BackgroundTransparency = 1; hipLabel.TextColor3 = Color3.new(1,1,1)
     hipLabel.Font = Enum.Font.GothamBold; hipLabel.TextSize = 13
-    hipLabel.TextXAlignment = Enum.TextXAlignment.Left; hipLabel.Text = "ارتفاع الورك: 2.00"
+    hipLabel.TextXAlignment = Enum.TextXAlignment.Left; hipLabel.Text = "HipHeight: 2.00"
     hipLabel.ZIndex=92; hipLabel.Parent=right
     local slider = Instance.new("Frame")
     slider.Size=UDim2.new(1,0,0,8); slider.Position=UDim2.new(0,0,0,239)
-    slider.BackgroundColor3=Color3.fromRGB(63,83,111); slider.ZIndex=92; slider.Parent=right
+    slider.BackgroundColor3=Color3.fromRGB(70,70,70); slider.ZIndex=92; slider.Parent=right
     Instance.new("UICorner",slider).CornerRadius=UDim.new(1,0)
-    local fill=Instance.new("Frame"); fill.Size=UDim2.new(bodyBundleHipHeight/10,0,1,0); fill.BackgroundColor3=Color3.fromRGB(38,184,166); fill.ZIndex=93; fill.Parent=slider
+    local fill=Instance.new("Frame"); fill.Size=UDim2.new(bodyBundleHipHeight/10,0,1,0); fill.BackgroundColor3=Color3.fromRGB(0,160,220); fill.ZIndex=93; fill.Parent=slider
     Instance.new("UICorner",fill).CornerRadius=UDim.new(1,0)
     local knob=Instance.new("Frame"); knob.Size=UDim2.new(0,16,0,16); knob.AnchorPoint=Vector2.new(0.5,0.5)
     knob.Position=UDim2.new(bodyBundleHipHeight/10,0,0.5,0); knob.BackgroundColor3=Color3.new(1,1,1); knob.ZIndex=94; knob.Parent=slider
@@ -2283,7 +2252,7 @@ local function openBodyBundlesTab(entry, silentRestore)
         bodyBundleHipHeight=math.clamp(v,0,10)
         local scale=bodyBundleHipHeight/10
         fill.Size=UDim2.new(scale,0,1,0); knob.Position=UDim2.new(scale,0,0.5,0)
-        hipLabel.Text=string.format("ارتفاع الورك: %.2f",bodyBundleHipHeight)
+        hipLabel.Text=string.format("HipHeight: %.2f",bodyBundleHipHeight)
         local char=bodyBundlePreview; local hum=char and char:FindFirstChildOfClass("Humanoid")
         if hum then
             hum.HipHeight = bodyBundleHipHeight
@@ -2298,7 +2267,7 @@ local function openBodyBundlesTab(entry, silentRestore)
     UserInputService.InputChanged:Connect(function(input) if draggingSlider and (input.UserInputType==Enum.UserInputType.MouseMovement or input.UserInputType==Enum.UserInputType.Touch) then local x=math.clamp((input.Position.X-slider.AbsolutePosition.X)/slider.AbsoluteSize.X,0,1); setHip(x*10) end end)
     UserInputService.InputEnded:Connect(function(input) if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then draggingSlider=false end end)
 
-    local apply = bodyBundleMakeButton(right,"تطبيق المحدد",UDim2.new(0,0,0,263),UDim2.new(1,0,0,34),Color3.fromRGB(0,145,95)); apply.ZIndex=92
+    local apply = bodyBundleMakeButton(right,"Apply Selected",UDim2.new(0,0,0,263),UDim2.new(1,0,0,34),Color3.fromRGB(0,145,95)); apply.ZIndex=92
 
     local function clearPreview()
         if bodyBundleWorld then bodyBundleWorld:ClearAllChildren() end
@@ -2309,10 +2278,10 @@ local function openBodyBundlesTab(entry, silentRestore)
 
     local applySelected
     local function loadBundle(bundleId)
-        if not isR15 then status.Text="يلزم استخدام R15. بدّل إلى R15 ثم أعد الظهور."; return end
+        if not isR15 then status.Text="R15 is required. Switch to R15 and respawn."; return end
         bundleId=tonumber(bundleId or selectedBundleId)
-        if not bundleId then status.Text="اختر حزمة جسم من الكتالوج أولاً."; return end
-        status.Text="جارٍ تحميل الحزمة وتجهيز المعاينة..."
+        if not bundleId then status.Text="Select a body bundle from the catalog first."; return end
+        status.Text="Loading bundle and building preview..."
         task.spawn(function()
             local ok, result = pcall(function()
                 local details=AssetService:GetBundleDetailsAsync(bundleId)
@@ -2326,7 +2295,7 @@ local function openBodyBundlesTab(entry, silentRestore)
                 return donor
             end)
             if not bodyBundleModal or not bodyBundleModal.Parent then if ok then result:Destroy() end return end
-            if not ok then status.Text="فشل التحميل: "..tostring(result); return end
+            if not ok then status.Text="Load failed: "..tostring(result); return end
             if bodyBundleDonor then bodyBundleDonor:Destroy() end
             result.Archivable=true
             for _,descendant in ipairs(result:GetDescendants()) do
@@ -2367,7 +2336,7 @@ local function openBodyBundlesTab(entry, silentRestore)
             camera.FieldOfView = 38
             setHip(bodyBundleHipHeight)
             frameBodyPreview()
-            status.Text="تم تحميل المعاينة. اضبط ارتفاع الورك حتى تلامس القدمان الأرض."
+            status.Text="Preview loaded from catalog. Adjust HipHeight until the feet rest on the floor."
             if silentRestore and bodyBundleAutoRestoreState and tonumber(bodyBundleAutoRestoreState.Id) == tonumber(bundleId) then
                 local restoreState = bodyBundleAutoRestoreState
                 bodyBundleAutoRestoreState = nil
@@ -2393,11 +2362,11 @@ local function openBodyBundlesTab(entry, silentRestore)
         local liveHum = liveChar and liveChar:FindFirstChildOfClass("Humanoid")
         local liveRoot = liveChar and liveChar:FindFirstChild("HumanoidRootPart")
         if not liveChar or not liveHum or liveHum.RigType ~= Enum.HumanoidRigType.R15 or not liveRoot then
-            status.Text = "يتطلب التطبيق شخصية R15."
+            status.Text = "Applying requires an R15 character."
             return
         end
         if not bodyBundleDonor then
-            status.Text = "لم يتم تحميل نموذج الحزمة بعد. اختر حزمة وانتظر ظهور المعاينة."
+            status.Text = "Bundle rig is not loaded yet. Select a bundle and wait for its preview."
             return
         end
 
@@ -2409,8 +2378,8 @@ local function openBodyBundlesTab(entry, silentRestore)
                 end
             end
         end
-        if #selectedNames == 0 then status.Text = "اختر جزءاً واحداً من الجسم على الأقل."; return end
-        status.Text = "جارٍ تطبيق أجزاء الجسم المحددة..."
+        if #selectedNames == 0 then status.Text = "Select at least one body part."; return end
+        status.Text = "Applying selected body parts..."
 
         local backup
         local clones = {}
@@ -2523,14 +2492,14 @@ local function openBodyBundlesTab(entry, silentRestore)
             if liveRoot and oldRootAnchored ~= nil then liveRoot.Anchored = oldRootAnchored end
             if liveHum and oldPlatformStand ~= nil then liveHum.PlatformStand = oldPlatformStand end
             if liveHum and oldRequiresNeck ~= nil then liveHum.RequiresNeck = oldRequiresNeck end
-            status.Text = "فشل التطبيق: " .. tostring(err)
+            status.Text = "Apply failed: " .. tostring(err)
         else
-            status.Text = "تم تطبيق أجزاء الجسم محلياً مع الحفاظ على ألوان البشرة الأصلية."
+            status.Text = "Selected body parts applied locally. Original skin colors preserved."
         end
     end
     bodyBundleApplySelected = applySelected
     apply.Activated:Connect(function()
-        status.Text = "جارٍ تطبيق أجزاء الجسم المحددة..."
+        status.Text = "Applying selected body parts..."
         task.spawn(applySelected)
     end)
 end
@@ -2545,10 +2514,8 @@ local addCategoryButton
 
 addCategoryButton = function(text, assetType, width)
 	local button = Instance.new("TextButton")
-	local labelLength = 0
-	pcall(function() labelLength = utf8.len(text) or #text end)
-	button.Size = UDim2.new(0, math.max(width or 90, labelLength * 8 + 24), 1, 0)
-	button.BackgroundColor3 = Color3.fromRGB(34,49,72)
+	button.Size = UDim2.new(0,width or 90,1,0)
+	button.BackgroundColor3 = Color3.fromRGB(45,45,45)
 	button.TextColor3 = Color3.new(1,1,1)
 	button.Font = Enum.Font.GothamBold
 	button.TextSize = 14
@@ -2557,8 +2524,8 @@ addCategoryButton = function(text, assetType, width)
 	Instance.new("UICorner", button).CornerRadius = UDim.new(0,6)
 	if assetType == "Anim Packs" then
 		table.insert(animPackButtons, button)
-		button.Text = animPacksIsR15 and "حزم الحركات" or "حزم الحركات ⚠"
-		button.BackgroundColor3 = animPacksIsR15 and Color3.fromRGB(34,49,72) or Color3.fromRGB(75,55,45)
+		button.Text = animPacksIsR15 and "Anim Packs" or "Anim Packs ⚠"
+		button.BackgroundColor3 = animPacksIsR15 and Color3.fromRGB(45,45,45) or Color3.fromRGB(75,55,45)
 	end
 
 	button.MouseButton1Click:Connect(function()
@@ -2590,7 +2557,7 @@ addCategoryButton = function(text, assetType, width)
             local hum = char and char:FindFirstChildOfClass("Humanoid")
             if not hum or hum.RigType ~= Enum.HumanoidRigType.R15 then
                 clearItems()
-                emptyText.Text = "الملابس متعددة الطبقات تعمل مع R15 فقط. بدّل إلى R15 ثم أعد الظهور."
+                emptyText.Text = "Layered Clothing is R15 only. Switch to R15 and respawn."
                 emptyState.Visible = true
                 return
             end
@@ -2601,7 +2568,7 @@ addCategoryButton = function(text, assetType, width)
             updateSearchControls()
             if sharedEnv.__RobCatalogShowWelcome then sharedEnv.__RobCatalogShowWelcome() end
 			clearCategoryButtons()
-			addCategoryButton("رجوع", {_back = true}, 75)
+			addCategoryButton("‹ Back", {_back = true}, 75)
 			for _, category in ipairs(assetType.items) do
 				addCategoryButton(category[1], category[2], category[3] or 90)
 			end
@@ -2611,28 +2578,28 @@ addCategoryButton = function(text, assetType, width)
             updateSearchControls()
             if sharedEnv.__RobCatalogShowWelcome then sharedEnv.__RobCatalogShowWelcome() end
 			clearCategoryButtons()
-			addCategoryButton("الإكسسوارات", {_group = true, items = {
-				{"قبعات", Enum.AvatarAssetType.Hat}, {"الشعر", Enum.AvatarAssetType.HairAccessory},
-				{"الوجه", Enum.AvatarAssetType.FaceAccessory}, {"الرقبة", Enum.AvatarAssetType.NeckAccessory},
-				{"الكتف", Enum.AvatarAssetType.ShoulderAccessory}, {"الأمامي", Enum.AvatarAssetType.FrontAccessory},
-				{"الخلفي", Enum.AvatarAssetType.BackAccessory}, {"الخصر", Enum.AvatarAssetType.WaistAccessory}
+			addCategoryButton("Accessories", {_group = true, items = {
+				{"Hats", Enum.AvatarAssetType.Hat}, {"Hair", Enum.AvatarAssetType.HairAccessory},
+				{"Face", Enum.AvatarAssetType.FaceAccessory}, {"Neck", Enum.AvatarAssetType.NeckAccessory},
+				{"Shoulder", Enum.AvatarAssetType.ShoulderAccessory}, {"Front", Enum.AvatarAssetType.FrontAccessory},
+				{"Back", Enum.AvatarAssetType.BackAccessory}, {"Waist", Enum.AvatarAssetType.WaistAccessory}
 			}}, 105)
-			addCategoryButton("الملابس", {_group = true, items = {
-				{"قمصان", Enum.AvatarAssetType.Shirt}, {"سراويل", Enum.AvatarAssetType.Pants},
-				{"قمصان قصيرة الأكمام", Enum.AvatarAssetType.TShirt}
+			addCategoryButton("Clothing", {_group = true, items = {
+				{"Shirts", Enum.AvatarAssetType.Shirt}, {"Pants", Enum.AvatarAssetType.Pants},
+				{"T-Shirts", Enum.AvatarAssetType.TShirt}
 			}}, 100)
-            if not sharedEnv.__RobCatalogIsCurrentCharacterR15() then addCategoryButton("الحزم", "Bundles", 85) end
-			addCategoryButton("الجسم", "Body", 70)
-			addCategoryButton("الإطلالات", "Outfits", 85)
-            addCategoryButton("المفضلة", "Favorites", 90)
-			addCategoryButton("الإعدادات", "Settings", 85)
-            addCategoryButton("مشغل الموسيقى", "Music Player", 112)
-            addCategoryButton("استوديو الإكسسوارات", "Accessory Studio", 125)
+            if not sharedEnv.__RobCatalogIsCurrentCharacterR15() then addCategoryButton("Bundles", "Bundles", 85) end
+			addCategoryButton("Body", "Body", 70)
+			addCategoryButton("Outfits", "Outfits", 85)
+            addCategoryButton("Favorites", "Favorites", 90)
+			addCategoryButton("Settings", "Settings", 85)
+            addCategoryButton("Music Player", "Music Player", 112)
+            addCategoryButton("Accessory Studio", "Accessory Studio", 125)
             if sharedEnv.__RobCatalogIsCurrentCharacterR15() then
-                addCategoryButton("حزم الحركات", "Anim Packs", 100)
-                addCategoryButton("حزم الجسم", "Body Bundles", 112)
-                addCategoryButton("الرؤوس المتحركة", Enum.AvatarAssetType.DynamicHead, 120)
-                addCategoryButton("ملابس متعددة الطبقات", {_group = true, items = makeLayeredCategoryItems()}, 132)
+                addCategoryButton("Anim Packs", "Anim Packs", 100)
+                addCategoryButton("Body Bundles", "Body Bundles", 112)
+                addCategoryButton("Dynamic Heads", Enum.AvatarAssetType.DynamicHead, 120)
+                addCategoryButton("Layered Clothing", {_group = true, items = makeLayeredCategoryItems()}, 132)
             end
         else
             currentAssetType = assetType
@@ -2645,28 +2612,28 @@ end
 
 local function buildMainCategories()
 	clearCategoryButtons()
-	addCategoryButton("الإكسسوارات", {_group = true, items = {
-		{"قبعات", Enum.AvatarAssetType.Hat}, {"الشعر", Enum.AvatarAssetType.HairAccessory},
-		{"الوجه", Enum.AvatarAssetType.FaceAccessory}, {"الرقبة", Enum.AvatarAssetType.NeckAccessory},
-		{"الكتف", Enum.AvatarAssetType.ShoulderAccessory}, {"الأمامي", Enum.AvatarAssetType.FrontAccessory},
-		{"الخلفي", Enum.AvatarAssetType.BackAccessory}, {"الخصر", Enum.AvatarAssetType.WaistAccessory}
+	addCategoryButton("Accessories", {_group = true, items = {
+		{"Hats", Enum.AvatarAssetType.Hat}, {"Hair", Enum.AvatarAssetType.HairAccessory},
+		{"Face", Enum.AvatarAssetType.FaceAccessory}, {"Neck", Enum.AvatarAssetType.NeckAccessory},
+		{"Shoulder", Enum.AvatarAssetType.ShoulderAccessory}, {"Front", Enum.AvatarAssetType.FrontAccessory},
+		{"Back", Enum.AvatarAssetType.BackAccessory}, {"Waist", Enum.AvatarAssetType.WaistAccessory}
 	}}, 105)
-	addCategoryButton("الملابس", {_group = true, items = {
-		{"قمصان", Enum.AvatarAssetType.Shirt}, {"سراويل", Enum.AvatarAssetType.Pants},
-		{"قمصان قصيرة الأكمام", Enum.AvatarAssetType.TShirt}
+	addCategoryButton("Clothing", {_group = true, items = {
+		{"Shirts", Enum.AvatarAssetType.Shirt}, {"Pants", Enum.AvatarAssetType.Pants},
+		{"T-Shirts", Enum.AvatarAssetType.TShirt}
 	}}, 100)
-    if not sharedEnv.__RobCatalogIsCurrentCharacterR15() then addCategoryButton("الحزم", "Bundles", 85) end
-	addCategoryButton("الجسم", "Body", 70)
-	addCategoryButton("الإطلالات", "Outfits", 85)
-	addCategoryButton("المفضلة", "Favorites", 90)
-	addCategoryButton("الإعدادات", "Settings", 85)
-            addCategoryButton("مشغل الموسيقى", "Music Player", 112)
-            addCategoryButton("استوديو الإكسسوارات", "Accessory Studio", 125)
+    if not sharedEnv.__RobCatalogIsCurrentCharacterR15() then addCategoryButton("Bundles", "Bundles", 85) end
+	addCategoryButton("Body", "Body", 70)
+	addCategoryButton("Outfits", "Outfits", 85)
+	addCategoryButton("Favorites", "Favorites", 90)
+	addCategoryButton("Settings", "Settings", 85)
+            addCategoryButton("Music Player", "Music Player", 112)
+            addCategoryButton("Accessory Studio", "Accessory Studio", 125)
     if sharedEnv.__RobCatalogIsCurrentCharacterR15() then
-        addCategoryButton("حزم الحركات", "Anim Packs", 100)
-        addCategoryButton("حزم الجسم", "Body Bundles", 112)
-        addCategoryButton("الرؤوس المتحركة", Enum.AvatarAssetType.DynamicHead, 120)
-        addCategoryButton("ملابس متعددة الطبقات", {_group = true, items = makeLayeredCategoryItems()}, 132)
+        addCategoryButton("Anim Packs", "Anim Packs", 100)
+        addCategoryButton("Body Bundles", "Body Bundles", 112)
+        addCategoryButton("Dynamic Heads", Enum.AvatarAssetType.DynamicHead, 120)
+        addCategoryButton("Layered Clothing", {_group = true, items = makeLayeredCategoryItems()}, 132)
     end
 end
 
@@ -2691,7 +2658,7 @@ local function updateSearch()
 	end
     emptyState.Position = UDim2.new(wearingFrame.Visible and 0.63 or 0.5, 0, 0.67, 0)
     emptyState.Visible = searchableTabForEmptyState and searchableTabForEmptyState() and visibleCards == 0 and not loading
-    emptyText.Text = currentAssetType == "Anim Packs" and "لم يتم العثور على حزمة حركات" or (currentAssetType == "Body Bundles" and "لم يتم العثور على حزمة جسم" or (currentAssetType == Enum.AvatarAssetType.DynamicHead and "لم يتم العثور على رأس متحرك" or "لم يتم العثور على ملابس أو إكسسوارات"))
+    emptyText.Text = currentAssetType == "Anim Packs" and "Couldn't find animation pack" or (currentAssetType == "Body Bundles" and "Couldn't find body bundle" or (currentAssetType == Enum.AvatarAssetType.DynamicHead and "Couldn't find dynamic head" or "Couldn't find accessory or clothing"))
 end
 
 local function clearItems()
@@ -2721,8 +2688,8 @@ local Parts = {
 local partSelector = Instance.new("TextButton")
 partSelector.Size = UDim2.new(0,120,0,30)
 partSelector.Position = UDim2.new(1,-130,0,50)
-partSelector.BackgroundColor3 = Color3.fromRGB(34,49,72)
-partSelector.Text = "الكل"
+partSelector.BackgroundColor3 = Color3.fromRGB(45,45,45)
+partSelector.Text = "All"
 partSelector.TextColor3 = Color3.new(1,1,1)
 partSelector.Parent = frame
 
@@ -2750,7 +2717,7 @@ partSelector.MouseButton1Click:Connect(function()
 	end
 
 	SelectedBodyPart = Parts[index]
-	partSelector.Text = ({All="الكل",Head="الرأس",Torso="الجذع",["Left Arm"]="الذراع الأيسر",["Right Arm"]="الذراع الأيمن",["Left Leg"]="الساق اليسرى",["Right Leg"]="الساق اليمنى"})[Parts[index]] or Parts[index]
+	partSelector.Text = Parts[index]
 end)
 
 animationSlots = {
@@ -2912,18 +2879,17 @@ local function openAnimationBundle(entry)
     modal.Name = "AnimationBundleWindow"
     modal.Size = UDim2.new(0, 620, 0, 390)
     modal.Position = UDim2.new(0.5, -310, 0.5, -195)
-    modal.BackgroundColor3 = Color3.fromRGB(18,28,46)
+    modal.BackgroundColor3 = Color3.fromRGB(30,30,30)
     modal.BorderSizePixel = 0
     modal.ZIndex = 80
     modal.Parent = gui
     animationModal = modal
-    addModalFit(modal, 620, 390)
     Instance.new("UICorner", modal).CornerRadius = UDim.new(0, 10)
     local title = Instance.new("TextLabel")
     title.Size = UDim2.new(1,-50,0,36); title.Position = UDim2.new(0,12,0,4)
     title.BackgroundTransparency = 1; title.TextXAlignment = Enum.TextXAlignment.Left
     title.TextColor3 = Color3.new(1,1,1); title.Font = Enum.Font.GothamBold; title.TextSize = 18
-    title.Text = entry.Name or "حزمة حركات"; title.ZIndex = 81; title.Parent = modal
+    title.Text = entry.Name or "Animation Pack"; title.ZIndex = 81; title.Parent = modal
     local close = Instance.new("TextButton")
     close.Size = UDim2.new(0,32,0,30); close.Position = UDim2.new(1,-38,0,6)
     close.Text = "X"; close.Font = Enum.Font.GothamBold; close.TextSize = 16
@@ -2932,7 +2898,7 @@ local function openAnimationBundle(entry)
     close.MouseButton1Click:Connect(destroyAnimationModal)
     local viewport = Instance.new("ViewportFrame")
     viewport.Size = UDim2.new(0,270,0,300); viewport.Position = UDim2.new(0,12,0,44)
-    viewport.BackgroundColor3 = Color3.fromRGB(18,28,46); viewport.Ambient = Color3.fromRGB(200,200,200)
+    viewport.BackgroundColor3 = Color3.fromRGB(22,22,22); viewport.Ambient = Color3.fromRGB(200,200,200)
     viewport.LightColor = Color3.new(1,1,1); viewport.ZIndex = 81; viewport.Parent = modal
     Instance.new("UICorner", viewport).CornerRadius = UDim.new(0,8)
     local world = Instance.new("WorldModel"); world.Parent = viewport; animationModalWorld = world
@@ -2968,17 +2934,17 @@ local function openAnimationBundle(entry)
     local list = Instance.new("UIListLayout"); list.Padding = UDim.new(0,5); list.Parent = slotsPanel
     local status = Instance.new("TextLabel")
     status.Size = UDim2.new(1,-302,0,28); status.Position = UDim2.new(0,292,0,292)
-    status.BackgroundTransparency = 1; status.Text = "جارٍ تحميل خانات الحركة..."; status.TextWrapped = true
+    status.BackgroundTransparency = 1; status.Text = "Loading animation slots..."; status.TextWrapped = true
     status.TextColor3 = Color3.fromRGB(200,200,200); status.Font = Enum.Font.Gotham; status.TextSize = 12
     status.ZIndex = 81; status.Parent = modal
     local applyOne = Instance.new("TextButton")
     applyOne.Size = UDim2.new(0,135,0,34); applyOne.Position = UDim2.new(0,292,1,-44)
-    applyOne.Text = "تطبيق المحدد"; applyOne.Font = Enum.Font.GothamBold; applyOne.TextSize = 13
+    applyOne.Text = "Apply Selected"; applyOne.Font = Enum.Font.GothamBold; applyOne.TextSize = 13
     applyOne.TextColor3 = Color3.new(1,1,1); applyOne.BackgroundColor3 = Color3.fromRGB(0,135,210); applyOne.ZIndex = 81; applyOne.Parent = modal
     Instance.new("UICorner", applyOne).CornerRadius = UDim.new(0,6)
     local applyAll = Instance.new("TextButton")
     applyAll.Size = UDim2.new(0,135,0,34); applyAll.Position = UDim2.new(0,437,1,-44)
-    applyAll.Text = "تطبيق الكل"; applyAll.Font = Enum.Font.GothamBold; applyAll.TextSize = 13
+    applyAll.Text = "Apply All"; applyAll.Font = Enum.Font.GothamBold; applyAll.TextSize = 13
     applyAll.TextColor3 = Color3.new(1,1,1); applyAll.BackgroundColor3 = Color3.fromRGB(0,160,100); applyAll.ZIndex = 81; applyAll.Parent = modal
     Instance.new("UICorner", applyAll).CornerRadius = UDim.new(0,6)
     local selectedKey
@@ -2988,7 +2954,7 @@ local function openAnimationBundle(entry)
         local clips = item.ResolvedAnimations or {}
         local clip = clips[1]
         if not clip or not clip.AnimationId or clip.AnimationId == "" or not animationModalAnimator then
-            status.Text = "تعذر العثور على حركة قابلة للتشغيل لهذه الخانة."; return
+            status.Text = "Could not resolve a playable animation for this slot."; return
         end
         local animation = Instance.new("Animation"); animation.AnimationId = clip.AnimationId
         local ok, track = pcall(function() return animationModalAnimator:LoadAnimation(animation) end)
@@ -2996,13 +2962,13 @@ local function openAnimationBundle(entry)
             animationModalTrack = track
             track.Looped = true
             local played, playErr = pcall(function() track:Play(0.15) end)
-            status.Text = played and ("جارٍ استعراض " .. key .. " · " .. clip.AnimationId) or ("فشلت المعاينة: " .. tostring(playErr))
-        else status.Text = "تعذر تحميل معاينة الحركة. تحقق من إمكانية الوصول إليها." end
+            status.Text = played and ("Previewing " .. key .. " · " .. clip.AnimationId) or ("Preview failed: " .. tostring(playErr))
+        else status.Text = "Preview failed to load the resolved animation. Check that the clip is accessible." end
     end
     task.spawn(function()
         local ok, details = pcall(function() return AssetService:GetBundleDetailsAsync(entry.Id) end)
         if not modal.Parent then return end
-        if not ok or type(details) ~= "table" or type(details.Items) ~= "table" then status.Text = "تعذر تحميل حزمة الحركات هذه."; return end
+        if not ok or type(details) ~= "table" or type(details.Items) ~= "table" then status.Text = "Couldn't load this animation bundle."; return end
         for _, item in ipairs(details.Items) do
             local slot = getAnimationSlot(item)
             if slot and item.Id then
@@ -3016,31 +2982,30 @@ local function openAnimationBundle(entry)
         for _, slot in ipairs(animationSlots) do
             local item = slotMap[slot.key]
             local b = Instance.new("TextButton")
-            b.Size = UDim2.new(1,-8,0,30); b.BackgroundColor3 = item and Color3.fromRGB(40,58,84) or Color3.fromRGB(38,38,38)
+            b.Size = UDim2.new(1,-8,0,30); b.BackgroundColor3 = item and Color3.fromRGB(55,55,55) or Color3.fromRGB(38,38,38)
             b.TextColor3 = item and Color3.new(1,1,1) or Color3.fromRGB(110,110,110)
             b.Font = Enum.Font.GothamBold; b.TextSize = 13
-            local slotArabic = ({idle="خمول",walk="مشي",run="ركض",jump="قفز",fall="سقوط",climb="تسلق",swim="سباحة",mood="مزاج",pose="وضعية"})[slot.label:lower()] or slot.label
-            b.Text = item and (slotArabic .. "  ·  " .. tostring(item.Name or item.Id)) or (slotArabic .. "  ·  غير متضمن")
+            b.Text = item and (slot.label .. "  ·  " .. tostring(item.Name or item.Id)) or (slot.label .. "  ·  Not included")
             b.TextXAlignment = Enum.TextXAlignment.Left; b.ZIndex = 82; b.Parent = slotsPanel
             Instance.new("UICorner", b).CornerRadius = UDim.new(0,5)
             if item then b.MouseButton1Click:Connect(function() previewSlot(slot.key, item) end) end
         end
-        status.Text = "اختر خانة لمعاينتها، ثم طبّق حركة واحدة أو جميع الحركات."
+        status.Text = "Choose a slot to preview it, then apply one or all animations."
         if next(slotMap) then
             for _, slot in ipairs(animationSlots) do if slotMap[slot.key] then previewSlot(slot.key, slotMap[slot.key]); break end end
         end
     end)
     applyOne.MouseButton1Click:Connect(function()
-        if not selectedKey or not slotMap[selectedKey] then status.Text = "اختر حركة متاحة أولاً."; return end
+        if not selectedKey or not slotMap[selectedKey] then status.Text = "Select an included animation first."; return end
         local ok, err = applyAnimationSlots({[selectedKey] = slotMap[selectedKey]})
         if ok then AutoSaveOutfit() end
-        status.Text = ok and ("تم تطبيق " .. selectedKey .. " بنجاح.") or tostring(err)
+        status.Text = ok and ("Applied " .. selectedKey .. " animation.") or tostring(err)
     end)
     applyAll.MouseButton1Click:Connect(function()
-        if not next(slotMap) then status.Text = "لا توجد حركات متاحة للتطبيق."; return end
+        if not next(slotMap) then status.Text = "No animations are available to apply."; return end
         local ok, err = applyAnimationSlots(slotMap)
         if ok then AutoSaveOutfit() end
-        status.Text = ok and "تم تطبيق جميع الحركات المتاحة في هذه الحزمة." or tostring(err)
+        status.Text = ok and "Applied all animations included in this bundle." or tostring(err)
     end)
 end
 
@@ -3050,7 +3015,7 @@ local function addBodyBundleCard(item)
     if not bundleId or bundleId<=0 or bodyBundleCardIds[bundleId] then return end
     bodyBundleCardIds[bundleId]=true
     local button=Instance.new("ImageButton")
-    button.Size=UDim2.new(0,100,0,120); button.BackgroundColor3=Color3.fromRGB(34,49,72); button.Parent=scroll
+    button.Size=UDim2.new(0,100,0,120); button.BackgroundColor3=Color3.fromRGB(45,45,45); button.Parent=scroll
     Instance.new("UICorner",button).CornerRadius=UDim.new(0,8)
     local image=Instance.new("ImageLabel")
     image.Size=UDim2.new(1,-10,0,78); image.Position=UDim2.new(0,5,0,5); image.BackgroundTransparency=1
@@ -3058,7 +3023,7 @@ local function addBodyBundleCard(item)
     local label=Instance.new("TextLabel")
     label.Size=UDim2.new(1,-4,0,18); label.Position=UDim2.new(0,2,0,84); label.BackgroundTransparency=1
     label.TextColor3=Color3.new(1,1,1); label.Font=Enum.Font.GothamBold; label.TextSize=10; label.TextWrapped=true
-    label.Text=tostring(item.Name or "حزمة جسم"); label.Parent=button
+    label.Text=tostring(item.Name or "Body Bundle"); label.Parent=button
     button.MouseButton1Click:Connect(function()
         openBodyBundlesTab(item)
     end)
@@ -3071,7 +3036,7 @@ local function addDynamicHeadCard(item)
     dynamicHeadCardIds[assetId] = true
     local card = Instance.new("ImageButton")
     card.Size = UDim2.new(0,100,0,120)
-    card.BackgroundColor3 = Color3.fromRGB(34,49,72)
+    card.BackgroundColor3 = Color3.fromRGB(45,45,45)
     card.Parent = scroll
     Instance.new("UICorner", card).CornerRadius = UDim.new(0,8)
     local image = Instance.new("ImageLabel")
@@ -3089,7 +3054,7 @@ local function addDynamicHeadCard(item)
     label.Font = Enum.Font.GothamBold
     label.TextSize = 10
     label.TextWrapped = true
-    label.Text = tostring(item.Name or "رأس متحرك")
+    label.Text = tostring(item.Name or "Dynamic Head")
     label.Parent = card
     card.MouseButton1Click:Connect(function()
         tryOn({Id=assetId, BundleId=tonumber(item.BundleId), Name=tostring(item.Name or "Dynamic Head"), AssetType="DynamicHead"})
@@ -3132,7 +3097,7 @@ local function addAnimationBundleCard(item)
     if not bundleId or bundleId <= 0 or animPackCardIds[bundleId] then return end
     animPackCardIds[bundleId] = true
     local button = Instance.new("ImageButton")
-    button.Size = UDim2.new(0,100,0,120); button.BackgroundColor3 = Color3.fromRGB(34,49,72)
+    button.Size = UDim2.new(0,100,0,120); button.BackgroundColor3 = Color3.fromRGB(45,45,45)
     button.Parent = scroll; Instance.new("UICorner", button).CornerRadius = UDim.new(0,8)
     local image = Instance.new("ImageLabel")
     image.Size = UDim2.new(1,-10,0,88); image.Position = UDim2.new(0,5,0,5)
@@ -3155,7 +3120,7 @@ local function addAnimationBundleCard(item)
     local label = Instance.new("TextLabel")
     label.Size = UDim2.new(1,-4,0,24); label.Position = UDim2.new(0,2,1,-27)
     label.BackgroundTransparency = 1; label.TextColor3 = Color3.new(1,1,1); label.Font = Enum.Font.GothamBold
-    label.TextSize = 11; label.TextWrapped = true; label.Text = tostring(item.Name or "حزمة حركات"); label.Parent = button
+    label.TextSize = 11; label.TextWrapped = true; label.Text = tostring(item.Name or "Animation Pack"); label.Parent = button
     button.MouseButton1Click:Connect(function() openAnimationBundle(item) end)
 end
 
@@ -3166,8 +3131,8 @@ local function updateAnimPackRig(character)
         animPacksIsR15 = hum ~= nil and hum.RigType == Enum.HumanoidRigType.R15
         for _, b in ipairs(animPackButtons) do
             if b.Parent then
-                b.Text = animPacksIsR15 and "حزم الحركات" or "حزم الحركات ⚠"
-                b.BackgroundColor3 = animPacksIsR15 and Color3.fromRGB(34,49,72) or Color3.fromRGB(75,55,45)
+                b.Text = animPacksIsR15 and "Anim Packs" or "Anim Packs ⚠"
+                b.BackgroundColor3 = animPacksIsR15 and Color3.fromRGB(45,45,45) or Color3.fromRGB(75,55,45)
             end
         end
     end)
@@ -3202,7 +3167,7 @@ loadMore = function(reset)
                 warning.Font = Enum.Font.GothamBold
                 warning.TextSize = 15
                 warning.TextWrapped = true
-                warning.Text = "حزم الجسم تتطلب شخصية R15. بدّل إلى R15 ثم أعد الظهور."
+                warning.Text = "Body Bundles require an R15 character. Switch to R15 and respawn."
                 warning.Parent = scroll
                 loading = false
                 return
@@ -3220,7 +3185,7 @@ loadMore = function(reset)
             pcall(function() params.SortType = Enum.CatalogSortType[sortNames[catalogAdvancedFilters.sortType] or "Relevance"] end)
             local ok, pages = pcall(function() return AvatarEditorService:SearchCatalogAsync(params) end)
             if not ok then
-                emptyText.Text = "فشل البحث عن حزم الجسم: " .. tostring(pages)
+                emptyText.Text = "Body Bundle search failed: " .. tostring(pages)
                 emptyState.Visible = true
             else
                 catalogPages = pages
@@ -3228,11 +3193,11 @@ loadMore = function(reset)
                 if pageOk and type(items) == "table" then
                     for _, item in ipairs(items) do addBodyBundleCard(item) end
                     if #items == 0 then
-                        emptyText.Text = "لا توجد حزم جسم تطابق هذا البحث."
+                        emptyText.Text = "No body bundles matched this search."
                         emptyState.Visible = true
                     end
                 else
-                    emptyText.Text = "تعذرت قراءة نتائج حزم الجسم: " .. tostring(items)
+                    emptyText.Text = "Could not read body bundle results: " .. tostring(items)
                     emptyState.Visible = true
                 end
             end
@@ -3279,7 +3244,7 @@ loadMore = function(reset)
             end
             local ok, pages = pcall(function() return AvatarEditorService:SearchCatalogAsync(params) end)
             if not ok then
-                emptyText.Text = "فشل البحث عن الرؤوس المتحركة: " .. tostring(pages)
+                emptyText.Text = "Dynamic Head search failed: " .. tostring(pages)
                 emptyState.Visible = true
             else
                 catalogPages = pages
@@ -3328,7 +3293,7 @@ loadMore = function(reset)
                 count = 0
                 for _ in pairs(dynamicHeadCardIds) do count += 1 end
                 if count == 0 then
-                    emptyText.Text = "لم يُرجع Roblox أي رؤوس متحركة ضمن صفحات البحث."
+                    emptyText.Text = "Roblox returned no DynamicHead assets in the searched catalog pages."
                     emptyState.Visible = true
                 end
             end
@@ -3355,7 +3320,7 @@ loadMore = function(reset)
         for _ in pairs(dynamicHeadCardIds) do count += 1 end
         loading = false
         emptyState.Visible = count == 0
-        if count == 0 then emptyText.Text = "لم يُرجع Roblox أي رؤوس متحركة ضمن صفحات البحث." end
+        if count == 0 then emptyText.Text = "Roblox returned no DynamicHead assets in the searched catalog pages." end
         return
     end
 
@@ -3393,7 +3358,7 @@ loadMore = function(reset)
       scroll.ScrollingEnabled = true
       scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
       updateSearchControls()
-      searchBar.PlaceholderText = "ابحث عن حزم الحركات..."
+      searchBar.PlaceholderText = "Search animation packs..."
       searchBar.Position = UDim2.new(0.15, 0, 0, 50)
       searchBar.Size = UDim2.new(0.55, 0, 0, 30)
       clearSearchBtn.Position = UDim2.new(0.70, 2, 0, 50)
@@ -3407,7 +3372,7 @@ loadMore = function(reset)
          warning.Size = UDim2.new(1,-24,0,90); warning.Position = UDim2.new(0,12,0,20)
          warning.BackgroundColor3 = Color3.fromRGB(65,45,40); warning.TextColor3 = Color3.new(1,1,1)
          warning.Font = Enum.Font.GothamBold; warning.TextSize = 18; warning.TextWrapped = true
-         warning.Text = "حزم الحركات تتطلب شخصية R15. بدّل أفاتارك إلى R15 وأعد الظهور؛ يعاد التحقق بعد كل ظهور."
+         warning.Text = "Animation Packs require an R15 character. Switch your avatar to R15 and respawn; this tab checks again after every respawn."
          warning.Parent = scroll; scroll.CanvasSize = UDim2.new(0,0,0,125)
          loading = false; return
       end
@@ -3469,7 +3434,7 @@ loadMore = function(reset)
          table.insert(tracks, customTrack)
       end
       local trackIndex = 1
-      local currentTrackLabel = "اختر مقطعاً أو أضف معرّفاً / ملف MP3"
+      local currentTrackLabel = "Choose a track or add an ID / MP3 file"
       local pitchEffect = musicSound:FindFirstChild("RobCatalogPitchShift")
       if not pitchEffect then
          pitchEffect = Instance.new("PitchShiftSoundEffect")
@@ -3481,7 +3446,7 @@ loadMore = function(reset)
       local musicPanel = Instance.new("Frame")
       musicPanel.Name = "MusicPlayerPanel"
       musicPanel.Size = UDim2.new(0, contentWidth - 8, 0, math.max(contentHeight - 8, 510))
-      musicPanel.BackgroundColor3 = Color3.fromRGB(25,37,58)
+      musicPanel.BackgroundColor3 = Color3.fromRGB(35,35,35)
       musicPanel.Position = UDim2.new(0, 4, 0, 4)
       musicPanel.Parent = scroll
       Instance.new("UICorner", musicPanel).CornerRadius = UDim.new(0,8)
@@ -3500,7 +3465,7 @@ loadMore = function(reset)
       heading.Size = UDim2.new(1,-24,0,26)
       heading.Position = UDim2.new(0,12,0,118)
       heading.BackgroundTransparency = 1
-      heading.Text = "مشغل الموسيقى"
+      heading.Text = "Music Player"
       heading.TextColor3 = Color3.new(1,1,1)
       heading.Font = Enum.Font.GothamBold
       heading.TextSize = 20
@@ -3521,27 +3486,27 @@ loadMore = function(reset)
          local b = Instance.new("TextButton")
          b.Size = UDim2.new(widthScale, -8, 0, 34)
          b.Position = UDim2.new(xScale, 4, 0, 174)
-         b.BackgroundColor3 = Color3.fromRGB(38,184,166)
+         b.BackgroundColor3 = Color3.fromRGB(0,145,220)
          b.TextColor3 = Color3.new(1,1,1)
          b.Font = Enum.Font.GothamBold
          b.TextSize = 13
-         b.Text = ({Previous="السابق",Pause="إيقاف مؤقت",Play="تشغيل",Next="التالي"})[label] or label
+         b.Text = label
          b.Parent = musicPanel
          Instance.new("UICorner",b).CornerRadius = UDim.new(0,6)
          return b
       end
       local previousButton = makeMusicButton("Previous", 0, 1/3)
-      local pauseButton = makeMusicButton(musicSound.IsPlaying and "إيقاف مؤقت" or "تشغيل", 1/3, 1/3)
+      local pauseButton = makeMusicButton(musicSound.IsPlaying and "Pause" or "Play", 1/3, 1/3)
       local nextButton = makeMusicButton("Next", 2/3, 1/3)
 
       local addSongBox = Instance.new("TextBox")
       addSongBox.Name = "AddSongInput"
       addSongBox.Size = UDim2.new(1, -104, 0, 32)
       addSongBox.Position = UDim2.new(0, 10, 0, 218)
-      addSongBox.BackgroundColor3 = Color3.fromRGB(31,46,69)
+      addSongBox.BackgroundColor3 = Color3.fromRGB(48,48,48)
       addSongBox.TextColor3 = Color3.new(1,1,1)
       addSongBox.PlaceholderColor3 = Color3.fromRGB(170,170,170)
-      addSongBox.PlaceholderText = "معرّف المقطع أو Song.mp3"
+      addSongBox.PlaceholderText = "Song ID or Song.mp3"
       addSongBox.ClearTextOnFocus = false
       addSongBox.Font = Enum.Font.Gotham
       addSongBox.TextSize = 13
@@ -3556,7 +3521,7 @@ loadMore = function(reset)
       addSongButton.TextColor3 = Color3.new(1,1,1)
       addSongButton.Font = Enum.Font.GothamBold
       addSongButton.TextSize = 13
-      addSongButton.Text = "إضافة"
+      addSongButton.Text = "Add"
       addSongButton.Parent = musicPanel
       Instance.new("UICorner", addSongButton).CornerRadius = UDim.new(0,6)
 
@@ -3565,7 +3530,7 @@ loadMore = function(reset)
          label.Size = UDim2.new(0,92,0,20)
          label.Position = UDim2.new(0,12,0,y)
          label.BackgroundTransparency = 1
-         label.Text = ({Position="الموضع",Speed="السرعة",Pitch="حدة الصوت",Volume="مستوى الصوت"})[text] or text
+         label.Text = text
          label.TextColor3 = Color3.fromRGB(220,220,220)
          label.Font = Enum.Font.Gotham
          label.TextSize = 12
@@ -3577,14 +3542,14 @@ loadMore = function(reset)
          local bar = Instance.new("TextButton")
          bar.Size = UDim2.new(1,-202,0,14)
          bar.Position = UDim2.new(0,104,0,y+3)
-         bar.BackgroundColor3 = Color3.fromRGB(52,72,99)
+         bar.BackgroundColor3 = Color3.fromRGB(65,65,65)
          bar.Text = ""
          bar.AutoButtonColor = false
          bar.Parent = musicPanel
          Instance.new("UICorner",bar).CornerRadius = UDim.new(1,0)
          local fill = Instance.new("Frame")
          fill.Size = UDim2.new(math.clamp(initialRatio or 0,0,1),0,1,0)
-         fill.BackgroundColor3 = Color3.fromRGB(38,184,166)
+         fill.BackgroundColor3 = Color3.fromRGB(0,165,235)
          fill.BorderSizePixel = 0
          fill.Parent = bar
          Instance.new("UICorner",fill).CornerRadius = UDim.new(1,0)
@@ -3611,10 +3576,10 @@ loadMore = function(reset)
          box.Name = name
          box.Size = UDim2.new(0,72,0,24)
          box.Position = UDim2.new(1,-82,0,y-2)
-         box.BackgroundColor3 = Color3.fromRGB(31,46,69)
+         box.BackgroundColor3 = Color3.fromRGB(48,48,48)
          box.TextColor3 = Color3.fromRGB(240,240,240)
          box.PlaceholderColor3 = Color3.fromRGB(155,155,155)
-         box.PlaceholderText = placeholder or "القيمة"
+         box.PlaceholderText = placeholder or "Value"
          box.ClearTextOnFocus = false
          box.Font = Enum.Font.Gotham
          box.TextSize = 12
@@ -3638,11 +3603,11 @@ loadMore = function(reset)
       autoNextButton.Name = "AutoNextToggle"
       autoNextButton.Size = UDim2.new(1,-24,0,28)
       autoNextButton.Position = UDim2.new(0,12,0,402)
-      autoNextButton.BackgroundColor3 = autoNextEnabled and Color3.fromRGB(45,135,85) or Color3.fromRGB(52,72,99)
+      autoNextButton.BackgroundColor3 = autoNextEnabled and Color3.fromRGB(45,135,85) or Color3.fromRGB(65,65,65)
       autoNextButton.TextColor3 = Color3.new(1,1,1)
       autoNextButton.Font = Enum.Font.GothamBold
       autoNextButton.TextSize = 12
-      autoNextButton.Text = autoNextEnabled and "التشغيل التالي: مفعّل" or "التشغيل التالي: متوقف"
+      autoNextButton.Text = autoNextEnabled and "Auto Next: ON" or "Auto Next: OFF"
       autoNextButton.Parent = musicPanel
       Instance.new("UICorner",autoNextButton).CornerRadius = UDim.new(0,6)
       local visualizerFrame = Instance.new("Frame")
@@ -3660,7 +3625,7 @@ loadMore = function(reset)
          visualBar.AnchorPoint = Vector2.new(0,1)
          visualBar.Size = UDim2.new(1/24,-3,0,3)
          visualBar.Position = UDim2.new((barIndex-1)/24,2,1,-4)
-         visualBar.BackgroundColor3 = Color3.fromRGB(38,184,166)
+         visualBar.BackgroundColor3 = Color3.fromRGB(0,165,235)
          visualBar.BorderSizePixel = 0
          visualBar.Parent = visualizerFrame
          Instance.new("UICorner",visualBar).CornerRadius = UDim.new(1,0)
@@ -3717,8 +3682,8 @@ loadMore = function(reset)
       autoNextButton.MouseButton1Click:Connect(function()
          autoNextEnabled = not autoNextEnabled
          sharedEnv.__RobCatalogAutoNext = autoNextEnabled
-         autoNextButton.Text = autoNextEnabled and "التشغيل التالي: مفعّل" or "التشغيل التالي: متوقف"
-         autoNextButton.BackgroundColor3 = autoNextEnabled and Color3.fromRGB(45,135,85) or Color3.fromRGB(52,72,99)
+         autoNextButton.Text = autoNextEnabled and "Auto Next: ON" or "Auto Next: OFF"
+         autoNextButton.BackgroundColor3 = autoNextEnabled and Color3.fromRGB(45,135,85) or Color3.fromRGB(65,65,65)
          musicSound.Looped = not autoNextEnabled
       end)
       local function setTrack(idx)
@@ -3731,7 +3696,7 @@ loadMore = function(reset)
          musicSound.TimePosition = 0
          currentTrackLabel = selected.label
          trackLabel.Text = currentTrackLabel
-         pauseButton.Text = "إيقاف مؤقت"
+         pauseButton.Text = "Pause"
          pcall(function() musicSound:Play() end)
       end
       local function addCustomTrack()
@@ -3765,12 +3730,12 @@ loadMore = function(reset)
       pauseButton.MouseButton1Click:Connect(function()
          if musicSound.IsPlaying then
             musicSound:Pause()
-            pauseButton.Text = "تشغيل"
+            pauseButton.Text = "Play"
          elseif musicSound.SoundId == "" then
             setTrack(trackIndex)
          else
             pcall(function() musicSound:Resume() end)
-            pauseButton.Text = "إيقاف مؤقت"
+            pauseButton.Text = "Pause"
          end
       end)
       addSongButton.MouseButton1Click:Connect(addCustomTrack)
@@ -3829,7 +3794,7 @@ loadMore = function(reset)
          end
          trackLabel.Text = currentTrackLabel
       end
-      pauseButton.Text = musicSound.IsPlaying and "إيقاف مؤقت" or "تشغيل"
+      pauseButton.Text = musicSound.IsPlaying and "Pause" or "Play"
 
       local function advanceToNextTrack()
          if not autoNextEnabled or not musicPanel.Parent or musicPanel:GetAttribute("AutoAdvanceInProgress") then return end
@@ -3843,7 +3808,7 @@ loadMore = function(reset)
          if autoNextEnabled then
             advanceToNextTrack()
          else
-            pauseButton.Text = "تشغيل"
+            pauseButton.Text = "Play"
          end
       end)
       table.insert(musicInputConnections, musicEndedConnection)
@@ -3876,7 +3841,7 @@ loadMore = function(reset)
             if autoNextEnabled then
                advanceToNextTrack()
             else
-               pauseButton.Text = "تشغيل"
+               pauseButton.Text = "Play"
             end
          end
       end)
@@ -3902,14 +3867,14 @@ loadMore = function(reset)
       panel.Name = "AccessoryStudioPanel"
       panel.Size = UDim2.new(0,contentWidth-8,0,540)
       panel.Position = UDim2.new(0,4,0,4)
-      panel.BackgroundColor3 = Color3.fromRGB(25,37,58)
+      panel.BackgroundColor3 = Color3.fromRGB(35,35,35)
       panel.Parent = scroll
       Instance.new("UICorner",panel).CornerRadius = UDim.new(0,8)
       local heading = Instance.new("TextLabel")
       heading.Size = UDim2.new(1,-16,0,30)
       heading.Position = UDim2.new(0,8,0,5)
       heading.BackgroundTransparency = 1
-      heading.Text = "استوديو الإكسسوارات"
+      heading.Text = "Accessory Studio"
       heading.TextColor3 = Color3.new(1,1,1)
       heading.Font = Enum.Font.GothamBold
       heading.TextSize = 19
@@ -4148,7 +4113,7 @@ loadMore = function(reset)
       choose.TextColor3 = Color3.new(1,1,1)
       choose.Font = Enum.Font.Gotham
       choose.TextSize = 13
-      choose.Text = #accessories > 0 and accessories[1].Name or "ارتدِ إكسسواراً أولاً"
+      choose.Text = #accessories > 0 and accessories[1].Name or "Equip an accessory first"
       choose.Parent = panel
       Instance.new("UICorner",choose).CornerRadius = UDim.new(0,6)
       local dropdown = Instance.new("ScrollingFrame")
@@ -4207,7 +4172,7 @@ loadMore = function(reset)
             local baseColor = baseHandle and originalState.parts[baseHandle] and originalState.parts[baseHandle].Color or Color3.new(1,1,1)
             colorValues = {math.floor(baseColor.R*255+0.5),math.floor(baseColor.G*255+0.5),math.floor(baseColor.B*255+0.5)}
          end
-         choose.Text = acc and (acc:GetAttribute("DisplayName") or acc.Name) or "اختر إكسسواراً"
+         choose.Text = acc and (acc:GetAttribute("DisplayName") or acc.Name) or "Choose accessory"
          dropdown.Visible = false
          updatePreview()
          for _,sliderData in ipairs(sliderControls) do sliderData.refresh() end
@@ -4223,7 +4188,7 @@ loadMore = function(reset)
                if child:IsA("Accessory") then table.insert(accessories, child) end
             end
          end
-         choose.Text = #accessories > 0 and (selectedAccessory and selectedAccessory.Parent and (selectedAccessory:GetAttribute("DisplayName") or selectedAccessory.Name) or (accessories[1]:GetAttribute("DisplayName") or accessories[1].Name)) or "ارتدِ إكسسواراً أولاً"
+         choose.Text = #accessories > 0 and (selectedAccessory and selectedAccessory.Parent and (selectedAccessory:GetAttribute("DisplayName") or selectedAccessory.Name) or (accessories[1]:GetAttribute("DisplayName") or accessories[1].Name)) or "Equip an accessory first"
          for _,acc in ipairs(accessories) do
             local displayName = acc:GetAttribute("DisplayName")
             local catalogId = acc:GetAttribute("CatalogId")
@@ -4238,7 +4203,7 @@ loadMore = function(reset)
             end
             local opt = Instance.new("TextButton")
             opt.Size = UDim2.new(1,-4,0,28)
-            opt.BackgroundColor3 = Color3.fromRGB(40,58,84)
+            opt.BackgroundColor3 = Color3.fromRGB(55,55,55)
             opt.TextColor3 = Color3.new(1,1,1)
             opt.Font = Enum.Font.Gotham
             opt.TextSize = 12
@@ -4255,7 +4220,6 @@ loadMore = function(reset)
          dropdown.Visible = not dropdown.Visible
       end)
       local function addSlider(labelText, y, minVal, maxVal, initial, onChanged, suffix)
-         local labelArabic = ({Size="الحجم",["Position X"]="الموضع X",["Position Y"]="الموضع Y",["Position Z"]="الموضع Z",["Rotation X"]="الدوران X",["Rotation Y"]="الدوران Y",["Rotation Z"]="الدوران Z",Red="أحمر",Green="أخضر",Blue="أزرق"})[labelText] or labelText
          local label = Instance.new("TextLabel")
          label.Size = UDim2.new(0.34,-10,0,18)
          label.Position = UDim2.new(0.46,8,0,y)
@@ -4264,7 +4228,7 @@ loadMore = function(reset)
          label.Font = Enum.Font.Gotham
          label.TextSize = 12
          label.TextXAlignment = Enum.TextXAlignment.Left
-         label.Text = labelArabic .. ": " .. tostring(initial) .. (suffix or "")
+         label.Text = labelText .. ": " .. tostring(initial) .. (suffix or "")
          label.Parent = panel
          local slider = Instance.new("TextButton")
          slider.Size = UDim2.new(0.34,-10,0,12)
@@ -4276,7 +4240,7 @@ loadMore = function(reset)
          local valueBox = Instance.new("TextBox")
          valueBox.Size = UDim2.new(0.16,-6,0,24)
          valueBox.Position = UDim2.new(0.81,0,0,y+12)
-         valueBox.BackgroundColor3 = Color3.fromRGB(31,46,69)
+         valueBox.BackgroundColor3 = Color3.fromRGB(48,48,48)
          valueBox.BorderSizePixel = 0
          valueBox.TextColor3 = Color3.new(1,1,1)
          valueBox.Font = Enum.Font.Gotham
@@ -4286,14 +4250,14 @@ loadMore = function(reset)
          valueBox.Parent = panel
          Instance.new("UICorner",valueBox).CornerRadius = UDim.new(0,4)
          local fill = Instance.new("Frame")
-         fill.BackgroundColor3 = Color3.fromRGB(38,184,166)
+         fill.BackgroundColor3 = Color3.fromRGB(0,170,255)
          fill.Size = UDim2.new((initial-minVal)/(maxVal-minVal),0,1,0)
          fill.Parent = slider
          Instance.new("UICorner",fill).CornerRadius = UDim.new(1,0)
          local function setValue(value, fireCallback)
             value = math.clamp(value,minVal,maxVal)
             if suffix == "x" then value = math.floor(value*10+0.5)/10 else value = math.floor(value+0.5) end
-            label.Text = labelArabic
+            label.Text = labelText
             valueBox.Text = tostring(value)
             fill.Size = UDim2.new((value-minVal)/(maxVal-minVal),0,1,0)
             if fireCallback then onChanged(value) end
@@ -4363,7 +4327,7 @@ loadMore = function(reset)
       reset.Size=UDim2.new(0.53,-16,0,32)
       reset.Position=UDim2.new(0.46,8,0,462)
       reset.BackgroundColor3=Color3.fromRGB(170,75,65)
-      reset.Text="إعادة ضبط الإعدادات"
+      reset.Text="Reset Settings"
       reset.TextColor3=Color3.new(1,1,1)
       reset.Font=Enum.Font.GothamBold
       reset.TextSize=12
@@ -4398,8 +4362,8 @@ loadMore = function(reset)
       local refresh = Instance.new("TextButton")
       refresh.Size=UDim2.new(0.53,-16,0,30)
       refresh.Position=UDim2.new(0.46,8,0,498)
-      refresh.BackgroundColor3=Color3.fromRGB(38,184,166)
-      refresh.Text="تحديث الإكسسوارات"
+      refresh.BackgroundColor3=Color3.fromRGB(0,145,220)
+      refresh.Text="Refresh Accessories"
       refresh.TextColor3=Color3.new(1,1,1)
       refresh.Font=Enum.Font.GothamBold
       refresh.TextSize=12
@@ -4604,8 +4568,8 @@ if currentAssetType == "Outfits" then
 
 	local save = Instance.new("TextButton")
 	save.Size = UDim2.new(1,-12,0,40)
-	save.BackgroundColor3 = Color3.fromRGB(34,49,72)
-	save.Text = "حفظ الإطلالة الحالية"
+	save.BackgroundColor3 = Color3.fromRGB(45,45,45)
+	save.Text = "Save Current Outfit"
 	save.TextColor3 = Color3.new(1,1,1)
 	save.Font = Enum.Font.GothamBold
 	save.TextSize = 16
@@ -4629,7 +4593,7 @@ if currentAssetType == "Outfits" then
 
 		local row = Instance.new("Frame")
 		row.Size = UDim2.new(1,-12,0,96)
-		row.BackgroundColor3 = Color3.fromRGB(34,49,72)
+		row.BackgroundColor3 = Color3.fromRGB(45,45,45)
 		row.Parent = scroll
 		Instance.new("UICorner",row)
 
@@ -4653,8 +4617,8 @@ label.TextScaled = true
 local equip = Instance.new("TextButton")
 equip.Size = UDim2.new(.30,-5,0,28)
 equip.Position = UDim2.new(0.02,0,0,32)
-equip.BackgroundColor3 = Color3.fromRGB(38,184,166)
-equip.Text = "ارتداء"
+equip.BackgroundColor3 = Color3.fromRGB(0,170,255)
+equip.Text = "Equip"
 equip.TextColor3 = Color3.new(1,1,1)
 equip.Font = Enum.Font.GothamBold
 equip.TextSize = 14
@@ -4667,7 +4631,7 @@ local delete = Instance.new("TextButton")
 delete.Size = UDim2.new(.30,-5,0,28)
 delete.Position = UDim2.new(.68,0,0,32)
 delete.BackgroundColor3 = Color3.fromRGB(170,60,60)
-delete.Text = "حذف"
+delete.Text = "Delete"
 delete.TextColor3 = Color3.new(1,1,1)
 delete.Font = Enum.Font.GothamBold
 delete.TextSize = 14
@@ -4679,9 +4643,9 @@ Instance.new("UICorner",delete)
         local renameBox = Instance.new("TextBox")
         renameBox.Size = UDim2.new(.60,-5,0,28)
         renameBox.Position = UDim2.new(.02,0,0,64)
-        renameBox.BackgroundColor3 = Color3.fromRGB(40,58,84)
+        renameBox.BackgroundColor3 = Color3.fromRGB(55,55,55)
         renameBox.TextColor3 = Color3.new(1,1,1)
-        renameBox.PlaceholderText = "اسم الإطلالة الجديدة"
+        renameBox.PlaceholderText = "New outfit name"
         renameBox.Text = outfit.Name
         renameBox.ClearTextOnFocus = false
         renameBox.Font = Enum.Font.Gotham
@@ -4695,7 +4659,7 @@ Instance.new("UICorner",delete)
         renameButton.Position = UDim2.new(.64,0,0,64)
         renameButton.BackgroundColor3 = Color3.fromRGB(70,100,150)
         renameButton.TextColor3 = Color3.new(1,1,1)
-        renameButton.Text = "إعادة تسمية"
+        renameButton.Text = "Rename"
         renameButton.Font = Enum.Font.GothamBold
         renameButton.TextSize = 12
         renameButton.TextScaled = true
@@ -4776,7 +4740,7 @@ if currentAssetType == "Settings" then
 	label.Size = UDim2.new(0,160,0,35)
 	label.Position = UDim2.new(0,10,0,5)
 	label.BackgroundTransparency = 1
-	label.Text = "تحميل الشخصية تلقائياً"
+	label.Text = "Auto Char Load"
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.Font = Enum.Font.GothamBold
 	label.TextSize = 18
@@ -4786,7 +4750,7 @@ if currentAssetType == "Settings" then
 	local toggle = Instance.new("TextButton")
 	toggle.Size = UDim2.new(0,32,0,32)
 	toggle.Position = UDim2.new(0,180,0,7)
-	toggle.BackgroundColor3 = Color3.fromRGB(34,49,72)
+	toggle.BackgroundColor3 = Color3.fromRGB(45,45,45)
 	toggle.Text = Settings.AutoLoad and "✓" or ""
 	toggle.TextColor3 = Color3.fromRGB(0,255,0)
 	toggle.Font = Enum.Font.GothamBold
@@ -4845,7 +4809,7 @@ for _,folder in ipairs(BundlesContainer:GetChildren()) do
 
 		local button = Instance.new("ImageButton")
 button.Size = UDim2.new(0,100,0,120)
-button.BackgroundColor3 = Color3.fromRGB(34,49,72)
+button.BackgroundColor3 = Color3.fromRGB(45,45,45)
 button.Parent = scroll
 
 Instance.new("UICorner",button).CornerRadius = UDim.new(0,8)
@@ -4874,7 +4838,7 @@ end
             local humanoid = character and character:FindFirstChildOfClass("Humanoid")
             if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R15 then
                 clearItems()
-                emptyText.Text = "الملابس متعددة الطبقات تتطلب شخصية R15. بدّل إلى R15 ثم أعد الظهور."
+                emptyText.Text = "Layered Clothing requires an R15 character. Switch to R15 and respawn."
                 emptyState.Visible = true
                 loading = false
                 return
@@ -4887,7 +4851,7 @@ end
             pcall(function() params.SortType = Enum.CatalogSortType.Relevance end)
             local ok, pages = pcall(function() return AvatarEditorService:SearchCatalogAsync(params) end)
             if not ok then
-                emptyText.Text = "فشل البحث عن الملابس متعددة الطبقات: " .. tostring(pages)
+                emptyText.Text = "Layered Clothing search failed: " .. tostring(pages)
                 emptyState.Visible = true
                 loading = false
                 return
@@ -4911,7 +4875,7 @@ end
                 searchOk, pagesOrError = pcall(function() return AvatarEditorService:SearchCatalogAsync(params) end)
             end
             if not searchOk then
-                emptyText.Text = "فشل البحث عن الرؤوس المتحركة: " .. tostring(pagesOrError)
+                emptyText.Text = "Dynamic Head search failed: " .. tostring(pagesOrError)
                 emptyState.Visible = true
                 loading = false
                 return
@@ -4919,13 +4883,13 @@ end
             catalogPages = pagesOrError
             local pageOk, pageItems = pcall(function() return catalogPages:GetCurrentPage() end)
             if not pageOk then
-                emptyText.Text = "تعذرت قراءة نتائج الرؤوس المتحركة: " .. tostring(pageItems)
+                emptyText.Text = "Could not read Dynamic Head results: " .. tostring(pageItems)
                 emptyState.Visible = true
                 loading = false
                 return
             end
             if type(pageItems) == "table" and #pageItems == 0 then
-                emptyText.Text = "لم يُرجع الكتالوج أي رؤوس متحركة لهذا البحث."
+                emptyText.Text = "The catalog returned no Dynamic Head assets for this search."
                 emptyState.Visible = true
             end
         else
@@ -5042,7 +5006,7 @@ local filterButton = Instance.new("ImageButton")
 filterButton.Name = "CatalogAdvancedFilterButton"
 filterButton.Size = UDim2.new(0,28,0,28)
 filterButton.Position = UDim2.new(1,-36,0,51)
-filterButton.BackgroundColor3 = Color3.fromRGB(34,49,72)
+filterButton.BackgroundColor3 = Color3.fromRGB(45,45,45)
 filterButton.Image = "rbxassetid://7964618035"
 filterButton.ScaleType = Enum.ScaleType.Fit
 filterButton.Visible = false
@@ -5061,7 +5025,7 @@ local filterTitle = Instance.new("TextLabel")
 filterTitle.Size = UDim2.new(1,-36,0,28)
 filterTitle.Position = UDim2.new(0,8,0,4)
 filterTitle.BackgroundTransparency = 1
-filterTitle.Text = "فلاتر الكتالوج"
+filterTitle.Text = "Catalog Filters"
 filterTitle.TextColor3 = Color3.new(1,1,1)
 filterTitle.Font = Enum.Font.GothamBold
 filterTitle.TextSize = 14
@@ -5073,13 +5037,13 @@ filterClose.Size = UDim2.new(0,24,0,24)
 filterClose.Position = UDim2.new(1,-28,0,4)
 filterClose.Text = "×"
 filterClose.TextColor3 = Color3.new(1,1,1)
-filterClose.BackgroundColor3 = Color3.fromRGB(52,72,99)
+filterClose.BackgroundColor3 = Color3.fromRGB(65,65,65)
 filterClose.ZIndex = 31
 filterClose.Parent = filterWindow
 local offSaleToggle = Instance.new("TextButton")
 offSaleToggle.Size = UDim2.new(1,-16,0,28)
 offSaleToggle.Position = UDim2.new(0,8,0,36)
-offSaleToggle.BackgroundColor3 = Color3.fromRGB(31,46,69)
+offSaleToggle.BackgroundColor3 = Color3.fromRGB(48,48,48)
 offSaleToggle.TextColor3 = Color3.new(1,1,1)
 offSaleToggle.Font = Enum.Font.Gotham
 offSaleToggle.TextSize = 12
@@ -5088,9 +5052,9 @@ offSaleToggle.Parent = filterWindow
 local creatorBox = Instance.new("TextBox")
 creatorBox.Size = UDim2.new(1,-16,0,28)
 creatorBox.Position = UDim2.new(0,8,0,68)
-creatorBox.BackgroundColor3 = Color3.fromRGB(31,46,69)
+creatorBox.BackgroundColor3 = Color3.fromRGB(48,48,48)
 creatorBox.TextColor3 = Color3.new(1,1,1)
-creatorBox.PlaceholderText = "اسم المنشئ (مثال: Roblox)"
+creatorBox.PlaceholderText = "Creator name (e.g. Roblox)"
 creatorBox.Text = catalogAdvancedFilters.creatorName
 creatorBox.Font = Enum.Font.Gotham
 creatorBox.TextSize = 12
@@ -5101,7 +5065,7 @@ local sortButton = Instance.new("TextButton")
 sortButton.Name = "CatalogSortTypeButton"
 sortButton.Size = UDim2.new(1,-16,0,28)
 sortButton.Position = UDim2.new(0,8,0,100)
-sortButton.BackgroundColor3 = Color3.fromRGB(31,46,69)
+sortButton.BackgroundColor3 = Color3.fromRGB(48,48,48)
 sortButton.TextColor3 = Color3.new(1,1,1)
 sortButton.Font = Enum.Font.Gotham
 sortButton.TextSize = 12
@@ -5109,8 +5073,7 @@ sortButton.ZIndex = 31
 sortButton.Parent = filterWindow
 local sortOptions = {"Relevance", "BestSelling", "Popular", "Recently Published"}
 local function updateSortButton()
-    local sortArabic = ({Relevance="الأكثر صلة",BestSelling="الأكثر مبيعاً",Popular="الأكثر رواجاً",["Recently Published"]="الأحدث نشرًا"})[catalogAdvancedFilters.sortType or "Relevance"] or tostring(catalogAdvancedFilters.sortType)
-    sortButton.Text = "الترتيب: " .. sortArabic
+    sortButton.Text = "Sort: " .. tostring(catalogAdvancedFilters.sortType or "Relevance")
 end
 updateSortButton()
 sortButton.MouseButton1Click:Connect(function()
@@ -5123,7 +5086,7 @@ applyFilterButton.Size = UDim2.new(1,-16,0,28)
 applyFilterButton.Position = UDim2.new(0,8,0,146)
 applyFilterButton.BackgroundColor3 = Color3.fromRGB(65,95,150)
 applyFilterButton.TextColor3 = Color3.new(1,1,1)
-applyFilterButton.Text = "تطبيق"
+applyFilterButton.Text = "Apply"
 applyFilterButton.Font = Enum.Font.GothamBold
 applyFilterButton.TextSize = 12
 applyFilterButton.ZIndex = 31
@@ -5133,15 +5096,15 @@ local function refreshFilterVisibility()
  local filterable = typeText:find("Accessory") or typeText:find("Hat") or typeText:find("Hair") or typeText:find("Shirt") or typeText:find("Pants") or typeText:find("TShirt") or typeText:find("Jacket") or typeText:find("Sweater") or typeText:find("Shorts") or typeText:find("Dress") or typeText:find("Shoe") or typeText:find("DynamicHead")
  filterButton.Visible = filterable ~= nil or currentAssetType == "Anim Packs" or currentAssetType == "Body Bundles" or currentIsLayeredClothingTab
  if not filterButton.Visible then filterWindow.Visible = false end
- offSaleToggle.Text = "تضمين العناصر غير المعروضة للبيع: " .. (catalogAdvancedFilters.includeOffSale and "مفعّل" or "متوقف")
+ offSaleToggle.Text = "Include Offsale: " .. (catalogAdvancedFilters.includeOffSale and "ON" or "OFF")
 end
 filterButton.MouseButton1Click:Connect(function()
  refreshFilterVisibility()
  filterWindow.Visible = not filterWindow.Visible
  if filterWindow.Visible and currentAssetType == "Anim Packs" and creatorBox.Text == "" then
-  creatorBox.PlaceholderText = "المنشئ (اكتب Roblox لحزم Roblox)"
+  creatorBox.PlaceholderText = "Creator (type Roblox for Roblox packs)"
  else
-  creatorBox.PlaceholderText = "اسم المنشئ (مثال: Roblox)"
+  creatorBox.PlaceholderText = "Creator name (e.g. Roblox)"
  end
 end)
 filterClose.MouseButton1Click:Connect(function() filterWindow.Visible = false end)
@@ -5185,7 +5148,6 @@ end
 for _, obj in ipairs(gui:GetDescendants()) do bindButtonSounds(obj) end
 gui.DescendantAdded:Connect(bindButtonSounds)
 
-
 local dragging, dragInput, dragStart, startPos
 local function update(input)
 	local delta = input.Position - dragStart
@@ -5193,7 +5155,7 @@ local function update(input)
 end
 
 frame.InputBegan:Connect(function(input)
-	if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) and frame.Visible then
+	if input.UserInputType == Enum.UserInputType.MouseButton1 and frame.Visible then
 		dragging = true
 		dragStart = input.Position
 		startPos = frame.Position
@@ -5206,7 +5168,7 @@ frame.InputBegan:Connect(function(input)
 end)
 
 frame.InputChanged:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+	if input.UserInputType == Enum.UserInputType.MouseMovement then
 		dragInput = input
 	end
 end)
@@ -5220,7 +5182,7 @@ end)
 local minimizeBtn = Instance.new("TextButton")
 minimizeBtn.Size = UDim2.new(0,50,0,50)
 minimizeBtn.Position = UDim2.new(0,20,1,-70)
-minimizeBtn.BackgroundColor3 = Color3.fromRGB(18,28,46)
+minimizeBtn.BackgroundColor3 = Color3.fromRGB(30,30,30)
 minimizeBtn.Text = "Rob"
 minimizeBtn.TextColor3 = Color3.fromRGB(255,255,255)
 minimizeBtn.Font = Enum.Font.GothamBold
@@ -5232,11 +5194,11 @@ local minimizeCorner = Instance.new("UICorner", minimizeBtn)
 minimizeCorner.CornerRadius = UDim.new(1,0)
 
 minimizeBtn.MouseEnter:Connect(function()
-	minimizeBtn.BackgroundColor3 = Color3.fromRGB(34,49,72)
+	minimizeBtn.BackgroundColor3 = Color3.fromRGB(45,45,45)
 end)
 
 minimizeBtn.MouseLeave:Connect(function()
-	minimizeBtn.BackgroundColor3 = Color3.fromRGB(18,28,46)
+	minimizeBtn.BackgroundColor3 = Color3.fromRGB(30,30,30)
 end)
 
 minimizeBtn.MouseButton1Click:Connect(function()
@@ -5333,47 +5295,3 @@ UserInputService.InputChanged:Connect(function(input)
 		updateMin(input)
 	end
 end)
-
-end, function(err)
-    local message = tostring(err)
-    if debug and debug.traceback then
-        local ok, trace = pcall(debug.traceback, message, 2)
-        if ok and trace then return trace end
-    end
-    return message
-end)
-
-if not __RobCatalogStartupOk then
-    warn("[Rob Catalog] Startup error: " .. tostring(__RobCatalogStartupError))
-    pcall(function()
-        local localPlayer = game:GetService("Players").LocalPlayer
-        local playerGui = localPlayer:WaitForChild("PlayerGui")
-        local oldError = playerGui:FindFirstChild("RobCatalogStartupError")
-        if oldError then oldError:Destroy() end
-        local errorGui = Instance.new("ScreenGui")
-        errorGui.Name = "RobCatalogStartupError"
-        errorGui.ResetOnSpawn = false
-        errorGui.DisplayOrder = 999
-        errorGui.Parent = playerGui
-        local panel = Instance.new("Frame")
-        panel.AnchorPoint = Vector2.new(0.5, 0.5)
-        panel.Position = UDim2.fromScale(0.5, 0.5)
-        panel.Size = UDim2.new(0.92, 0, 0.55, 0)
-        panel.BackgroundColor3 = Color3.fromRGB(35, 20, 28)
-        panel.BorderSizePixel = 0
-        panel.Parent = errorGui
-        Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 12)
-        local label = Instance.new("TextLabel")
-        label.Size = UDim2.new(1, -24, 1, -24)
-        label.Position = UDim2.new(0, 12, 0, 12)
-        label.BackgroundTransparency = 1
-        label.Font = Enum.Font.Code
-        label.TextSize = 13
-        label.TextColor3 = Color3.fromRGB(255, 225, 230)
-        label.TextWrapped = true
-        label.TextXAlignment = Enum.TextXAlignment.Left
-        label.TextYAlignment = Enum.TextYAlignment.Top
-        label.Text = "توقف السكربت أثناء التشغيل. أرسل هذه الرسالة للمساعدة:\n\n" .. tostring(__RobCatalogStartupError)
-        label.Parent = panel
-    end)
-end
