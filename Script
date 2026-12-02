@@ -2,32 +2,7 @@
 -- Are you here to steal this?
 
 
---=⧉============================================================================⧉=--
---  LYNEX  PRO  EDITION
---  Original script: Lynex / "Rob's Catalog Avatar Creator" (by ban_thid)
---  Upgrade layer: mobile-first UI, responsive frame, saved layout, touch-friendly
---  Build: deterministic (run build.py again after editing src/*.lua)
---=⧉============================================================================⧉=--
 local sharedEnv = (type(getgenv) == "function" and getgenv()) or _G
-
---==[ LY N E X  PRO · palette (عدّل الألوان من هنا فقط) ]==--
-sharedEnv.__LXPalette = {
-	bg        = Color3.fromRGB(19, 20, 25),
-	panel     = Color3.fromRGB(28, 30, 38),
-	panelAlt  = Color3.fromRGB(35, 38, 48),
-	stroke    = Color3.fromRGB(58, 64, 82),
-	accent    = Color3.fromRGB(0, 190, 255),
-	accent2   = Color3.fromRGB(150, 110, 255),
-	text      = Color3.fromRGB(240, 244, 252),
-	textDim   = Color3.fromRGB(165, 174, 196),
-	ok        = Color3.fromRGB(120, 220, 150),
-	warn      = Color3.fromRGB(255, 190, 100),
-	danger    = Color3.fromRGB(235, 110, 110),
-}
---==[/ LY N E X  PRO · palette /]==--
-
--- مرجع موحّد لكل عناصر الواجهة (بدون تلويث الـ globals)
-_G.__LXRef = (type(_G.__LXRef) == "table") and _G.__LXRef or {}
 sharedEnv.__RobCatalogRunGeneration = (sharedEnv.__RobCatalogRunGeneration or 0) + 1
 local thisRunGeneration = sharedEnv.__RobCatalogRunGeneration
 
@@ -107,7 +82,6 @@ gui.Name = "Rob's Catalog Avatar Creator"
 gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = player.PlayerGui
-_G.__LXRef.gui = gui
 
 local frame = Instance.new("Frame")
 frame.Size = UDim2.new(0, 580, 0, 340)
@@ -117,15 +91,11 @@ frame.BorderSizePixel = 0
 frame.Active = true
 frame.Visible = true
 frame.Parent = gui
-_G.__LXRef.frame = frame
 local DEFAULT_FRAME_SIZE = UDim2.new(0, 580, 0, 340)
 local SPECIAL_TAB_ACTIVE = false
-sharedEnv.__LXSpecialTab = function() return SPECIAL_TAB_ACTIVE end
 
 local corner = Instance.new("UICorner", frame)
 corner.CornerRadius = UDim.new(0, 8)
-
-_G.__LXRef.frameCorner = corner
 
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 44)
@@ -136,7 +106,6 @@ title.Font = Enum.Font.GothamBold
 title.TextSize = 20
 title.TextColor3 = Color3.fromRGB(255, 255, 255)
 title.Parent = frame
-_G.__LXRef.title = title
 
 local titleCorner = Instance.new("UICorner", title)
 titleCorner.CornerRadius = UDim.new(0, 8)
@@ -150,7 +119,6 @@ closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 closeBtn.Font = Enum.Font.GothamBold
 closeBtn.TextSize = 20
 closeBtn.Parent = title
-_G.__LXRef.closeBtn = closeBtn
 
 local closeCorner = Instance.new("UICorner", closeBtn)
 closeCorner.CornerRadius = UDim.new(0, 6)
@@ -166,7 +134,6 @@ searchBar.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
 searchBar.Font = Enum.Font.Gotham
 searchBar.TextSize = 14
 searchBar.Parent = frame
-_G.__LXRef.searchBar = searchBar
 
 local searchCorner = Instance.new("UICorner", searchBar)
 searchCorner.CornerRadius = UDim.new(0, 6)
@@ -181,7 +148,6 @@ clearSearchBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 clearSearchBtn.Font = Enum.Font.GothamBold
 clearSearchBtn.TextSize = 16
 clearSearchBtn.Parent = frame
-_G.__LXRef.clearSearchBtn = clearSearchBtn
 
 local clearSearchCorner = Instance.new("UICorner", clearSearchBtn)
 clearSearchCorner.CornerRadius = UDim.new(0, 6)
@@ -189,9 +155,8 @@ clearSearchCorner.CornerRadius = UDim.new(0, 6)
 local function makeDedicatedSearchBox(name, placeholder)
     local box = Instance.new("TextBox")
     box.Name = name
-    box.Size = UDim2.new(0, 260, 0, 34)
-    box.Position = UDim2.new(0, 42, 0, 52)
-    box.ClearTextOnFocus = false
+    box.Size = UDim2.new(0.55, 0, 0, 30)
+    box.Position = UDim2.new(0.15, 0, 0, 50)
     box.PlaceholderText = placeholder
     box.Text = ""
     box.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -200,7 +165,7 @@ local function makeDedicatedSearchBox(name, placeholder)
     box.TextSize = 14
     box.Visible = false
     box.Parent = frame
-    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 10)
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
     local clear = Instance.new("TextButton")
     clear.Name = name .. "Clear"
     clear.Text = "✖"
@@ -231,7 +196,6 @@ scroll.ScrollingDirection = Enum.ScrollingDirection.Y
 scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 scroll.Parent = frame
-_G.__LXRef.scroll = scroll
 
 local welcomeUI = {}
 welcomeUI.panel = Instance.new("Frame")
@@ -280,7 +244,6 @@ emptyState.Position = UDim2.new(0.63, 0, 0.67, 0)
 emptyState.Visible = false
 emptyState.ZIndex = 15
 emptyState.Parent = frame
-_G.__LXRef.emptyState = emptyState
 local emptyImage = Instance.new("ImageLabel")
 emptyImage.Size = UDim2.new(0, 142, 0, 142)
 emptyImage.AnchorPoint = Vector2.new(0.5, 0)
@@ -310,7 +273,6 @@ wearingFrame.Size = UDim2.new(0.24,0,1,-132)
 wearingFrame.Position = UDim2.new(0.01,0,0,128)
 wearingFrame.BackgroundColor3 = Color3.fromRGB(35,35,35)
 wearingFrame.Parent = frame
-_G.__LXRef.wearingFrame = wearingFrame
 wearingFrame.ClipsDescendants = true
 Instance.new("UICorner",wearingFrame)
 
@@ -464,7 +426,6 @@ wearingViewport.Ambient = Color3.fromRGB(190,190,190)
 wearingViewport.LightColor = Color3.fromRGB(255,255,255)
 wearingViewport.Active = true
 wearingViewport.Parent = wearingFrame
-_G.__LXRef.wearingViewport = wearingViewport
 Instance.new("UICorner",wearingViewport).CornerRadius = UDim.new(0,6)
 local wearingWorld = Instance.new("WorldModel")
 wearingWorld.Parent = wearingViewport
@@ -485,7 +446,6 @@ wearingTitle.Font = Enum.Font.GothamBold
 wearingTitle.TextSize = 16
 wearingTitle.TextColor3 = Color3.new(1,1,1)
 wearingTitle.Parent = wearingFrame
-_G.__LXRef.wearingTitle = wearingTitle
 
 local wearingScroll = Instance.new("ScrollingFrame")
 wearingScroll.Size = UDim2.new(1,-10,1,-158)
@@ -494,7 +454,6 @@ wearingScroll.BackgroundTransparency = 1
 wearingScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 wearingScroll.ScrollBarThickness = 5
 wearingScroll.Parent = wearingFrame
-_G.__LXRef.wearingScroll = wearingScroll
 
 local function positionWearingCamera()
     if not wearingPreviewModel then return end
@@ -635,7 +594,6 @@ categoryScroll.ScrollingDirection = Enum.ScrollingDirection.X
 categoryScroll.AutomaticCanvasSize = Enum.AutomaticSize.X
 categoryScroll.CanvasSize = UDim2.new()
 categoryScroll.Parent = frame
-_G.__LXRef.categoryScroll = categoryScroll
 
 local categoryLayout = Instance.new("UIListLayout")
 categoryLayout.FillDirection = Enum.FillDirection.Horizontal
@@ -647,24 +605,12 @@ layout.CellSize = UDim2.new(0,100,0,120)
 layout.CellPadding = UDim2.new(0,5,0,5)
 layout.Parent = scroll
 
--- Pro: شبكة بطاقات متجاوبة حسب عرض الشاشة (بدل 100px الثابتة)
-sharedEnv.__LXFitGrid = function(host)
-	if not (host and host.AbsoluteSize.X > 0) then return end
-	local pad = 5
-	local columns = math.clamp(math.floor(host.AbsoluteSize.X / 96), 2, 6)
-	local cell = math.floor((host.AbsoluteSize.X - pad * (columns - 1)) / columns)
-	cell = math.clamp(cell, 64, 108)
-	layout.CellSize = UDim2.fromOffset(cell, math.floor(cell * 1.2))
-	layout.CellPadding = UDim2.fromOffset(pad, pad)
-end
-
 local bodyFrame = Instance.new("Frame")
 bodyFrame.Size = UDim2.new(0.72,0,1,-132)
 bodyFrame.Position = UDim2.new(0.27,0,0,128)
 bodyFrame.BackgroundTransparency = 1
 bodyFrame.Visible = false
 bodyFrame.Parent = frame
-_G.__LXRef.bodyFrame = bodyFrame
 
 local bodyScroll = Instance.new("ScrollingFrame")
 bodyScroll.Size = UDim2.new(1,0,1,-40)
@@ -672,7 +618,6 @@ bodyScroll.BackgroundTransparency = 1
 bodyScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 bodyScroll.ScrollBarThickness = 6
 bodyScroll.Parent = bodyFrame
-_G.__LXRef.bodyScroll = bodyScroll
 
 local bodyGrid = Instance.new("UIGridLayout")
 bodyGrid.CellSize = UDim2.new(0,50,0,50)
@@ -688,7 +633,6 @@ rgbBox.TextColor3 = Color3.new(1,1,1)
 rgbBox.Font = Enum.Font.Gotham
 rgbBox.TextSize = 16
 rgbBox.Parent = bodyFrame
-_G.__LXRef.rgbBox = rgbBox
 
 Instance.new("UICorner",rgbBox)
 
@@ -2570,29 +2514,14 @@ local addCategoryButton
 
 addCategoryButton = function(text, assetType, width)
 	local button = Instance.new("TextButton")
-	button.Size = UDim2.new(0,(width or 90) + 6,1,0)
-	button.BackgroundColor3 = sharedEnv.__LXPalette and sharedEnv.__LXPalette.panelAlt or Color3.fromRGB(45,45,45)
-	button.TextColor3 = sharedEnv.__LXPalette and sharedEnv.__LXPalette.text or Color3.new(1,1,1)
-	button.AutoButtonColor = false
+	button.Size = UDim2.new(0,width or 90,1,0)
+	button.BackgroundColor3 = Color3.fromRGB(45,45,45)
+	button.TextColor3 = Color3.new(1,1,1)
 	button.Font = Enum.Font.GothamBold
 	button.TextSize = 14
 	button.Text = text
 	button.Parent = categoryScroll
-	Instance.new("UICorner", button).CornerRadius = UDim.new(0,10)
-	local catStroke = Instance.new("UIStroke", button)
-	catStroke.Color = sharedEnv.__LXPalette and sharedEnv.__LXPalette.stroke or Color3.fromRGB(70,70,70)
-	catStroke.Thickness = 1
-	catStroke.Transparency = 0.4
-	local function catPaint(active)
-		local pal = sharedEnv.__LXPalette
-		TweenService:Create(button, TweenInfo.new(0.14), {
-			BackgroundColor3 = active and (pal and pal.accent or Color3.fromRGB(0,170,255)) or (pal and pal.panelAlt or Color3.fromRGB(45,45,45))
-		}):Play()
-	end
-	button.MouseEnter:Connect(function() catPaint(true) end)
-	button.MouseLeave:Connect(function() catPaint(false) end)
-	button.MouseButton1Down:Connect(function() catPaint(true) end)
-	button.Selected = nil
+	Instance.new("UICorner", button).CornerRadius = UDim.new(0,6)
 	if assetType == "Anim Packs" then
 		table.insert(animPackButtons, button)
 		button.Text = animPacksIsR15 and "Anim Packs" or "Anim Packs ⚠"
@@ -2600,7 +2529,6 @@ addCategoryButton = function(text, assetType, width)
 	end
 
 	button.MouseButton1Click:Connect(function()
-		if sharedEnv.__LXSetActiveTab then sharedEnv.__LXSetActiveTab(button) end
 		if assetType == "Body Bundles" then
             currentIsLayeredClothingTab = false
             currentAssetType="Body Bundles"
@@ -2711,18 +2639,11 @@ end
 
 local function searchableTabForEmptyState() return currentAssetType == "Accessories" or currentAssetType == "Clothing" or currentAssetType == "Anim Packs" or currentAssetType == "Body Bundles" or currentAssetType == Enum.AvatarAssetType.DynamicHead or currentIsLayeredClothingTab or typeof(currentAssetType) == "EnumItem" end
 
-local __lxContentSynced = false
 local function updateSearch()
 	scroll.CanvasSize = UDim2.new(0,0,0,0)
-	-- Pro: كان هذا الاتصال يُضاف من جديد مع كل بحث/كل حرف → تسريب ذاكرة وتكرار تحديثات
-	if not __lxContentSynced then
-		__lxContentSynced = true
-		layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-			if scroll and scroll.Parent then
-				scroll.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y)
-			end
-		end)
-	end
+	layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+		scroll.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y)
+	end)
 
     local visibleCards = 0
 	for _, child in ipairs(scroll:GetChildren()) do
@@ -5019,7 +4940,7 @@ local startupMusic = startupSoundService:FindFirstChild("RobCatalogRelaxingMusic
 if not startupMusic then
 	startupMusic = Instance.new("Sound")
 	startupMusic.Name = "RobCatalogRelaxingMusic"
-	startupMusic.Volume = 0.16
+	startupMusic.Volume = 0.25
 	startupMusic.Parent = startupSoundService
 end
 local startupTracks = {"9047105533", "9047104336", "9047105108", "9047104571", "9047104411", "9047105584", "9047105702", "9047104752"}
@@ -5061,8 +4982,7 @@ local function connectTabSearch(box, tabType, layeredOnly)
         if not isActive() then return end
         searchThread += 1
         local id = searchThread
-        -- Pro: بحث فوري على الجوال (كان 0.4s) — الطلبات القديمة تُلغى تلقائيًا
-        task.wait(0.05)
+        task.wait(0.4)
         if id ~= searchThread or not isActive() then return end
         currentQuery = box.Text
         loadMore(true)
@@ -5100,7 +5020,6 @@ filterWindow.BackgroundColor3 = Color3.fromRGB(32,32,32)
 filterWindow.Visible = false
 filterWindow.ZIndex = 30
 filterWindow.Parent = frame
-_G.__LXRef.filterWindow = filterWindow
 Instance.new("UICorner",filterWindow).CornerRadius = UDim.new(0,8)
 local filterTitle = Instance.new("TextLabel")
 filterTitle.Size = UDim2.new(1,-36,0,28)
@@ -5201,7 +5120,7 @@ end)
 task.spawn(function()
  while frame.Parent do
   refreshFilterVisibility()
-  task.wait(0.5) -- Pro: قلّلنا الاستهلاك للنص
+  task.wait(0.25)
  end
 end)
 
@@ -5209,18 +5128,17 @@ local uiSoundService = game:GetService("SoundService")
 local hoverUiSound = uiSoundService:FindFirstChild("RobCatalogHoverSound") or Instance.new("Sound")
 hoverUiSound.Name = "RobCatalogHoverSound"
 hoverUiSound.SoundId = "rbxassetid://876939830"
-hoverUiSound.Volume = 0.22
+hoverUiSound.Volume = 0.35
 hoverUiSound.Parent = uiSoundService
 local clickUiSound = uiSoundService:FindFirstChild("RobCatalogClickSound") or Instance.new("Sound")
 clickUiSound.Name = "RobCatalogClickSound"
 clickUiSound.SoundId = "rbxassetid://6042054037"
-clickUiSound.Volume = 0.30
+clickUiSound.Volume = 0.45
 clickUiSound.Parent = uiSoundService
 local function bindButtonSounds(obj)
     if not obj:IsA("GuiButton") or obj:GetAttribute("RobCatalogSoundsBound") then return end
     obj:SetAttribute("RobCatalogSoundsBound", true)
     obj.MouseEnter:Connect(function()
-        if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then return end
         pcall(function() hoverUiSound:Stop(); hoverUiSound:Play() end)
     end)
     obj.Activated:Connect(function()
@@ -5271,7 +5189,6 @@ minimizeBtn.Font = Enum.Font.GothamBold
 minimizeBtn.TextSize = 18
 minimizeBtn.Visible = false
 minimizeBtn.Parent = gui
-_G.__LXRef.minimizeBtn = minimizeBtn
 
 local minimizeCorner = Instance.new("UICorner", minimizeBtn)
 minimizeCorner.CornerRadius = UDim.new(1,0)
@@ -5290,7 +5207,7 @@ minimizeBtn.MouseButton1Click:Connect(function()
 	minimizeBtn.Visible = false
 end)
 
-minimized = false
+local minimized = false
 closeBtn.MouseButton1Click:Connect(function()
 	minimized = true
 	frame.Visible = false
@@ -5378,1033 +5295,3 @@ UserInputService.InputChanged:Connect(function(input)
 		updateMin(input)
 	end
 end)
-
---==[ LY N E X  PRO ·  begin  ]==--
-sharedEnv.__LXProMain = function()
-
---=====================================================================
---  LY N E X   P R O   ·   Upgrade Layer  v2.1
---  طبقة تحسين فوق سكربت Lynex الأصلي — ما تغيّر منطقه، بس تشتغل فوقه:
---   • إطار متجاوب 100% + وضع "جوال مكثّف" (عرض كامل)
---   • حفظ موضع/مقاس النافذة + سحب محسّن للمس (Touch)
---   • إخفاء لوحة "Wearing" بالجوال لمساحة أكبر (قابل للتبديل)
---   • دالة الإرجاع: تعيد التخطيط تلقائيًا لو غيّرت اللعبة/التبويب المقاسات
---   • رفع النافذة تلقائيًا عند فتح الكيبورد (مشكلة الجوال الشهيرة)
---   • لوحة ⚙ عربية: عرض، توسيط، إعادة ضبط، إخفاء كيبورد، مؤشرات FPS/عناصر
---   • لمس أسهل: أزرار ≥ 34px، توهّج تبويب مفعّل، صوت هوفر معطّل باللمس
---=====================================================================
-do
-	local UPGRADE_VERSION = "2.1"
-
-	sharedEnv = sharedEnv or ((type(getgenv) == "function" and getgenv()) or _G)
-	if not sharedEnv.__RobCatalogUpgrade then sharedEnv.__RobCatalogUpgrade = {} end
-	local U = sharedEnv.__RobCatalogUpgrade
-	local REF = _G.__LXRef or {}
-	local PAL = sharedEnv.__LXPalette
-
-	local function col(name, fallback)
-		return (PAL and PAL[name]) or fallback
-	end
-
-	if type(_G.__LXProUnload) == "function" then pcall(_G.__LXProUnload) end
-
-	local Players = game:GetService("Players")
-	local UserInputService = game:GetService("UserInputService")
-	local HttpService = game:GetService("HttpService")
-	local TweenService = game:GetService("TweenService")
-	local GuiService = game:GetService("GuiService")
-	local SoundService = game:GetService("SoundService")
-	local RunService = game:GetService("RunService")
-
-	local player = Players.LocalPlayer
-	local playerGui = player:WaitForChild("PlayerGui")
-
-	--==================== الإعدادات المحفوظة ====================
-	local CONFIG_FILE = "LynexPro.json"
-	local DEFAULTS = {
-		compact = true,        -- وضع الجوال المكثّف
-		frameWidth = 640,      -- عرض الإطار على الشاشات الكبيرة
-		showWearing = false,   -- لوحة "Wearing" الجانبية
-		showFps = true,
-		frameXD = nil, frameYD = nil,
-		minX = nil, minY = nil,
-	}
-	local CONFIG = {}
-	for k, v in pairs(DEFAULTS) do CONFIG[k] = v end
-	CONFIG.__firstRun = true
-
-	local function saveConfig()
-		if not writefile then return end
-		pcall(function() writefile(CONFIG_FILE, HttpService:JSONEncode(CONFIG)) end)
-	end
-	if isfile and isfile(CONFIG_FILE) then
-		pcall(function()
-			local d = HttpService:JSONDecode(readfile(CONFIG_FILE))
-			if type(d) == "table" then
-				for k, v in pairs(d) do if DEFAULTS[k] ~= nil then CONFIG[k] = v end end
-			end
-		end)
-	end
-
-	--==================== أدوات ====================
-	local function isTouch()
-		local ok, v = pcall(function() return UserInputService.TouchEnabled end)
-		return ok and v == true
-	end
-	if CONFIG.__firstRun then
-		CONFIG.__firstRun = nil
-		CONFIG.compact = isTouch()      -- أول تشغيل: الجوال = مكثّف، الكمبيوتر = نافذة عادية
-		CONFIG.showWearing = not isTouch()
-	end
-	local function clampNum(v, lo, hi)
-		v = tonumber(v) or lo
-		if v < lo then return lo elseif v > hi then return hi end
-		return v
-	end
-	local function viewport()
-		local cam = workspace.CurrentCamera
-		local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
-		if vp.X <= 0 or vp.Y <= 0 then vp = Vector2.new(1280, 720) end
-		return vp
-	end
-	local function guiInset()
-		local ok, inset = pcall(function() return GuiService:GetGuiInset() end)
-		if ok and typeof(inset) == "Vector2" then return inset.Y end
-		return 36
-	end
-
-	--==================== الإشعارات ====================
-	local toastHolder
-	local function notify(text, accent)
-		local host = REF.gui
-		if not host then return end
-		if not (toastHolder and toastHolder.Parent) then
-			toastHolder = Instance.new("Frame")
-			toastHolder.Name = "LXProToasts"
-			toastHolder.BackgroundTransparency = 1
-			toastHolder.Size = UDim2.new(0, 300, 1, 0)
-			toastHolder.Position = UDim2.new(1, -312, 0, 0)
-			toastHolder.ZIndex = 4000
-			toastHolder.Parent = host
-			local hl = Instance.new("UIListLayout", toastHolder)
-			hl.SortOrder = Enum.SortOrder.LayoutOrder
-			hl.HorizontalAlignment = Enum.HorizontalAlignment.Right
-			hl.Padding = UDim.new(0, 6)
-		end
-		local toast = Instance.new("Frame")
-		toast.Size = UDim2.new(1, 0, 0, 0)
-		toast.AutomaticSize = Enum.AutomaticSize.Y
-		toast.BackgroundColor3 = col("panel", Color3.fromRGB(26, 28, 36))
-		toast.BackgroundTransparency = 0.05
-		toast.ZIndex = 4001
-		toast.Parent = toastHolder
-		local pad = Instance.new("UIPadding", toast)
-		pad.PaddingLeft = UDim.new(0, 10)
-		pad.PaddingRight = UDim.new(0, 10)
-		pad.PaddingTop = UDim.new(0, 8)
-		pad.PaddingBottom = UDim.new(0, 8)
-		Instance.new("UICorner", toast).CornerRadius = UDim.new(0, 9)
-		local stroke = Instance.new("UIStroke", toast)
-		stroke.Color = accent or col("accent", Color3.fromRGB(0, 190, 255))
-		stroke.Thickness = 1
-		stroke.Transparency = 0.5
-		local label = Instance.new("TextLabel")
-		label.AutomaticSize = Enum.AutomaticSize.Y
-		label.Size = UDim2.new(1, 0, 0, 0)
-		label.BackgroundTransparency = 1
-		label.Font = Enum.Font.GothamMedium
-		label.TextSize = 13
-		label.TextWrapped = true
-		label.TextXAlignment = Enum.TextXAlignment.Left
-		label.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-		label.Text = text
-		label.ZIndex = 4002
-		label.Parent = toast
-		task.delay(3.2, function()
-			if toast.Parent then
-				TweenService:Create(toast, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
-				task.delay(0.3, function() if toast.Parent then toast:Destroy() end end)
-			end
-		end)
-	end
-	U.notify = notify
-
-	--==================== انتظار بناء الواجهة ====================
-	local waited = 0
-	while waited < 20 and not (REF.frame and REF.frame.Parent) do
-		task.wait(0.1)
-		waited += 0.1
-	end
-	local frame = REF.frame
-	local gui = REF.gui
-	if not (frame and frame.Parent and gui) then
-		warn("[Lynex Pro] ما لقيت واجهة السكربت الأساسي — شغّل السكربت الأصلي أولًا.")
-		return
-	end
-
-	-- UIScale: مقياس واجهة موحّد (يمنع تحوّل النصوص لأحجام ضخمة على الجوال)
-	local uiScale = frame:FindFirstChild("LXProScale") or Instance.new("UIScale")
-	uiScale.Name = "LXProScale"
-	uiScale.Parent = frame
-
-	local function scaleFactor()
-		local vp = viewport()
-		local shortest = math.min(vp.X, vp.Y)
-		if shortest >= 900 then return 1 end
-		if shortest >= 700 then return 0.9 end
-		if shortest >= 520 then return 0.82 end
-		return 0.74
-	end
-
-	local titleBar      = REF.title
-	local closeBtn      = REF.closeBtn
-	local searchBar     = REF.searchBar
-	local scroll        = REF.scroll
-	local wearingFrame  = REF.wearingFrame
-	local categoryScroll = REF.categoryScroll
-	local minimizeBtn   = REF.minimizeBtn
-	local filterWindow  = REF.filterWindow
-
-	local searchBoxes, clearButtons = {}, {}
-	for _, nm in ipairs({ "CatalogSearchBox", "LayeredClothingSearchBox", "DynamicHeadSearchBox", "BodyBundleSearchBox" }) do
-		local ok, b = pcall(function() return frame:FindFirstChild(nm, true) end)
-		if ok and b then table.insert(searchBoxes, b) end
-		local ok2, c = pcall(function() return frame:FindFirstChild(nm .. "Clear", true) end)
-		if ok2 and c then table.insert(clearButtons, c) end
-	end
-	if searchBar then table.insert(searchBoxes, searchBar) end
-	if REF.clearSearchBtn then table.insert(clearButtons, REF.clearSearchBtn) end
-
-	--==================== لوحة Pro ====================
-	local proButton = Instance.new("TextButton")
-	proButton.Name = "LXProButton"
-	proButton.Text = "⚙"
-	proButton.Font = Enum.Font.GothamBold
-	proButton.TextSize = 18
-	proButton.AutoButtonColor = false
-	proButton.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-	proButton.BackgroundColor3 = col("panelAlt", Color3.fromRGB(35, 38, 48))
-	proButton.Size = UDim2.fromOffset(36, 32)
-	proButton.Position = UDim2.new(1, -98, 0, 6)
-	proButton.ZIndex = 60
-	proButton.Parent = titleBar or frame
-	Instance.new("UICorner", proButton).CornerRadius = UDim.new(0, 9)
-	local proStroke = Instance.new("UIStroke", proButton)
-	proStroke.Color = col("accent", Color3.fromRGB(0, 190, 255))
-	proStroke.Thickness = 1
-	proStroke.Transparency = 0.35
-
-	local panel = Instance.new("ScrollingFrame")
-	panel.Name = "LXProPanel"
-	panel.Size = UDim2.new(0, 300, 0, 0)
-	panel.AutomaticSize = Enum.AutomaticSize.Y
-	panel.Position = UDim2.new(0, 8, 0, 46)
-	panel.BackgroundColor3 = col("panel", Color3.fromRGB(26, 28, 36))
-	panel.BorderSizePixel = 0
-	panel.ScrollBarThickness = 3
-	panel.CanvasSize = UDim2.new()
-	panel.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	panel.ZIndex = 200
-	panel.Visible = false
-	panel.ClipsDescendants = true
-	panel.Parent = frame
-	Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 11)
-	local panelStroke = Instance.new("UIStroke", panel)
-	panelStroke.Color = col("stroke", Color3.fromRGB(58, 64, 82))
-	panelStroke.Thickness = 1
-	local panelPad = Instance.new("UIPadding", panel)
-	panelPad.PaddingTop = UDim.new(0, 10)
-	panelPad.PaddingBottom = UDim.new(0, 10)
-	panelPad.PaddingLeft = UDim.new(0, 10)
-	panelPad.PaddingRight = UDim.new(0, 10)
-	local panelLayout = Instance.new("UIListLayout", panel)
-	panelLayout.Padding = UDim.new(0, 8)
-	panelLayout.SortOrder = Enum.SortOrder.LayoutOrder
-
-	local order = 0
-	local function nextOrder() order += 1 return order end
-
-	local function addLabel(text, size, color)
-		local l = Instance.new("TextLabel")
-		l.Size = UDim2.new(1, 0, 0, 0)
-		l.AutomaticSize = Enum.AutomaticSize.Y
-		l.BackgroundTransparency = 1
-		l.Font = Enum.Font.GothamMedium
-		l.TextSize = size or 12
-		l.TextColor3 = color or col("textDim", Color3.fromRGB(165, 174, 196))
-		l.TextWrapped = true
-		l.TextXAlignment = Enum.TextXAlignment.Left
-		l.Text = text
-		l.LayoutOrder = nextOrder()
-		l.ZIndex = 201
-		l.Parent = panel
-		return l
-	end
-
-	local function addButton(text, color, onClick)
-		local b = Instance.new("TextButton")
-		b.Size = UDim2.new(1, 0, 0, 36)          -- 36px: مريح للإصبع
-		b.BackgroundColor3 = color or col("panelAlt", Color3.fromRGB(35, 38, 48))
-		b.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-		b.Font = Enum.Font.GothamBold
-		b.TextSize = 13
-		b.AutoButtonColor = false
-		b.Text = text
-		b.LayoutOrder = nextOrder()
-		b.ZIndex = 201
-		b.Parent = panel
-		Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
-		b.MouseEnter:Connect(function()
-			TweenService:Create(b, TweenInfo.new(0.12), { BackgroundColor3 = col("accent", Color3.fromRGB(0, 190, 255)) }):Play()
-		end)
-		b.MouseLeave:Connect(function()
-			TweenService:Create(b, TweenInfo.new(0.15), { BackgroundColor3 = color or col("panelAlt", Color3.fromRGB(35, 38, 48)) }):Play()
-		end)
-		b.MouseButton1Click:Connect(function() pcall(onClick) end)
-		return b
-	end
-
-	local function addSlider(text, minV, maxV, getV, setV)
-		local row = Instance.new("Frame")
-		row.Size = UDim2.new(1, 0, 0, 54)
-		row.BackgroundTransparency = 1
-		row.LayoutOrder = nextOrder()
-		row.ZIndex = 201
-		row.Parent = panel
-
-		local lbl = Instance.new("TextLabel")
-		lbl.Size = UDim2.new(1, 0, 0, 16)
-		lbl.BackgroundTransparency = 1
-		lbl.Font = Enum.Font.GothamMedium
-		lbl.TextSize = 12
-		lbl.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-		lbl.TextXAlignment = Enum.TextXAlignment.Left
-		lbl.ZIndex = 202
-		lbl.Parent = row
-
-		local track = Instance.new("Frame")
-		track.Size = UDim2.new(1, -6, 0, 24)
-		track.Position = UDim2.new(0, 0, 0, 24)
-		track.BackgroundColor3 = col("panelAlt", Color3.fromRGB(35, 38, 48))
-		track.ZIndex = 202
-		track.Parent = row
-		Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-
-		local fill = Instance.new("Frame")
-		fill.BackgroundColor3 = col("accent", Color3.fromRGB(0, 190, 255))
-		fill.ZIndex = 203
-		fill.Parent = track
-		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
-
-		local knob = Instance.new("Frame")
-		knob.Size = UDim2.fromOffset(24, 24)
-		knob.AnchorPoint = Vector2.new(0.5, 0.5)
-		knob.BackgroundColor3 = Color3.fromRGB(245, 250, 255)
-		knob.ZIndex = 204
-		knob.Parent = track
-		Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
-
-		local function paint(v)
-			v = clampNum(v, minV, maxV)
-			local a = (v - minV) / math.max(maxV - minV, 0.001)
-			fill.Size = UDim2.new(a, 0, 1, 0)
-			knob.Position = UDim2.new(a, 0, 0.5, 0)
-			lbl.Text = text .. ": " .. tostring(math.floor(v + 0.5))
-		end
-		paint(getV())
-
-		local dragging = false
-		local function fromX(x)
-			local a = math.clamp((x - track.AbsolutePosition.X) / math.max(track.AbsoluteSize.X, 1), 0, 1)
-			local v = math.floor(minV + (maxV - minV) * a + 0.5)
-			paint(v)
-			setV(v)
-		end
-
-		track.InputBegan:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-				dragging = true
-				fromX(input.Position.X)
-			end
-		end)
-		UserInputService.InputChanged:Connect(function(input)
-			if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-				fromX(input.Position.X)
-			end
-		end)
-		UserInputService.InputEnded:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-				dragging = false
-			end
-		end)
-
-		return { paint = paint }
-	end
-
-	--==================== التخطيط ====================
-	local function compactMode() return CONFIG.compact end
-
-	local function desiredLayout()
-		local vp = viewport()
-		local inset = guiInset()
-		local maxW = math.max(vp.X - 12, 200)
-		local maxH = math.max(vp.Y - inset - 16, 160)
-		local w, h
-		if compactMode() then
-			-- نحسب الحد الأدنى بذكاء: لو الشاشة أصغر من الحد الأدنى ما نكسر math.clamp
-			w = math.clamp(math.floor(vp.X * 0.96), math.min(320, maxW), math.min(maxW, 980))
-			h = math.clamp(math.floor(vp.Y * 0.84), math.min(300, maxH), maxH)
-		else
-			w = math.clamp(CONFIG.frameWidth, math.min(380, maxW), maxW)
-			h = math.clamp(math.min(math.floor(maxH * 0.86), 780), math.min(340, maxH), maxH)
-		end
-		return math.floor(w), math.floor(h)
-	end
-
-	local function setIfChanged(obj, prop, value)
-		if not obj then return end
-		local ok = pcall(function()
-			if obj[prop] ~= value then obj[prop] = value end
-		end)
-		return ok
-	end
-
-	local sheetOpen = false
-	local keyboardLifted = false
-	local function applyLayout(force)
-		local w, h = desiredLayout()
-
-		-- 1) مقياس موحّد
-		local target = scaleFactor()
-		if force or math.abs((uiScale.Scale or 1) - target) > 0.01 then
-			uiScale.Scale = target
-		end
-
-		-- 2) نضمن وجود UIGridLayout + خلود البطاقات داخل منطقة التمرير فقط
-		if scroll and not scroll:FindFirstChildOfClass("UIGridLayout") then
-			local grid = Instance.new("UIGridLayout")
-			grid.Name = "LXProGrid"
-			grid.CellSize = UDim2.fromOffset(100, 120)
-			grid.CellPadding = UDim2.fromOffset(5, 5)
-			grid.Parent = scroll
-			uiScale.Scale = target
-		end
-		if scroll then
-			for _, c in ipairs(scroll:GetChildren()) do
-				if c:IsA("GuiObject") and not c:IsA("UIGridLayout") and c.LayoutOrder ~= -999 then
-					c.LayoutOrder = -999
-				end
-			end
-		end
-		setIfChanged(frame, "Size", UDim2.fromOffset(w, h))
-		frame.BackgroundColor3 = col("bg", Color3.fromRGB(19, 20, 25))
-
-		-- الموقع
-		if CONFIG.frameXD and CONFIG.frameYD and not keyboardLifted then
-			local x = clampNum(CONFIG.frameXD, -w + 90, math.max(viewport().X - 60, 90))
-			local y = clampNum(CONFIG.frameYD, -10, math.max(viewport().Y - 70, 40))
-			setIfChanged(frame, "Position", UDim2.fromOffset(math.floor(x), math.floor(y)))
-		elseif not keyboardLifted then
-			local cx = math.floor((viewport().X - w) / 2)
-			local cy = math.floor(guiInset() + (viewport().Y - guiInset() - h) / 2)
-			setIfChanged(frame, "Position", UDim2.fromOffset(cx, math.max(cy, 4)))
-		end
-
-		-- شريط البحث: بعرض الإطار، ومسار آمن يمين/يسار (مقاسات لمسية + تعويض UIScale)
-		local boxH = compactMode() and 42 or 34
-		local clrW = compactMode() and 42 or 34
-		for _, box in ipairs(searchBoxes) do
-			setIfChanged(box, "Position", UDim2.new(0, 40, 0, 54))
-			setIfChanged(box, "Size", UDim2.new(1, -44 - clrW - 8, 0, boxH))
-			setIfChanged(box, "TextSize", compactMode() and 16 or 14)
-		end
-		for _, clr in ipairs(clearButtons) do
-			setIfChanged(clr, "Position", UDim2.new(1, -clrW - 8, 0, 54))
-			setIfChanged(clr, "Size", UDim2.fromOffset(clrW, boxH))
-			setIfChanged(clr, "TextSize", compactMode() and 18 or 16)
-		end
-
-		-- التبويبات: صف واحد بتمرير أفقي، ارتفاع لمسي 44
-		if categoryScroll and not sheetOpen then
-			setIfChanged(categoryScroll, "Position", UDim2.new(0, 6, 0, compactMode() and 110 or 96))
-			setIfChanged(categoryScroll, "Size", UDim2.new(1, -12, 0, compactMode() and 52 or 44))
-			for _, b in ipairs(categoryScroll:GetChildren()) do
-				if b:IsA("GuiButton") then
-					setIfChanged(b, "TextSize", compactMode() and 15 or 13)
-					if force then b.Size = UDim2.new(0, math.max(b.Size.X.Offset, 88), 1, 0) end
-				end
-			end
-		end
-
-		-- لوحة Wearing + منطقة العناصر
-		local contentTop = compactMode() and 170 or 128
-		local specialTab = sharedEnv.__LXSpecialTab and sharedEnv.__LXSpecialTab()
-		if specialTab then
-			-- تبويبات (Music Player / Accessory Studio) تدير تخطيطها بنفسها — لا نتدخّل
-			if panel then
-				panel.Size = UDim2.new(0, math.min(300, math.max(w - 24, 220)), 0, math.min(math.max(h - 70, 180), 320))
-			end
-			return
-		end
-		if wearingFrame then
-			local show = CONFIG.showWearing and not compactMode()
-			show = show or (CONFIG.showWearing and compactMode() and viewport().X >= 700)
-			if wearingFrame.Visible ~= show and not U.__suppressWearing then
-				wearingFrame.Visible = show
-			end
-			if show then
-				if scroll then
-					setIfChanged(scroll, "Position", UDim2.new(0.27, 0, 0, contentTop))
-					setIfChanged(scroll, "Size", UDim2.new(0.72, 0, 1, -(contentTop + 8)))
-				end
-			else
-				if scroll then
-					setIfChanged(scroll, "Position", UDim2.new(0, 8, 0, contentTop))
-					setIfChanged(scroll, "Size", UDim2.new(1, -16, 1, -(contentTop + 8)))
-				end
-			end
-		end
-
-		if REF.bodyFrame then
-			if REF.bodyFrame.Visible then
-				setIfChanged(REF.bodyFrame, "Position", UDim2.new(0, 8, 0, contentTop))
-				setIfChanged(REF.bodyFrame, "Size", UDim2.new(1, -16, 1, -(contentTop + 8)))
-			end
-		end
-
-		proButton.Position = UDim2.new(1, -98, 0, 6)
-		proButton.Size = UDim2.fromOffset(36, 32)
-
-		if filterWindow then
-			setIfChanged(filterWindow, "Size", UDim2.fromOffset(math.min(300, math.max(w - 30, 220)), math.min(230, math.max(h - 90, 160))))
-			setIfChanged(filterWindow, "Position", UDim2.new(0.5, -math.min(300, math.max(w - 30, 220)) / 2, 0, 96))
-		end
-
-		if panel then
-			panel.Size = UDim2.new(0, math.min(300, math.max(w - 24, 220)), 0, math.min(math.max(h - 70, 180), 320))
-		end
-
-		-- 3) شبكة البطاقات على أساس العرض الحقيقي (بعد UIScale)
-		if sharedEnv.__LXFitGrid and scroll then
-			local innerW = w - 16
-			if CONFIG.showWearing and not compactMode() then innerW = innerW * 0.72 end
-			pcall(sharedEnv.__LXFitGrid, { AbsoluteSize = Vector2.new(innerW, 0) })
-		end
-	end
-
-	--==================== إعادة التخطيط عند تغيّر الشاشة/التبويب ====================
-	local function reconcile()
-		if not frame.Parent then return end
-		applyLayout(false)
-	end
-
-	pcall(function()
-		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-			task.defer(reconcile)
-		end)
-	end)
-	pcall(function()
-		frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-			task.defer(function() applyLayout(false) end)
-		end)
-	end)
-	-- اللعبة/التبويبات تعيد ضبط المقاسات الأصلية — نرجّعها بلطف كل 0.6s
-	task.spawn(function()
-		while frame.Parent do
-			reconcile()
-			task.wait(0.6)
-		end
-	end)
-
-	--==================== سحب محسّن (Touch + Mouse) ====================
-	local drag = { active = false, origin = nil, framePos = nil, moved = false }
-	local function interactiveTarget(obj)
-		while obj and obj ~= frame do
-			if obj:IsA("GuiButton") or obj:IsA("TextBox") or obj:IsA("ScrollingFrame") then return true end
-			obj = obj.Parent
-		end
-		return false
-	end
-	local function beginDrag(input)
-		if input.Target and interactiveTarget(input.Target) then return end
-		drag.active, drag.moved = true, false
-		drag.origin = Vector2.new(input.Position.X, input.Position.Y)
-		drag.framePos = frame.AbsolutePosition
-	end
-	local function updateDrag(x, y)
-		if not drag.active then return end
-		local dx, dy = x - drag.origin.X, y - drag.origin.Y
-		if math.abs(dx) + math.abs(dy) > 5 then drag.moved = true end
-		local vp = viewport()
-		local nx = clampNum(drag.framePos.X + dx, -frame.AbsoluteSize.X + 90, vp.X - 70)
-		local ny = clampNum(drag.framePos.Y + dy, -8, vp.Y - 60)
-		frame.Position = UDim2.fromOffset(math.floor(nx), math.floor(ny))
-	end
-	local function endDrag()
-		if not drag.active then return end
-		drag.active = false
-		if drag.moved then
-			CONFIG.frameXD = math.floor(frame.AbsolutePosition.X)
-			CONFIG.frameYD = math.floor(frame.AbsolutePosition.Y)
-			saveConfig()
-		end
-	end
-
-	frame.InputBegan:Connect(function(input)
-		if not frame.Visible then return end
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			beginDrag(input)
-		end
-	end)
-	frame.InputChanged:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-			updateDrag(input.Position.X, input.Position.Y)
-		end
-	end)
-	frame.InputEnded:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			endDrag()
-		end
-	end)
-	UserInputService.InputChanged:Connect(function(input)
-		if frame.Visible and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-			updateDrag(input.Position.X, input.Position.Y)
-		end
-	end)
-	UserInputService.InputEnded:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			endDrag()
-		end
-	end)
-
-	-- زر التصغير: أكبر + سحب حر
-	if minimizeBtn then
-		minimizeBtn.Size = UDim2.fromOffset(54, 54)
-		minimizeBtn.TextSize = 17
-		minimizeBtn.BackgroundColor3 = col("panel", Color3.fromRGB(26, 28, 36))
-		local m = { active = false, origin = nil, pos = nil, moved = false }
-		local function mBegin(input)
-			m.active, m.moved = true, false
-			m.origin = Vector2.new(input.Position.X, input.Position.Y)
-			m.pos = minimizeBtn.AbsolutePosition
-		end
-		local function mMove(x, y)
-			if not m.active then return end
-			local dx, dy = x - m.origin.X, y - m.origin.Y
-			if math.abs(dx) + math.abs(dy) > 5 then m.moved = true end
-			local vp = viewport()
-			minimizeBtn.Position = UDim2.fromOffset(
-				clampNum(m.pos.X + dx, 2, vp.X - 58),
-				clampNum(m.pos.Y + dy, guiInset(), vp.Y - 58))
-		end
-		local function mEnd()
-			if not m.active then return end
-			m.active = false
-			if m.moved then
-				CONFIG.minX = math.floor(minimizeBtn.AbsolutePosition.X)
-				CONFIG.minY = math.floor(minimizeBtn.AbsolutePosition.Y)
-				saveConfig()
-			end
-		end
-		minimizeBtn.InputBegan:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then mBegin(input) end
-		end)
-		minimizeBtn.InputChanged:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-				mMove(input.Position.X, input.Position.Y)
-			end
-		end)
-		minimizeBtn.InputEnded:Connect(mEnd)
-		UserInputService.InputEnded:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then mEnd() end
-		end)
-		if CONFIG.minX and CONFIG.minY then
-			minimizeBtn.Position = UDim2.fromOffset(CONFIG.minX, CONFIG.minY)
-		end
-	end
-
-	--==================== الكيبورد على الجوال ====================
-	UserInputService.TextBoxFocused:Connect(function(box)
-		if not box:IsDescendantOf(frame) then return end
-		if not isTouch() then return end
-		keyboardLifted = true
-		-- نرفع النافذة فوق الكيبورد الافتراضي (~42% من الشاشة)
-		local vp = viewport()
-		local liftY = math.max(guiInset() + 8, math.floor(vp.Y * 0.20))
-		TweenService:Create(frame, TweenInfo.new(0.18, Enum.EasingStyle.Quad), {
-			Position = UDim2.fromOffset(math.floor(frame.AbsolutePosition.X), liftY)
-		}):Play()
-	end)
-	UserInputService.TextBoxFocusReleased:Connect(function(box)
-		if not box:IsDescendantOf(frame) then return end
-		if not keyboardLifted then return end
-		keyboardLifted = false
-		applyLayout(true)
-	end)
-
-	--==================== تبويب مفعّل ====================
-	local activeTabButton = nil
-	local function paintTab(btn, active)
-		if not btn or not btn.Parent then return end
-		local stroke = btn:FindFirstChildOfClass("UIStroke")
-		TweenService:Create(btn, TweenInfo.new(0.15), {
-			BackgroundColor3 = active and col("accent", Color3.fromRGB(0, 190, 255)) or col("panelAlt", Color3.fromRGB(35, 38, 48))
-		}):Play()
-		if stroke then
-			TweenService:Create(stroke, TweenInfo.new(0.15), {
-				Color = active and col("accent2", Color3.fromRGB(150, 110, 255)) or col("stroke", Color3.fromRGB(58, 64, 82)),
-				Transparency = active and 0 or 0.4,
-			}):Play()
-		end
-	end
-	sharedEnv.__LXSetActiveTab = function(btn)
-		if activeTabButton and activeTabButton ~= btn then paintTab(activeTabButton, false) end
-		activeTabButton = btn
-		paintTab(btn, true)
-		-- إغلاق اللوحة السفلية يتم من داخل openSheet (بعد اختيار تبويب) — مو من هنا
-	end
-
-	--==================== مؤشرات حيّة ====================
-	local fpsLabel
-	local frames, acc = 0, 0
-	if CONFIG.showFps then
-		fpsLabel = Instance.new("TextLabel")
-		fpsLabel.Name = "LXProStats"
-		fpsLabel.Size = UDim2.fromOffset(120, 18)
-		fpsLabel.Position = UDim2.new(0, 8, 1, -18)
-		fpsLabel.BackgroundTransparency = 1
-		fpsLabel.Font = Enum.Font.GothamMedium
-		fpsLabel.TextSize = 11
-		fpsLabel.TextXAlignment = Enum.TextXAlignment.Left
-		fpsLabel.TextColor3 = col("textDim", Color3.fromRGB(165, 174, 196))
-		fpsLabel.Text = "FPS —"
-		fpsLabel.ZIndex = 60
-		fpsLabel.Parent = frame
-		task.spawn(function()
-			while frame.Parent do
-				frames += 1
-				acc += RunService.RenderStepped:Wait()
-				if acc >= 0.5 then
-					local fps = math.floor(frames / acc + 0.5)
-					local items = 0
-					if scroll then items = #scroll:GetChildren() end
-					fpsLabel.Text = string.format("FPS %d · عناصر %d", fps, items)
-					frames, acc = 0, 0
-				end
-			end
-		end)
-	end
-
-	--==================== لوحة Pro: المحتوى ====================
-	local header = addLabel("LYNEX PRO · v" .. UPGRADE_VERSION, 15, col("accent", Color3.fromRGB(0, 190, 255)))
-	header.Font = Enum.Font.GothamBold
-
-	local function refreshCompactText(b)
-		b.Text = "وضع الجوال المكثّف: " .. (CONFIG.compact and "مفعّل ✓" or "متوقف")
-	end
-	local compactBtn = addButton("وضع الجوال المكثّف", col("panelAlt", Color3.fromRGB(35, 38, 48)), function()
-		CONFIG.compact = not CONFIG.compact
-		refreshCompactText(compactBtn)
-		applyLayout(true)
-		saveConfig()
-	end)
-	refreshCompactText(compactBtn)
-
-	local widthSlider = addSlider("عرض الإطار", 380, 900, function() return CONFIG.frameWidth end, function(v)
-		CONFIG.frameWidth = v
-		if CONFIG.compact then return end
-		applyLayout(true)
-		saveConfig()
-	end)
-
-	local wearingBtn
-	wearingBtn = addButton("", col("panelAlt", Color3.fromRGB(35, 38, 48)), function()
-		CONFIG.showWearing = not CONFIG.showWearing
-		wearingBtn.Text = "لوحة Wearing: " .. (CONFIG.showWearing and "ظاهرة" or "مخفية")
-		applyLayout(true)
-		saveConfig()
-	end)
-	wearingBtn.Text = "لوحة Wearing: " .. (CONFIG.showWearing and "ظاهرة" or "مخفية")
-
-	addButton("☰  توسيط الواجهة", col("panelAlt", Color3.fromRGB(35, 38, 48)), function()
-		CONFIG.frameXD, CONFIG.frameYD = nil, nil
-		applyLayout(true)
-		saveConfig()
-	end)
-
-	addButton("↺  استعادة الافتراضي", col("panelAlt", Color3.fromRGB(35, 38, 48)), function()
-		for k, v in pairs(DEFAULTS) do CONFIG[k] = v end
-		refreshCompactText(compactBtn)
-		widthSlider.paint(CONFIG.frameWidth)
-		wearingBtn.Text = "لوحة Wearing: " .. (CONFIG.showWearing and "ظاهرة" or "مخفية")
-		applyLayout(true)
-		saveConfig()
-		notify("تم استعادة الإعدادات الافتراضية", col("accent", Color3.fromRGB(0, 190, 255)))
-	end)
-
-	addButton("⌨  إخفاء الكيبورد", col("panelAlt", Color3.fromRGB(35, 38, 48)), function()
-		local ok = pcall(function() UserInputService:HideKeyboard() end)
-		if not ok then
-			for _, box in ipairs(searchBoxes) do
-				pcall(function() box:ReleaseFocus() end)
-			end
-		end
-	end)
-
-	addButton("👁  إظهار آخر تبويب", col("panelAlt", Color3.fromRGB(35, 38, 48)), function()
-		applyLayout(true)
-		notify("تم إعادة تطبيق التخطيط", col("ok", Color3.fromRGB(120, 220, 150)))
-	end)
-
-	local tip = addLabel("💡 اسحب النافذة من أي مكان فاضي في الأعلى — الموضع والمقاس ينحفظون تلقائيًا لكل مرة.", 11, col("textDim", Color3.fromRGB(165, 174, 196)))
-
-	proButton.MouseButton1Click:Connect(function()
-		panel.Visible = not panel.Visible
-		proStroke.Transparency = panel.Visible and 0 or 0.35
-		TweenService:Create(proButton, TweenInfo.new(0.14), {
-			BackgroundColor3 = panel.Visible and col("accent", Color3.fromRGB(0, 190, 255)) or col("panelAlt", Color3.fromRGB(35, 38, 48))
-		}):Play()
-		if panel.Visible then panel.CanvasPosition = Vector2.new(0, 0) end
-	end)
-
-
-	--==================== شريط التصنيفات السفلي (لمس) ====================
-	-- بدل ما نكرر أزرار التصنيفات، ننقل نفس الشريط داخل لوحة سفلية كبيرة
-	-- فتبقى كل أزرار السكربت الأصلي شغّالة بنفس منطقها.
-	local sheet, sheetToggle, sheetHandle, sheetLabel, sheetClose
-	local sheetClones = {}
-	local function sheetButtons()
-		local out = {}
-		if categoryScroll then
-			for _, c in ipairs(categoryScroll:GetChildren()) do
-				if c:IsA("GuiButton") then table.insert(out, c) end
-			end
-		end
-		return out
-	end
-
-	local function openSheet()
-		if sheetOpen then return end
-		sheetOpen = true
-		if not sheet then
-			sheet = Instance.new("Frame")
-			sheet.Name = "LXProSheet"
-			sheet.BackgroundColor3 = col("panel", Color3.fromRGB(26, 28, 36))
-			sheet.BorderSizePixel = 0
-			sheet.ZIndex = 150
-			sheet.Parent = frame
-			Instance.new("UICorner", sheet).CornerRadius = UDim.new(0, 14)
-			local st = Instance.new("UIStroke", sheet)
-			st.Color = col("stroke", Color3.fromRGB(58, 64, 82))
-			st.Thickness = 1
-			local handle = Instance.new("Frame")
-			sheetHandle = handle
-			handle.Size = UDim2.fromOffset(46, 4)
-			handle.Position = UDim2.new(0.5, -23, 0, 8)
-			handle.BackgroundColor3 = col("stroke", Color3.fromRGB(58, 64, 82))
-			handle.BorderSizePixel = 0
-			handle.ZIndex = 151
-			handle.Parent = sheet
-			Instance.new("UICorner", handle).CornerRadius = UDim.new(1, 0)
-			local lbl = Instance.new("TextLabel")
-			sheetLabel = lbl
-			lbl.Size = UDim2.new(1, -90, 0, 28)
-			lbl.Position = UDim2.fromOffset(14, 14)
-			lbl.BackgroundTransparency = 1
-			lbl.Font = Enum.Font.GothamBold
-			lbl.TextSize = 15
-			lbl.TextXAlignment = Enum.TextXAlignment.Left
-			lbl.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-			lbl.Text = "التصنيفات"
-			lbl.ZIndex = 151
-			lbl.Parent = sheet
-			local close = Instance.new("TextButton")
-			sheetClose = close
-			close.Size = UDim2.fromOffset(54, 32)
-			close.Position = UDim2.new(1, -68, 0, 12)
-			close.BackgroundColor3 = col("panelAlt", Color3.fromRGB(35, 38, 48))
-			close.Text = "✕"
-			close.Font = Enum.Font.GothamBold
-			close.TextSize = 18
-			close.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-			close.ZIndex = 152
-			close.Parent = sheet
-			Instance.new("UICorner", close).CornerRadius = UDim.new(0, 9)
-			close.MouseButton1Click:Connect(function() closeSheet() end)
-		end
-
-		sheet.Visible = true
-		sheet.Position = UDim2.new(0, 6, 1, 0)
-		sheet.Size = UDim2.new(1, -12, 0.62, 0)
-		TweenService:Create(sheet, TweenInfo.new(0.2, Enum.EasingStyle.Quad), {
-			Position = UDim2.new(0, 6, 0.38, -6),
-		}):Play()
-
-		if categoryScroll then
-			-- الشريط الأصلي يبقى مخفيًا على الجوال، والبديل أزرار كبيرة داخل اللوحة
-			categoryScroll.Visible = false
-			local board = sheet:FindFirstChild("LXTabsBoard")
-			if not board then
-				board = Instance.new("Frame")
-				board.Name = "LXTabsBoard"
-				board.BackgroundTransparency = 1
-				board.Position = UDim2.fromOffset(10, 48)
-				board.Size = UDim2.new(1, -20, 1, -58)
-				board.ZIndex = 152
-				board.Parent = sheet
-				local list = Instance.new("UIListLayout")
-				list.FillDirection = Enum.FillDirection.Horizontal
-				list.Wraps = true
-				list.Padding = UDim.new(0, 8)
-				list.SortOrder = Enum.SortOrder.LayoutOrder
-				list.Parent = board
-			end
-			for c in pairs(sheetClones) do
-				if c and c.Parent then c:Destroy() end
-			end
-			sheetClones = {}
-			local idx = 0
-			for _, b in ipairs(sheetButtons()) do
-				idx += 1
-				local tile = Instance.new("TextButton")
-				tile.Name = "LXTile" .. idx
-				tile.Text = b.Text
-				tile.Font = Enum.Font.GothamBold
-				tile.TextSize = 14
-				tile.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-				tile.BackgroundColor3 = col("panelAlt", Color3.fromRGB(35, 38, 48))
-				tile.AutoButtonColor = false
-				tile.Size = UDim2.fromOffset(116, 46)
-				tile.LayoutOrder = idx
-				tile.ZIndex = 153
-				tile.Parent = board
-				Instance.new("UICorner", tile).CornerRadius = UDim.new(0, 10)
-				local cStroke = Instance.new("UIStroke", tile)
-				cStroke.Color = col("stroke", Color3.fromRGB(58, 64, 82))
-				cStroke.Thickness = 1
-				cStroke.Transparency = 0.4
-				tile.MouseEnter:Connect(function()
-					TweenService:Create(tile, TweenInfo.new(0.12), { BackgroundColor3 = col("accent", Color3.fromRGB(0, 190, 255)) }):Play()
-				end)
-				tile.MouseLeave:Connect(function()
-					TweenService:Create(tile, TweenInfo.new(0.15), { BackgroundColor3 = col("panelAlt", Color3.fromRGB(35, 38, 48)) }):Play()
-				end)
-				tile.MouseButton1Click:Connect(function()
-					if not b.Parent then return end
-					tile.BackgroundColor3 = col("accent", Color3.fromRGB(0, 190, 255))
-					pcall(function() b.MouseButton1Click:Fire() end)
-					task.delay(0.25, function() if sheetOpen then closeSheet() end end)
-				end)
-				sheetClones[tile] = true
-			end
-		end
-	end
-
-	function closeSheet(instant)
-		if not sheetOpen then return end
-		sheetOpen = false
-		-- نرجّع شريط التصنيفات فورًا (الحركة شكلية فقط)
-		if categoryScroll then
-			categoryScroll.Parent = frame
-			local list = categoryScroll:FindFirstChildOfClass("UIListLayout")
-			if list then
-				list.Wraps = false
-				list.FillDirection = Enum.FillDirection.Horizontal
-				list.Padding = UDim.new(0, 6)
-			end
-			for _, b in ipairs(sheetButtons()) do
-				b.Size = UDim2.new(0, b:GetAttribute("LXW") or 100, 1, 0)
-			end
-			categoryScroll.ScrollingDirection = Enum.ScrollingDirection.X
-			categoryScroll.AutomaticCanvasSize = Enum.AutomaticSize.X
-			categoryScroll.Visible = not isTouch()
-		end
-		if sheet and sheet.Parent then
-			sheet.Visible = false   -- إخفاء فوري: يعتمد على الحالة بعد النقل، ما فيه تأخير
-		end
-		applyLayout(true)
-	end
-
-	if isTouch() then
-		-- زر "التصنيفات" بجانب ⚙
-		sheetToggle = Instance.new("TextButton")
-		sheetToggle.Name = "LXProTabsBtn"
-		sheetToggle.Size = UDim2.fromOffset(104, 32)
-		sheetToggle.Position = UDim2.new(1, -208, 0, 6)
-		sheetToggle.BackgroundColor3 = col("panelAlt", Color3.fromRGB(35, 38, 48))
-		sheetToggle.Text = "☰ التصنيفات"
-		sheetToggle.Font = Enum.Font.GothamBold
-		sheetToggle.TextSize = 12
-		sheetToggle.TextColor3 = col("text", Color3.fromRGB(240, 244, 252))
-		sheetToggle.ZIndex = 60
-		sheetToggle.Parent = titleBar or frame
-		Instance.new("UICorner", sheetToggle).CornerRadius = UDim.new(0, 9)
-		local tStroke = Instance.new("UIStroke", sheetToggle)
-		tStroke.Color = col("accent2", Color3.fromRGB(150, 110, 255))
-		tStroke.Thickness = 1
-		tStroke.Transparency = 0.4
-		sheetToggle.MouseButton1Click:Connect(function()
-			if sheetOpen then closeSheet() else openSheet() end
-		end)
-		-- شريط التصنيفات الأصلي يُخفى على اللمس (مساحة أكبر للعناصر)
-		task.delay(0.5, function()
-			if categoryScroll then categoryScroll.Visible = false end
-		end)
-		sharedEnv.__LXOpenSheet = openSheet
-		sharedEnv.__LXCloseSheet = closeSheet
-
-		-- الإغلاق بالسحب للأسفل من المقبض
-		if sheetHandle then
-			local sd = { active = false, y0 = 0, openY = 0 }
-			sheetHandle.InputBegan:Connect(function(input)
-				if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-					sd.active = true
-					sd.y0 = input.Position.Y
-					sd.frameH = frame.AbsoluteSize.Y
-				end
-			end)
-			UserInputService.InputChanged:Connect(function(input)
-				if not sd.active then return end
-				if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-					local dy = math.max(0, input.Position.Y - sd.y0)
-					local baseY = (sd.frameH * 0.38) - 6
-					local offY = math.min(baseY + dy, sd.frameH + 10)
-					sheet.Position = UDim2.new(0, 6, 0, offY)
-				end
-			end)
-			UserInputService.InputEnded:Connect(function(input)
-				if not sd.active then return end
-				if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-					sd.active = false
-					local dy = math.max(0, input.Position.Y - sd.y0)
-					if dy > math.max(sheet.AbsoluteSize.Y * 0.22, 70) then
-						closeSheet()
-					else
-						TweenService:Create(sheet, TweenInfo.new(0.15, Enum.EasingStyle.Quad), {
-							Position = UDim2.new(0, 6, 0.38, -6),
-						}):Play()
-					end
-				end
-			end)
-		end
-	end
-
-	--==================== تشغيل ====================
-	applyLayout(true)
-	task.delay(0.6, function() applyLayout(true) end)
-	U.applyLayout = applyLayout
-
-	notify("Lynex Pro v" .. UPGRADE_VERSION .. " جاهز — اضغط ⚙ بالأعلى", col("accent", Color3.fromRGB(0, 190, 255)))
-
-	_G.__LXProUnload = function()
-		if panel then pcall(function() panel:Destroy() end) end
-		if proButton then pcall(function() proButton:Destroy() end) end
-		if toastHolder then pcall(function() toastHolder:Destroy() end) end
-		if fpsLabel then pcall(function() fpsLabel:Destroy() end) end
-		sharedEnv.__LXSetActiveTab = nil
-	end
-end
-
-end
-if type(sharedEnv.__LXProMain) == "function" then task.spawn(sharedEnv.__LXProMain) end -- Pro: تشغيل الطبقة
---==[ LY N E X  PRO ·   end   ]==--
