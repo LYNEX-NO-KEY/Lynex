@@ -84,31 +84,27 @@ gui.IgnoreGuiInset = true
 gui.Parent = player.PlayerGui
 
 local frame = Instance.new("Frame")
-frame.AnchorPoint = Vector2.new(0.5, 0.5)
-frame.Position = UDim2.new(0.5, 0, 0.5, 0)
 frame.Size = UDim2.new(0, 580, 0, 340)
+frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
 frame.BackgroundColor3 = Color3.fromRGB(18, 28, 46)
 frame.BorderSizePixel = 0
 frame.Active = true
 frame.Visible = true
 frame.Parent = gui
 local SPECIAL_TAB_ACTIVE = false
-local function getResponsiveFrameSize()
+local DEFAULT_FRAME_SIZE = UDim2.new(0, 580, 0, 340)
+local mobileScale = Instance.new("UIScale")
+mobileScale.Parent = frame
+local function updateMobileScale()
     local camera = workspace.CurrentCamera
-    local viewport = camera and camera.ViewportSize or Vector2.new(580, 340)
-    local width = math.min(740, math.max(240, viewport.X - 20))
-    local height = math.min(560, math.max(240, viewport.Y - 24))
-    return UDim2.new(0, width, 0, height)
+    if not camera then return end
+    local viewport = camera.ViewportSize
+    mobileScale.Scale = math.max(0.42, math.min(1, (viewport.X - 20) / 580, (viewport.Y - 24) / 340))
 end
-local DEFAULT_FRAME_SIZE = getResponsiveFrameSize()
-frame.Size = DEFAULT_FRAME_SIZE
-local function refreshResponsiveFrame()
-    DEFAULT_FRAME_SIZE = getResponsiveFrameSize()
-    frame.Size = DEFAULT_FRAME_SIZE
-    frame.Position = UDim2.new(0.5, 0, 0.5, 0)
-end
+updateMobileScale()
 if workspace.CurrentCamera then
-    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(refreshResponsiveFrame)
+    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateMobileScale)
 end
 local function addModalFit(modal, baseWidth, baseHeight)
     local scale = Instance.new("UIScale")
