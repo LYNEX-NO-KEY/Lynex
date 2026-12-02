@@ -1128,11 +1128,14 @@ local TABS = {
     { id = "player",        name = "الاعب",             icon = "●"  },
     { id = "autofish",      name = "صيد تلقائي",        icon = "≋"  },
     { id = "modifyres",     name = "تعديل على السكن",    icon = "🏠" },
+    { id = "micban",        name = "مانع باند المايك",   icon = "🎙️" },
+    { id = "fling",         name = "تطير اللاعبين",      icon = "💨" },
+    { id = "hideinfo",      name = "اخفاء معلومات الاعب", icon = "🙈" },
     { id = "car",           name = "تحكم بالسياره",     icon = "🚗" },
     { id = "unclemazrouk",  name = "المهمة العم مرزوق", icon = "✦"  },
     { id = "admin",         name = "كشف الادمن",        icon = "★"  },
     { id = "view",          name = "مشاهده اللاعبين",   icon = "◎"  },
-    { id = "flypc",         name = "طيران بالبي سي",    icon = "✈"  },
+    { id = "flypc",         name = "fly1, fly2",        icon = "✈"  },
     { id = "dances",        name = "رقصات",             icon = "💃" },
     { id = "animationpacks",name = "جميع المشيات",      icon = "🎬" },
     { id = "autopiano",     name = "عزف البيانو تلقائي",icon = "🎹" },
@@ -1518,9 +1521,8 @@ end
 do
     pcall(function()
         local DEV_ROWS = {
-            { icon = "★", role = "اونر ديسكورد",  name = "Ghaith", discord = "oday9734",   canCopy = true  },
-            { icon = "⚒", role = "مطور السكربت",  name = "Habash", discord = "غير معروف", canCopy = false },
-            { icon = "✦", role = "مساعد المطور",  name = "hamza",  discord = "hamza.abc0", canCopy = true  },
+            { icon = "⚒", role = "مطور السكربت",       name = "Habash", discord = "غير معروف", canCopy = false },
+            { icon = "✦", role = "Assistant Developer", name = "Zombie", discord = "غير معروف", canCopy = false },
         }
 
         local devRowH = 44
@@ -2153,7 +2155,7 @@ local NEWS_DATA = {
     { title = "Dances Tab", body = "New Dances tab added (💃).", date = "2025-10-30" },
     { title = "Animation Packs Tab", body = "New Animation Packs tab added (🎬).", date = "2025-10-30" },
     { title = "Auto Piano Tab", body = "New Auto Piano tab added (🎹).", date = "2025-10-30" },
-    { title = "Fly PC Tab", body = "New Fly PC tab added (✈).", date = "2025-11-01" },
+    { title = "Fly1, Fly2 Tab", body = "New Fly1, Fly2 tab added (✈).", date = "2025-11-01" },
     { title = "auto Handcuff Tab", body = "New auto Handcuff tab added (🔗).", date = "2025-11-04" },
     { title = "auto Rope Tab", body = "New auto Rope tab added (🪢).", date = "2025-11-04" },
     { title = "Automatic strike Tab", body = "New Automatic strike tab added (⚡).", date = "2025-11-04" },
@@ -3631,6 +3633,495 @@ do
 end
 
 --==================================================================
+-- 16.103) 🎙️ مانع باند المايك (Anti-VCB Script)
+--==================================================================
+do
+	local SECTION_URL = "https://raw.githubusercontent.com/imshrak/anti-vcb/refs/heads/main/main"
+
+	local micbanPage = createPage("micban", true)
+	create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, micbanPage)
+	create("UIPadding", {
+		PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 6),
+	}, micbanPage)
+
+	local hHeaderCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 86),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 1, ZIndex = 4,
+	}, micbanPage)
+	addCorner(12, hHeaderCard); addStroke(THEME.BORDER, 1, 0.15, hHeaderCard)
+
+	local hIconFrame = create("Frame", {
+		Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 12, 0.5, -30),
+		BackgroundColor3 = THEME.P_MAIN, BorderSizePixel = 0, ZIndex = 5,
+	}, hHeaderCard)
+	addCorner(30, hIconFrame)
+	addStroke(THEME.P_GLOW, 1.5, 0.2, hIconFrame)
+	addGradient(hIconFrame, {
+		ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+		ColorSequenceKeypoint.new(1, THEME.P_BRIGHT),
+	}, 45)
+	create("TextLabel", {
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+		Text = "🎙️", Font = FONT.Logo, TextSize = 28,
+		TextColor3 = THEME.TX_MAIN, ZIndex = 6,
+	}, hIconFrame)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -88, 0, 22), Position = UDim2.new(0, 82, 0, 14),
+		BackgroundTransparency = 1, Text = "مانع باند المايك",
+		Font = FONT.Logo, TextSize = 16, TextColor3 = THEME.TX_MAIN,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hHeaderCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -88, 0, 40), Position = UDim2.new(0, 82, 0, 38),
+		BackgroundTransparency = 1,
+		Text = "Anti-VCB — Mic Ban Preventer: يحمّل ويشغّل سكربت منع باند المايك للألعاب المدعومة.",
+		Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hHeaderCard)
+
+	local hActionCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 114),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 2, ZIndex = 4,
+	}, micbanPage)
+	addCorner(12, hActionCard); addStroke(THEME.BORDER, 1, 0.15, hActionCard)
+
+	local hStatus = create("TextLabel", {
+		Name = "MicBanStatus",
+		Size = UDim2.new(1, -24, 0, 18), Position = UDim2.new(0, 12, 0, 10),
+		BackgroundTransparency = 1, Text = "⏸  Status: Idle",
+		Font = FONT.Medium, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hActionCard)
+
+	local hLoadBtn = create("TextButton", {
+		Name = "MicBanLoadBtn",
+		Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 0, 36),
+		BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
+		Text = "🎙️  Load Mic Ban Preventer",
+		Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN, ZIndex = 5,
+	}, hActionCard)
+	addCorner(10, hLoadBtn)
+	local hLoadStroke = addStroke(THEME.P_GLOW, 2, 0.2, hLoadBtn)
+	addGradient(hLoadBtn, {
+		ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+		ColorSequenceKeypoint.new(0.5, THEME.P_BRIGHT),
+		ColorSequenceKeypoint.new(1, THEME.P_MAIN),
+	}, 90)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -24, 0, 16), Position = UDim2.new(0, 12, 0, 92),
+		BackgroundTransparency = 1,
+		Text = "⚠ Requires HTTP + loadstring",
+		Font = FONT.Regular, TextSize = 9, TextColor3 = THEME.TX_SUBTLE,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hActionCard)
+
+	local hInstrCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 146),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 3, ZIndex = 4,
+	}, micbanPage)
+	addCorner(12, hInstrCard); addStroke(THEME.BORDER, 1, 0.15, hInstrCard)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 12, 0, 8),
+		BackgroundTransparency = 1, Text = "✦  INSTRUCTIONS",
+		Font = FONT.Bold, TextSize = 12, TextColor3 = THEME.P_GLOW,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hInstrCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 12, 0, 36),
+		BackgroundTransparency = 1,
+		Text = "Press the button above to load the Mic Ban Preventer script.",
+		Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hInstrCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 40), Position = UDim2.new(0, 12, 0, 76),
+		BackgroundTransparency = 1,
+		Text = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت مانع باند المايك.",
+		Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hInstrCard)
+
+	local hLoadBusy = false
+	local function setHStatus(text, color)
+		hStatus.Text = text
+		hStatus.TextColor3 = color or THEME.TX_DIM
+	end
+
+	hLoadBtn.MouseButton1Click:Connect(function()
+		if hLoadBusy then return end
+		hLoadBusy = true
+		local origText = "🎙️  Load Mic Ban Preventer"
+		local origBg = THEME.P_MAIN
+		hLoadBtn.Text = "⏳  Loading…"
+		hLoadBtn.BackgroundColor3 = THEME.BG_CARD_HI
+		setHStatus("⏳  Fetching script…", THEME.TX_DIM)
+
+		task.spawn(function()
+			local success, errMsg = false, nil
+			local ok, ret1, ret2 = pcall(function()
+				local body = fetchUrl(SECTION_URL)
+				if not body then return false, "Download failed" end
+				if typeof(loadstring) ~= "function" then return false, "loadstring unavailable" end
+				local fn, compileErr = loadstring(body)
+				if not fn then return false, "Compile error: " .. tostring(compileErr) end
+				local runOk, runErr = pcall(fn)
+				if not runOk then return false, "Runtime error: " .. tostring(runErr) end
+				return true
+			end)
+			if ok then
+				if ret1 == true then success = true else errMsg = ret2 or "Unknown error" end
+			else errMsg = tostring(ret1) end
+			task.wait(0.25)
+			hLoadBusy = false
+			hLoadBtn.Text = origText
+			hLoadBtn.BackgroundColor3 = origBg
+			if success then
+				setHStatus("✓  Script executed successfully", THEME.OK)
+				showToast("✓  تم تحميل سكربت مانع باند المايك")
+			else
+				warn("[LYNEX] Failed:", errMsg)
+				setHStatus("✕  " .. (errMsg or "Unknown error"), THEME.DANGER_HI)
+				showToast("✕  " .. (errMsg or "Unknown error"))
+			end
+		end)
+	end)
+	styleActionButton(hLoadBtn, hLoadStroke)
+	print("[LYNEX] ✓ مانع باند المايك (Anti-VCB) section loaded OK")
+end
+
+--==================================================================
+-- 16.104) 💨 تطير اللاعبين (Fling Script)
+--==================================================================
+do
+	local SECTION_URL = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Fling"
+
+	local flingPage = createPage("fling", true)
+	create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, flingPage)
+	create("UIPadding", {
+		PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 6),
+	}, flingPage)
+
+	local hHeaderCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 86),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 1, ZIndex = 4,
+	}, flingPage)
+	addCorner(12, hHeaderCard); addStroke(THEME.BORDER, 1, 0.15, hHeaderCard)
+
+	local hIconFrame = create("Frame", {
+		Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 12, 0.5, -30),
+		BackgroundColor3 = THEME.P_MAIN, BorderSizePixel = 0, ZIndex = 5,
+	}, hHeaderCard)
+	addCorner(30, hIconFrame)
+	addStroke(THEME.P_GLOW, 1.5, 0.2, hIconFrame)
+	addGradient(hIconFrame, {
+		ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+		ColorSequenceKeypoint.new(1, THEME.P_BRIGHT),
+	}, 45)
+	create("TextLabel", {
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+		Text = "💨", Font = FONT.Logo, TextSize = 28,
+		TextColor3 = THEME.TX_MAIN, ZIndex = 6,
+	}, hIconFrame)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -88, 0, 22), Position = UDim2.new(0, 82, 0, 14),
+		BackgroundTransparency = 1, Text = "تطير اللاعبين",
+		Font = FONT.Logo, TextSize = 16, TextColor3 = THEME.TX_MAIN,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hHeaderCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -88, 0, 40), Position = UDim2.new(0, 82, 0, 38),
+		BackgroundTransparency = 1,
+		Text = "Fling — يحمّل ويشغّل سكربت تطير اللاعبين (Fling) للألعاب المدعومة.",
+		Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hHeaderCard)
+
+	local hActionCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 114),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 2, ZIndex = 4,
+	}, flingPage)
+	addCorner(12, hActionCard); addStroke(THEME.BORDER, 1, 0.15, hActionCard)
+
+	local hStatus = create("TextLabel", {
+		Name = "FlingStatus",
+		Size = UDim2.new(1, -24, 0, 18), Position = UDim2.new(0, 12, 0, 10),
+		BackgroundTransparency = 1, Text = "⏸  Status: Idle",
+		Font = FONT.Medium, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hActionCard)
+
+	local hLoadBtn = create("TextButton", {
+		Name = "FlingLoadBtn",
+		Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 0, 36),
+		BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
+		Text = "💨  Load Fling Script",
+		Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN, ZIndex = 5,
+	}, hActionCard)
+	addCorner(10, hLoadBtn)
+	local hLoadStroke = addStroke(THEME.P_GLOW, 2, 0.2, hLoadBtn)
+	addGradient(hLoadBtn, {
+		ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+		ColorSequenceKeypoint.new(0.5, THEME.P_BRIGHT),
+		ColorSequenceKeypoint.new(1, THEME.P_MAIN),
+	}, 90)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -24, 0, 16), Position = UDim2.new(0, 12, 0, 92),
+		BackgroundTransparency = 1,
+		Text = "⚠ Requires HTTP + loadstring",
+		Font = FONT.Regular, TextSize = 9, TextColor3 = THEME.TX_SUBTLE,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hActionCard)
+
+	local hInstrCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 146),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 3, ZIndex = 4,
+	}, flingPage)
+	addCorner(12, hInstrCard); addStroke(THEME.BORDER, 1, 0.15, hInstrCard)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 12, 0, 8),
+		BackgroundTransparency = 1, Text = "✦  INSTRUCTIONS",
+		Font = FONT.Bold, TextSize = 12, TextColor3 = THEME.P_GLOW,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hInstrCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 12, 0, 36),
+		BackgroundTransparency = 1,
+		Text = "Press the button above to load the Fling script.",
+		Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hInstrCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 40), Position = UDim2.new(0, 12, 0, 76),
+		BackgroundTransparency = 1,
+		Text = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت تطير اللاعبين.",
+		Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hInstrCard)
+
+	local hLoadBusy = false
+	local function setHStatus(text, color)
+		hStatus.Text = text
+		hStatus.TextColor3 = color or THEME.TX_DIM
+	end
+
+	hLoadBtn.MouseButton1Click:Connect(function()
+		if hLoadBusy then return end
+		hLoadBusy = true
+		local origText = "💨  Load Fling Script"
+		local origBg = THEME.P_MAIN
+		hLoadBtn.Text = "⏳  Loading…"
+		hLoadBtn.BackgroundColor3 = THEME.BG_CARD_HI
+		setHStatus("⏳  Fetching script…", THEME.TX_DIM)
+
+		task.spawn(function()
+			local success, errMsg = false, nil
+			local ok, ret1, ret2 = pcall(function()
+				local body = fetchUrl(SECTION_URL)
+				if not body then return false, "Download failed" end
+				if typeof(loadstring) ~= "function" then return false, "loadstring unavailable" end
+				local fn, compileErr = loadstring(body)
+				if not fn then return false, "Compile error: " .. tostring(compileErr) end
+				local runOk, runErr = pcall(fn)
+				if not runOk then return false, "Runtime error: " .. tostring(runErr) end
+				return true
+			end)
+			if ok then
+				if ret1 == true then success = true else errMsg = ret2 or "Unknown error" end
+			else errMsg = tostring(ret1) end
+			task.wait(0.25)
+			hLoadBusy = false
+			hLoadBtn.Text = origText
+			hLoadBtn.BackgroundColor3 = origBg
+			if success then
+				setHStatus("✓  Script executed successfully", THEME.OK)
+				showToast("✓  تم تحميل سكربت تطير اللاعبين")
+			else
+				warn("[LYNEX] Failed:", errMsg)
+				setHStatus("✕  " .. (errMsg or "Unknown error"), THEME.DANGER_HI)
+				showToast("✕  " .. (errMsg or "Unknown error"))
+			end
+		end)
+	end)
+	styleActionButton(hLoadBtn, hLoadStroke)
+	print("[LYNEX] ✓ تطير اللاعبين (Fling) section loaded OK")
+end
+
+--==================================================================
+-- 16.105) 🙈 اخفاء معلومات الاعب (Hide Info Script)
+--==================================================================
+do
+	local SECTION_URL = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Hide"
+
+	local hideinfoPage = createPage("hideinfo", true)
+	create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, hideinfoPage)
+	create("UIPadding", {
+		PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 6),
+	}, hideinfoPage)
+
+	local hHeaderCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 86),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 1, ZIndex = 4,
+	}, hideinfoPage)
+	addCorner(12, hHeaderCard); addStroke(THEME.BORDER, 1, 0.15, hHeaderCard)
+
+	local hIconFrame = create("Frame", {
+		Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 12, 0.5, -30),
+		BackgroundColor3 = THEME.P_MAIN, BorderSizePixel = 0, ZIndex = 5,
+	}, hHeaderCard)
+	addCorner(30, hIconFrame)
+	addStroke(THEME.P_GLOW, 1.5, 0.2, hIconFrame)
+	addGradient(hIconFrame, {
+		ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+		ColorSequenceKeypoint.new(1, THEME.P_BRIGHT),
+	}, 45)
+	create("TextLabel", {
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+		Text = "🙈", Font = FONT.Logo, TextSize = 28,
+		TextColor3 = THEME.TX_MAIN, ZIndex = 6,
+	}, hIconFrame)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -88, 0, 22), Position = UDim2.new(0, 82, 0, 14),
+		BackgroundTransparency = 1, Text = "اخفاء معلومات الاعب",
+		Font = FONT.Logo, TextSize = 16, TextColor3 = THEME.TX_MAIN,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hHeaderCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -88, 0, 40), Position = UDim2.new(0, 82, 0, 38),
+		BackgroundTransparency = 1,
+		Text = "Hide Player Info — يحمّل ويشغّل سكربت إخفاء معلومات اللاعب للألعاب المدعومة.",
+		Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hHeaderCard)
+
+	local hActionCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 114),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 2, ZIndex = 4,
+	}, hideinfoPage)
+	addCorner(12, hActionCard); addStroke(THEME.BORDER, 1, 0.15, hActionCard)
+
+	local hStatus = create("TextLabel", {
+		Name = "HideInfoStatus",
+		Size = UDim2.new(1, -24, 0, 18), Position = UDim2.new(0, 12, 0, 10),
+		BackgroundTransparency = 1, Text = "⏸  Status: Idle",
+		Font = FONT.Medium, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hActionCard)
+
+	local hLoadBtn = create("TextButton", {
+		Name = "HideInfoLoadBtn",
+		Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 0, 36),
+		BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
+		Text = "🙈  Load Hide Player Info Script",
+		Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN, ZIndex = 5,
+	}, hActionCard)
+	addCorner(10, hLoadBtn)
+	local hLoadStroke = addStroke(THEME.P_GLOW, 2, 0.2, hLoadBtn)
+	addGradient(hLoadBtn, {
+		ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+		ColorSequenceKeypoint.new(0.5, THEME.P_BRIGHT),
+		ColorSequenceKeypoint.new(1, THEME.P_MAIN),
+	}, 90)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -24, 0, 16), Position = UDim2.new(0, 12, 0, 92),
+		BackgroundTransparency = 1,
+		Text = "⚠ Requires HTTP + loadstring",
+		Font = FONT.Regular, TextSize = 9, TextColor3 = THEME.TX_SUBTLE,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hActionCard)
+
+	local hInstrCard = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 146),
+		BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+		BorderSizePixel = 0, LayoutOrder = 3, ZIndex = 4,
+	}, hideinfoPage)
+	addCorner(12, hInstrCard); addStroke(THEME.BORDER, 1, 0.15, hInstrCard)
+
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 12, 0, 8),
+		BackgroundTransparency = 1, Text = "✦  INSTRUCTIONS",
+		Font = FONT.Bold, TextSize = 12, TextColor3 = THEME.P_GLOW,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+	}, hInstrCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 12, 0, 36),
+		BackgroundTransparency = 1,
+		Text = "Press the button above to load the Hide Player Info script.",
+		Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hInstrCard)
+	create("TextLabel", {
+		Size = UDim2.new(1, -20, 0, 40), Position = UDim2.new(0, 12, 0, 76),
+		BackgroundTransparency = 1,
+		Text = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت اخفاء معلومات الاعب.",
+		Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+		TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+	}, hInstrCard)
+
+	local hLoadBusy = false
+	local function setHStatus(text, color)
+		hStatus.Text = text
+		hStatus.TextColor3 = color or THEME.TX_DIM
+	end
+
+	hLoadBtn.MouseButton1Click:Connect(function()
+		if hLoadBusy then return end
+		hLoadBusy = true
+		local origText = "🙈  Load Hide Player Info Script"
+		local origBg = THEME.P_MAIN
+		hLoadBtn.Text = "⏳  Loading…"
+		hLoadBtn.BackgroundColor3 = THEME.BG_CARD_HI
+		setHStatus("⏳  Fetching script…", THEME.TX_DIM)
+
+		task.spawn(function()
+			local success, errMsg = false, nil
+			local ok, ret1, ret2 = pcall(function()
+				local body = fetchUrl(SECTION_URL)
+				if not body then return false, "Download failed" end
+				if typeof(loadstring) ~= "function" then return false, "loadstring unavailable" end
+				local fn, compileErr = loadstring(body)
+				if not fn then return false, "Compile error: " .. tostring(compileErr) end
+				local runOk, runErr = pcall(fn)
+				if not runOk then return false, "Runtime error: " .. tostring(runErr) end
+				return true
+			end)
+			if ok then
+				if ret1 == true then success = true else errMsg = ret2 or "Unknown error" end
+			else errMsg = tostring(ret1) end
+			task.wait(0.25)
+			hLoadBusy = false
+			hLoadBtn.Text = origText
+			hLoadBtn.BackgroundColor3 = origBg
+			if success then
+				setHStatus("✓  Script executed successfully", THEME.OK)
+				showToast("✓  تم تحميل سكربت اخفاء معلومات الاعب")
+			else
+				warn("[LYNEX] Failed:", errMsg)
+				setHStatus("✕  " .. (errMsg or "Unknown error"), THEME.DANGER_HI)
+				showToast("✕  " .. (errMsg or "Unknown error"))
+			end
+		end)
+	end)
+	styleActionButton(hLoadBtn, hLoadStroke)
+	print("[LYNEX] ✓ اخفاء معلومات الاعب (Hide Info) section loaded OK")
+end
+
+--==================================================================
 -- 16.8) Car Page
 --==================================================================
 do
@@ -4277,9 +4768,9 @@ do
 end
 
 --==================================================================
--- 16.8c0b) ✈ Fly PC Page
+-- 16.8c0b) ✈ Fly1, Fly2 Page
 --==================================================================
-print("[LYNEX] Section 16.8c0b — Fly PC loading...")
+print("[LYNEX] Section 16.8c0b — Fly1, Fly2 loading...")
 
 do
     local FLYPC_URL = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Fly%20PC"
@@ -4315,13 +4806,13 @@ do
 
         create("TextLabel", {
             Size = UDim2.new(1, -88, 0, 22), Position = UDim2.new(0, 82, 0, 14),
-            BackgroundTransparency = 1, Text = "Fly PC Script",
+            BackgroundTransparency = 1, Text = "Fly1, Fly2 Script",
             Font = FONT.Logo, TextSize = 16, TextColor3 = THEME.TX_MAIN,
             TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
         }, fpHeaderCard)
         create("TextLabel", {
             Size = UDim2.new(1, -88, 0, 40), Position = UDim2.new(0, 82, 0, 38),
-            BackgroundTransparency = 1, Text = "Fly PC Script — click load to run.",
+            BackgroundTransparency = 1, Text = "Fly1, Fly2 Script — click load to run.",
             Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
             TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
         }, fpHeaderCard)
@@ -4343,7 +4834,7 @@ do
         local fpLoadBtn = create("TextButton", {
             Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 0, 36),
             BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
-            Text = "◈  Load Fly PC Script",
+            Text = "◈  Load Fly1, Fly2 Script",
             Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN, ZIndex = 5,
         }, fpActionCard)
         addCorner(10, fpLoadBtn)
@@ -4376,13 +4867,13 @@ do
         }, fpInstrCard)
         create("TextLabel", {
             Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 12, 0, 36),
-            BackgroundTransparency = 1, Text = "Press the button above to load and run the Fly PC script.",
+            BackgroundTransparency = 1, Text = "Press the button above to load and run the Fly1, Fly2 script.",
             Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
             TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
         }, fpInstrCard)
         create("TextLabel", {
             Size = UDim2.new(1, -20, 0, 40), Position = UDim2.new(0, 12, 0, 76),
-            BackgroundTransparency = 1, Text = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت Fly PC.",
+            BackgroundTransparency = 1, Text = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت Fly1, Fly2.",
             Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
             TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
         }, fpInstrCard)
@@ -4396,7 +4887,7 @@ do
         fpLoadBtn.MouseButton1Click:Connect(function()
             if fpLoadBusy then return end
             fpLoadBusy = true
-            local origText = "◈  Load Fly PC Script"
+            local origText = "◈  Load Fly1, Fly2 Script"
             local origBg = THEME.P_MAIN
             fpLoadBtn.Text = "⏳  Loading…"
             fpLoadBtn.BackgroundColor3 = THEME.BG_CARD_HI
@@ -4410,10 +4901,10 @@ do
                 fpLoadBtn.Text = origText
                 fpLoadBtn.BackgroundColor3 = origBg
                 if ok then
-                    setFpStatus("✓  Fly PC Script executed successfully", THEME.OK)
-                    showToast("✓  Fly PC Script loaded")
+                    setFpStatus("✓  Fly1, Fly2 Script executed successfully", THEME.OK)
+                    showToast("✓  Fly1, Fly2 Script loaded")
                 else
-                    warn("[LYNEX Fly PC] Failed:", err)
+                    warn("[LYNEX Fly1, Fly2] Failed:", err)
                     setFpStatus("✕  " .. tostring(err), THEME.DANGER_HI)
                     showToast("✕  " .. tostring(err))
                 end
@@ -4423,14 +4914,14 @@ do
     end)
 
     if okFlyPC then
-        print("[LYNEX] ✓ Fly PC section loaded OK")
+        print("[LYNEX] ✓ Fly1, Fly2 section loaded OK")
     else
-        warn("[LYNEX] ✗ Fly PC section FAILED:", errFlyPC)
+        warn("[LYNEX] ✗ Fly1, Fly2 section FAILED:", errFlyPC)
         if not flypcPage then
             flypcPage = createPage("flypc", true)
             create("TextLabel", {
                 Size = UDim2.new(1, 0, 0, 80), BackgroundTransparency = 1,
-                Text = "⚠ Failed to load Fly PC tab:\n\n" .. tostring(errFlyPC),
+                Text = "⚠ Failed to load Fly1, Fly2 tab:\n\n" .. tostring(errFlyPC),
                 Font = FONT.Medium, TextSize = 11, TextColor3 = THEME.DANGER_HI,
                 TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Center,
             }, flypcPage)
@@ -11032,6 +11523,13 @@ do
             return c
         end
 
+        makeUpdCard("⭐  الأحدث — ثلاثة تبويبات جديدة + تعديلات",
+            "• تبويب 🎙️ مانع باند المايك: زر يحمّل ويشغّل سكربت Anti-VCB لمنع باند المايك.\n" ..
+            "• تبويب 💨 تطير اللاعبين: زر يحمّل ويشغّل سكربت Fling بضغطة وحدة.\n" ..
+            "• تبويب 🙈 اخفاء معلومات الاعب: زر يحمّل ويشغّل سكربت إخفاء معلومات اللاعب.\n" ..
+            "• تغيير اسم تبويب «طيران بالبي سي» إلى «fly1, fly2».\n" ..
+            "• معلومات المطور: تمت إزالة Ghaith و hamza، وإضافة Zombie — Assistant Developer.")
+
         makeUpdCard("🌐  إصلاح السيرفرات + تبويب تعديل على السكن",
             "• إصلاح تبويب السيرفرات: صار الجلب يطلب API الإصدار v2 المستقر أولاً مع إعادة محاولة واحتياطي v1 — Roblox يشدد حالياً على v1 فكانت السيرفرات تختفي؛ الآن تعمل بثبات.\n" ..
             "• انضاف تبويب جديد 🏠 تعديل على السكن: زر واحد يحمّل ويشغّل سكربت MReside الخاص بتعديل السكن مباشرة من داخل LYNEX.")
@@ -11039,7 +11537,7 @@ do
         makeUpdCard("❓  تبويبات مساعدة جديدة",
             "• تبويب ❓ أسئلة شائعة: 10 أسئلة بأجوبتها القابلة للفتح مع بحث فوري بالأسئلة.\n" ..
             "• تبويب 📖 تعليمات: شرح فايدة كل زر وتبويب بالسكربت للمستخدمين الجداد.\n" ..
-            "• تبويب 🆕 تحديثات هذا اللي بتقرأه هسة، وتغيير لقب hamza إلى «مساعد المطور» بكل السكربت.")
+            "• تبويب 🆕 تحديثات هذا اللي بتقرأه هسة.")
 
         makeUpdCard("🎯  تحديث الاستهداف الكبير",
             "• تبويب استهداف جديد بالكامل: بحث فوري من أول حرفين يطلع صورة اللاعب واسمه وعمر حسابه وتاريخ إنشاءه ومسافته وصحته مباشرة.\n" ..
@@ -11072,7 +11570,7 @@ do
 
         makeUpdCard("✦  التعريف والتعريب",
             "• نسخ رابط سيرفر الديسكورد تلقائياً أول ما تشغل السكربت، وزر انضمام واضح بالمنزل.\n" ..
-            "• بطاقة معلومات المطورين بالمنزل: Ghaith (اونر ديسكورد)، Habash (مطور السكربت)، hamza (مساعد المطور).\n" ..
+            "• بطاقة معلومات المطورين بالمنزل: Habash (مطور السكربت) و Zombie (Assistant Developer).\n" ..
             "• تعريب التبويبات الأساسية بالكامل: المنزل، اللاعب، اللاعبين، الإعدادات، ومتنوع.")
     end)
 
@@ -11991,7 +12489,7 @@ do
     end
 end
 
-print("[LYNEX HUB v4.1] ✦ Ready — 36 tabs + 🎬 Loading Screen (Automatic strike ⚡ + auto Rope 🪢 + auto Handcuff 🔗 + View ◎ + Fly PC ✈ + Dances 💃 + Animation Packs 🎬 + Auto Piano 🎹)")
+print("[LYNEX HUB v4.1] ✦ Ready — 39 tabs + 🎬 Loading Screen (Automatic strike ⚡ + auto Rope 🪢 + auto Handcuff 🔗 + View ◎ + Fly1, Fly2 ✈ + Dances 💃 + Animation Packs 🎬 + Auto Piano 🎹)")
 showToast("◎  LYNEX HUB v4.1 loaded")
 task.delay(1.5, function()
     showToast("◈  تم نسخ سيرفر الديسكورد تلقائياً")
