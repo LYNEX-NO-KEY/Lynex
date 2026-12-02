@@ -84,18 +84,32 @@ gui.IgnoreGuiInset = true
 gui.Parent = player.PlayerGui
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0.94, 0, 0.84, 0)
-frame.Position = UDim2.new(0.5, 0, 0.5, 0)
 frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+frame.Size = UDim2.new(0, 580, 0, 340)
 frame.BackgroundColor3 = Color3.fromRGB(18, 28, 46)
 frame.BorderSizePixel = 0
 frame.Active = true
 frame.Visible = true
 frame.Parent = gui
-local mainSizeLimit = Instance.new("UISizeConstraint")
-mainSizeLimit.MaxSize = Vector2.new(740, 560)
-mainSizeLimit.MinSize = Vector2.new(300, 260)
-mainSizeLimit.Parent = frame
+local SPECIAL_TAB_ACTIVE = false
+local function getResponsiveFrameSize()
+    local camera = workspace.CurrentCamera
+    local viewport = camera and camera.ViewportSize or Vector2.new(580, 340)
+    local width = math.min(740, math.max(240, viewport.X - 20))
+    local height = math.min(560, math.max(240, viewport.Y - 24))
+    return UDim2.new(0, width, 0, height)
+end
+local DEFAULT_FRAME_SIZE = getResponsiveFrameSize()
+frame.Size = DEFAULT_FRAME_SIZE
+local function refreshResponsiveFrame()
+    DEFAULT_FRAME_SIZE = getResponsiveFrameSize()
+    frame.Size = DEFAULT_FRAME_SIZE
+    frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+end
+if workspace.CurrentCamera then
+    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(refreshResponsiveFrame)
+end
 local function addModalFit(modal, baseWidth, baseHeight)
     local scale = Instance.new("UIScale")
     scale.Parent = modal
@@ -110,8 +124,6 @@ local function addModalFit(modal, baseWidth, baseHeight)
     local camera = workspace.CurrentCamera
     if camera then camera:GetPropertyChangedSignal("ViewportSize"):Connect(refresh) end
 end
-local DEFAULT_FRAME_SIZE = UDim2.new(0.94, 0, 0.84, 0)
-local SPECIAL_TAB_ACTIVE = false
 
 local corner = Instance.new("UICorner", frame)
 corner.CornerRadius = UDim.new(0, 14)
@@ -5176,26 +5188,6 @@ end
 for _, obj in ipairs(gui:GetDescendants()) do bindButtonSounds(obj) end
 gui.DescendantAdded:Connect(bindButtonSounds)
 
-
-local function setArabicDirection(obj)
-    if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
-        local text = obj.Text or obj.PlaceholderText or ""
-        if text:find("[\216-\217]") then
-            pcall(function() obj.TextDirection = Enum.TextDirection.RightToLeft end)
-        end
-        if obj:GetAttribute("RobCatalogDirectionBound") then return end
-        obj:SetAttribute("RobCatalogDirectionBound", true)
-        obj:GetPropertyChangedSignal("Text"):Connect(function() setArabicDirection(obj) end)
-        if obj:IsA("TextBox") then
-            obj:GetPropertyChangedSignal("PlaceholderText"):Connect(function() setArabicDirection(obj) end)
-        end
-    elseif obj:IsA("ScrollingFrame") then
-        obj.ScrollBarImageColor3 = Color3.fromRGB(38,184,166)
-        obj.ScrollBarThickness = math.max(obj.ScrollBarThickness, 5)
-    end
-end
-for _, obj in ipairs(gui:GetDescendants()) do setArabicDirection(obj) end
-gui.DescendantAdded:Connect(setArabicDirection)
 
 local dragging, dragInput, dragStart, startPos
 local function update(input)
