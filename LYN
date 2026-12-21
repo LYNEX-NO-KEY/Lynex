@@ -12083,12 +12083,12 @@ do
 end
 
 --==================================================================
--- Carry & Hug Links (روابط للنسخ فقط — لا يتم تنفيذ كود خارجي)
+-- Carry & Hug Script Loader
 --==================================================================
 do
     local LINKS = {
-        { name = "رابط الحمل", url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying" },
-        { name = "رابط الحمل والحضن", url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying%20and%20hugging" },
+        { name = "الحمل", url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying" },
+        { name = "الحمل والحضن", url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying%20and%20hugging" },
     }
 
     local carryHugPage = createPage("carryhug", true)
@@ -12111,38 +12111,70 @@ do
         Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN,
         TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5,
     }, banner)
-    create("TextLabel", {
+    local status = create("TextLabel", {
         Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 10, 0, 35),
-        BackgroundTransparency = 1,
-        Text = "الأزرار أدناه تنسخ الروابط فقط. راجع محتوى أي سكربت وموافقة اللعبة قبل استخدامه.",
+        BackgroundTransparency = 1, Text = "⏸  الحالة: جاهز",
         Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
         TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5,
     }, banner)
 
+    local busy = false
+    local function loadCarryHug(item, button)
+        if busy then return end
+        if typeof(loadstring) ~= "function" then
+            status.Text = "✕  هذا المنفّذ لا يدعم loadstring"
+            status.TextColor3 = THEME.DANGER_HI
+            showToast("✕  loadstring غير متاح")
+            return
+        end
+        busy = true
+        local originalText = button.Text
+        button.Text = "⏳  جاري التحميل..."
+        button.BackgroundColor3 = THEME.BG_CARD_HI
+        status.Text = "⏳  جاري جلب سكربت " .. item.name .. "..."
+        status.TextColor3 = THEME.TX_DIM
+
+        task.spawn(function()
+            local ok, err = pcall(function()
+                local source = fetchUrl(item.url)
+                if not source then error("تعذر تنزيل السكربت من الرابط") end
+                local chunk, compileErr = loadstring(source)
+                if not chunk then error("خطأ ترجمة: " .. tostring(compileErr)) end
+                chunk()
+            end)
+
+            busy = false
+            if button and button.Parent then
+                button.Text = originalText
+                button.BackgroundColor3 = THEME.P_MAIN
+            end
+            if ok then
+                status.Text = "✓  تم تشغيل سكربت " .. item.name
+                status.TextColor3 = THEME.OK
+                showToast("✓  تم تشغيل سكربت " .. item.name)
+            else
+                status.Text = "✕  فشل التشغيل: " .. tostring(err)
+                status.TextColor3 = THEME.DANGER_HI
+                warn("[LYNEX Carry/Hug] Failed:", err)
+                showToast("✕  فشل تشغيل السكربت")
+            end
+        end)
+    end
+
     for i, item in ipairs(LINKS) do
-        local btn = create("TextButton", {
+        local button = create("TextButton", {
             Size = UDim2.new(1, 0, 0, 44),
             BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
-            Text = "📋  نسخ " .. item.name,
+            Text = "🤗  تشغيل " .. item.name,
             Font = FONT.Bold, TextSize = 11, TextColor3 = THEME.TX_MAIN,
             LayoutOrder = i + 1, ZIndex = 5,
         }, carryHugPage)
-        addCorner(9, btn)
-        local btnStroke = addStroke(THEME.P_GLOW, 1.2, 0.2, btn)
-        btn.MouseButton1Click:Connect(function()
-            local copied = false
-            if typeof(setclipboard) == "function" then
-                copied = pcall(setclipboard, item.url)
-            elseif typeof(toclipboard) == "function" then
-                copied = pcall(toclipboard, item.url)
-            end
-            if copied then
-                showToast("📋  تم نسخ " .. item.name)
-            else
-                showToast(item.url)
-            end
+        addCorner(9, button)
+        local buttonStroke = addStroke(THEME.P_GLOW, 1.2, 0.2, button)
+        button.MouseButton1Click:Connect(function()
+            loadCarryHug(item, button)
         end)
-        styleActionButton(btn, btnStroke)
+        styleActionButton(button, buttonStroke)
     end
 end
 
