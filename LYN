@@ -12083,99 +12083,163 @@ do
 end
 
 --==================================================================
--- Carry & Hug Script Loader
+--==================================================================
+-- Carry & Hug Page (بنفس شكل تبويب Fly1, Fly2 — زر تشغيل واحد)
 --==================================================================
 do
-    local LINKS = {
-        { name = "الحمل", url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying" },
-        { name = "الحمل والحضن", url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying%20and%20hugging" },
-    }
+    local CARRY_HUG_URL = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Carrying%20and%20hugging"
 
     local carryHugPage = createPage("carryhug", true)
     create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, carryHugPage)
     create("UIPadding", {
-        PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 10),
-        PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 6),
+        PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 6),
     }, carryHugPage)
 
-    local banner = create("Frame", {
-        Size = UDim2.new(1, 0, 0, 76),
+    local headerCard = create("Frame", {
+        Size = UDim2.new(1, 0, 0, 86),
         BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
         BorderSizePixel = 0, LayoutOrder = 1, ZIndex = 4,
     }, carryHugPage)
-    addCorner(12, banner)
-    addStroke(THEME.BORDER, 1, 0.15, banner)
-    create("TextLabel", {
-        Size = UDim2.new(1, -20, 0, 25), Position = UDim2.new(0, 10, 0, 8),
-        BackgroundTransparency = 1, Text = "🤗  حمل وحضن",
-        Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN,
-        TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5,
-    }, banner)
-    local status = create("TextLabel", {
-        Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 10, 0, 35),
-        BackgroundTransparency = 1, Text = "⏸  الحالة: جاهز",
-        Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
-        TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5,
-    }, banner)
+    addCorner(12, headerCard); addStroke(THEME.BORDER, 1, 0.15, headerCard)
 
-    local busy = false
-    local function loadCarryHug(item, button)
-        if busy then return end
-        if typeof(loadstring) ~= "function" then
-            status.Text = "✕  هذا المنفّذ لا يدعم loadstring"
-            status.TextColor3 = THEME.DANGER_HI
-            showToast("✕  loadstring غير متاح")
-            return
-        end
-        busy = true
-        local originalText = button.Text
-        button.Text = "⏳  جاري التحميل..."
-        button.BackgroundColor3 = THEME.BG_CARD_HI
-        status.Text = "⏳  جاري جلب سكربت " .. item.name .. "..."
+    local iconFrame = create("Frame", {
+        Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 12, 0.5, -30),
+        BackgroundColor3 = THEME.P_MAIN, BorderSizePixel = 0, ZIndex = 5,
+    }, headerCard)
+    addCorner(30, iconFrame); addStroke(THEME.P_GLOW, 1.5, 0.2, iconFrame)
+    addGradient(iconFrame, {
+        ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+        ColorSequenceKeypoint.new(1, THEME.P_BRIGHT),
+    }, 45)
+    create("TextLabel", {
+        Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+        Text = "🤗", Font = FONT.Logo, TextSize = 28,
+        TextColor3 = THEME.TX_MAIN, ZIndex = 6,
+    }, iconFrame)
+
+    create("TextLabel", {
+        Size = UDim2.new(1, -88, 0, 22), Position = UDim2.new(0, 82, 0, 14),
+        BackgroundTransparency = 1, Text = "سبام حمل وحضن",
+        Font = FONT.Logo, TextSize = 16, TextColor3 = THEME.TX_MAIN,
+        TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+    }, headerCard)
+    create("TextLabel", {
+        Size = UDim2.new(1, -88, 0, 40), Position = UDim2.new(0, 82, 0, 38),
+        BackgroundTransparency = 1,
+        Text = "Carry and Hug Script — اضغط الزر لتحميل وتشغيل السكربت.",
+        Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
+        TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+    }, headerCard)
+
+    local actionCard = create("Frame", {
+        Size = UDim2.new(1, 0, 0, 114),
+        BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+        BorderSizePixel = 0, LayoutOrder = 2, ZIndex = 4,
+    }, carryHugPage)
+    addCorner(12, actionCard); addStroke(THEME.BORDER, 1, 0.15, actionCard)
+
+    local status = create("TextLabel", {
+        Size = UDim2.new(1, -24, 0, 18), Position = UDim2.new(0, 12, 0, 10),
+        BackgroundTransparency = 1, Text = "⏸  Status: Idle",
+        Font = FONT.Medium, TextSize = 11, TextColor3 = THEME.TX_DIM,
+        TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+    }, actionCard)
+
+    local loadBtn = create("TextButton", {
+        Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 0, 36),
+        BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
+        Text = "🤗  Load Carry and Hug Script",
+        Font = FONT.Bold, TextSize = 14, TextColor3 = THEME.TX_MAIN, ZIndex = 5,
+    }, actionCard)
+    addCorner(10, loadBtn)
+    local loadStroke = addStroke(THEME.P_GLOW, 2, 0.2, loadBtn)
+    addGradient(loadBtn, {
+        ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+        ColorSequenceKeypoint.new(0.5, THEME.P_BRIGHT),
+        ColorSequenceKeypoint.new(1, THEME.P_MAIN),
+    }, 90)
+
+    create("TextLabel", {
+        Size = UDim2.new(1, -24, 0, 16), Position = UDim2.new(0, 12, 0, 92),
+        BackgroundTransparency = 1, Text = "⚠ Requires HTTP + loadstring",
+        Font = FONT.Regular, TextSize = 9, TextColor3 = THEME.TX_SUBTLE,
+        TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+    }, actionCard)
+
+    local instrCard = create("Frame", {
+        Size = UDim2.new(1, 0, 0, 146),
+        BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+        BorderSizePixel = 0, LayoutOrder = 3, ZIndex = 4,
+    }, carryHugPage)
+    addCorner(12, instrCard); addStroke(THEME.BORDER, 1, 0.15, instrCard)
+    create("TextLabel", {
+        Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 12, 0, 8),
+        BackgroundTransparency = 1, Text = "✦  INSTRUCTIONS",
+        Font = FONT.Bold, TextSize = 12, TextColor3 = THEME.P_GLOW,
+        TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+    }, instrCard)
+    create("TextLabel", {
+        Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 12, 0, 36),
+        BackgroundTransparency = 1,
+        Text = "Press the button above to load and run the Carry and Hug script.",
+        Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+        TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+    }, instrCard)
+    create("TextLabel", {
+        Size = UDim2.new(1, -20, 0, 40), Position = UDim2.new(0, 12, 0, 76),
+        BackgroundTransparency = 1,
+        Text = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت الحمل والحضن.",
+        Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+        TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+    }, instrCard)
+
+    local loadBusy = false
+    loadBtn.MouseButton1Click:Connect(function()
+        if loadBusy then return end
+        loadBusy = true
+        local originalText = "🤗  Load Carry and Hug Script"
+        loadBtn.Text = "⏳  Loading…"
+        loadBtn.BackgroundColor3 = THEME.BG_CARD_HI
+        status.Text = "⏳  Fetching script…"
         status.TextColor3 = THEME.TX_DIM
 
         task.spawn(function()
-            local ok, err = pcall(function()
-                local source = fetchUrl(item.url)
-                if not source then error("تعذر تنزيل السكربت من الرابط") end
-                local chunk, compileErr = loadstring(source)
-                if not chunk then error("خطأ ترجمة: " .. tostring(compileErr)) end
-                chunk()
+            local success, errMsg = false, nil
+            local ok, result, detail = pcall(function()
+                local source = fetchUrl(CARRY_HUG_URL)
+                if not source then return false, "Download failed" end
+                if typeof(loadstring) ~= "function" then return false, "loadstring unavailable" end
+                local fn, compileErr = loadstring(source)
+                if not fn then return false, "Compile error: " .. tostring(compileErr) end
+                local runOk, runErr = pcall(fn)
+                if not runOk then return false, "Runtime error: " .. tostring(runErr) end
+                return true
             end)
-
-            busy = false
-            if button and button.Parent then
-                button.Text = originalText
-                button.BackgroundColor3 = THEME.P_MAIN
-            end
             if ok then
-                status.Text = "✓  تم تشغيل سكربت " .. item.name
-                status.TextColor3 = THEME.OK
-                showToast("✓  تم تشغيل سكربت " .. item.name)
+                if result == true then success = true else errMsg = detail or "Unknown error" end
             else
-                status.Text = "✕  فشل التشغيل: " .. tostring(err)
+                errMsg = tostring(result)
+            end
+
+            task.wait(0.25)
+            loadBusy = false
+            if loadBtn and loadBtn.Parent then
+                loadBtn.Text = originalText
+                loadBtn.BackgroundColor3 = THEME.P_MAIN
+            end
+            if success then
+                status.Text = "✓  Script executed successfully"
+                status.TextColor3 = THEME.OK
+                showToast("✓  Carry and Hug loaded")
+            else
+                warn("[LYNEX Carry and Hug] Failed:", errMsg)
+                status.Text = "✕  " .. tostring(errMsg or "Unknown error")
                 status.TextColor3 = THEME.DANGER_HI
-                warn("[LYNEX Carry/Hug] Failed:", err)
-                showToast("✕  فشل تشغيل السكربت")
+                showToast("✕  " .. tostring(errMsg or "Unknown error"))
             end
         end)
-    end
-
-    for i, item in ipairs(LINKS) do
-        local button = create("TextButton", {
-            Size = UDim2.new(1, 0, 0, 44),
-            BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
-            Text = "🤗  تشغيل " .. item.name,
-            Font = FONT.Bold, TextSize = 11, TextColor3 = THEME.TX_MAIN,
-            LayoutOrder = i + 1, ZIndex = 5,
-        }, carryHugPage)
-        addCorner(9, button)
-        local buttonStroke = addStroke(THEME.P_GLOW, 1.2, 0.2, button)
-        button.MouseButton1Click:Connect(function()
-            loadCarryHug(item, button)
-        end)
-        styleActionButton(button, buttonStroke)
-    end
+    end)
+    styleActionButton(loadBtn, loadStroke)
 end
 
 --==================================================================
