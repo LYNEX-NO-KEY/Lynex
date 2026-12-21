@@ -1137,6 +1137,11 @@ local TABS = {
     { id = "view",          name = "مشاهده اللاعبين",   icon = "◎"  },
     { id = "flypc",         name = "fly1, fly2",        icon = "✈"  },
     { id = "carryhug",      name = "سبام حمل وحضن",       icon = "🤗" },
+    { id = "autocandy",     name = "الحلوى تلقائي",        icon = "🍬" },
+    { id = "autoxo",        name = "X O تلقائي",            icon = "⭕" },
+    { id = "outside_story", name = "من برا سالفه",          icon = "📖" },
+    { id = "phoneedit",     name = "تعديلات على الهاتف",    icon = "📱" },
+    { id = "autocolors",    name = "لعبه الوان تلقائي",     icon = "🎨" },
     { id = "dances",        name = "رقصات",             icon = "💃" },
     { id = "animationpacks",name = "جميع المشيات",      icon = "🎬" },
     { id = "autopiano",     name = "عزف البيانو تلقائي",icon = "🎹" },
@@ -12240,6 +12245,209 @@ do
         end)
     end)
     styleActionButton(loadBtn, loadStroke)
+end
+
+--==================================================================
+-- Additional Script Loader Tabs (single-button layout)
+--==================================================================
+do
+    local function createRemoteLoaderTab(config)
+        local page = createPage(config.id, true)
+        create("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, page)
+        create("UIPadding", {
+            PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 6),
+        }, page)
+
+        local headerCard = create("Frame", {
+            Size = UDim2.new(1, 0, 0, 86),
+            BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+            BorderSizePixel = 0, LayoutOrder = 1, ZIndex = 4,
+        }, page)
+        addCorner(12, headerCard); addStroke(THEME.BORDER, 1, 0.15, headerCard)
+
+        local iconFrame = create("Frame", {
+            Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 12, 0.5, -30),
+            BackgroundColor3 = THEME.P_MAIN, BorderSizePixel = 0, ZIndex = 5,
+        }, headerCard)
+        addCorner(30, iconFrame); addStroke(THEME.P_GLOW, 1.5, 0.2, iconFrame)
+        addGradient(iconFrame, {
+            ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+            ColorSequenceKeypoint.new(1, THEME.P_BRIGHT),
+        }, 45)
+        create("TextLabel", {
+            Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
+            Text = config.icon, Font = FONT.Logo, TextSize = 27,
+            TextColor3 = THEME.TX_MAIN, ZIndex = 6,
+        }, iconFrame)
+
+        create("TextLabel", {
+            Size = UDim2.new(1, -88, 0, 22), Position = UDim2.new(0, 82, 0, 14),
+            BackgroundTransparency = 1, Text = config.title,
+            Font = FONT.Logo, TextSize = 15, TextColor3 = THEME.TX_MAIN,
+            TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+        }, headerCard)
+        create("TextLabel", {
+            Size = UDim2.new(1, -88, 0, 40), Position = UDim2.new(0, 82, 0, 38),
+            BackgroundTransparency = 1,
+            Text = config.description,
+            Font = FONT.Regular, TextSize = 10, TextColor3 = THEME.TX_DIM,
+            TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+        }, headerCard)
+
+        local actionCard = create("Frame", {
+            Size = UDim2.new(1, 0, 0, 114),
+            BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+            BorderSizePixel = 0, LayoutOrder = 2, ZIndex = 4,
+        }, page)
+        addCorner(12, actionCard); addStroke(THEME.BORDER, 1, 0.15, actionCard)
+
+        local status = create("TextLabel", {
+            Size = UDim2.new(1, -24, 0, 18), Position = UDim2.new(0, 12, 0, 10),
+            BackgroundTransparency = 1, Text = "⏸  Status: Idle",
+            Font = FONT.Medium, TextSize = 11, TextColor3 = THEME.TX_DIM,
+            TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+        }, actionCard)
+
+        local loadBtn = create("TextButton", {
+            Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 0, 36),
+            BackgroundColor3 = THEME.P_MAIN, AutoButtonColor = false,
+            Text = config.buttonText,
+            Font = FONT.Bold, TextSize = 13, TextColor3 = THEME.TX_MAIN, ZIndex = 5,
+        }, actionCard)
+        addCorner(10, loadBtn)
+        local loadStroke = addStroke(THEME.P_GLOW, 2, 0.2, loadBtn)
+        addGradient(loadBtn, {
+            ColorSequenceKeypoint.new(0, THEME.P_MAIN),
+            ColorSequenceKeypoint.new(0.5, THEME.P_BRIGHT),
+            ColorSequenceKeypoint.new(1, THEME.P_MAIN),
+        }, 90)
+
+        create("TextLabel", {
+            Size = UDim2.new(1, -24, 0, 16), Position = UDim2.new(0, 12, 0, 92),
+            BackgroundTransparency = 1, Text = "⚠ Requires HTTP + loadstring",
+            Font = FONT.Regular, TextSize = 9, TextColor3 = THEME.TX_SUBTLE,
+            TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+        }, actionCard)
+
+        local instrCard = create("Frame", {
+            Size = UDim2.new(1, 0, 0, 146),
+            BackgroundColor3 = THEME.BG_CARD, BackgroundTransparency = 0.05,
+            BorderSizePixel = 0, LayoutOrder = 3, ZIndex = 4,
+        }, page)
+        addCorner(12, instrCard); addStroke(THEME.BORDER, 1, 0.15, instrCard)
+        create("TextLabel", {
+            Size = UDim2.new(1, -20, 0, 22), Position = UDim2.new(0, 12, 0, 8),
+            BackgroundTransparency = 1, Text = "✦  INSTRUCTIONS",
+            Font = FONT.Bold, TextSize = 12, TextColor3 = THEME.P_GLOW,
+            TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5,
+        }, instrCard)
+        create("TextLabel", {
+            Size = UDim2.new(1, -20, 0, 34), Position = UDim2.new(0, 12, 0, 36),
+            BackgroundTransparency = 1, Text = config.instructionEnglish,
+            Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+            TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+        }, instrCard)
+        create("TextLabel", {
+            Size = UDim2.new(1, -20, 0, 40), Position = UDim2.new(0, 12, 0, 76),
+            BackgroundTransparency = 1, Text = config.instructionArabic,
+            Font = FONT.Regular, TextSize = 11, TextColor3 = THEME.TX_DIM,
+            TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, ZIndex = 5,
+        }, instrCard)
+
+        local loadBusy = false
+        loadBtn.MouseButton1Click:Connect(function()
+            if loadBusy then return end
+            loadBusy = true
+            loadBtn.Text = "⏳  Loading…"
+            loadBtn.BackgroundColor3 = THEME.BG_CARD_HI
+            status.Text = "⏳  Fetching script…"
+            status.TextColor3 = THEME.TX_DIM
+
+            task.spawn(function()
+                local success, errMsg = false, nil
+                local ok, result, detail = pcall(function()
+                    local source = fetchUrl(config.url)
+                    if not source then return false, "Download failed" end
+                    if typeof(loadstring) ~= "function" then return false, "loadstring unavailable" end
+                    local fn, compileErr = loadstring(source)
+                    if not fn then return false, "Compile error: " .. tostring(compileErr) end
+                    local runOk, runErr = pcall(fn)
+                    if not runOk then return false, "Runtime error: " .. tostring(runErr) end
+                    return true
+                end)
+                if ok then
+                    if result == true then success = true else errMsg = detail or "Unknown error" end
+                else
+                    errMsg = tostring(result)
+                end
+
+                task.wait(0.25)
+                loadBusy = false
+                if loadBtn and loadBtn.Parent then
+                    loadBtn.Text = config.buttonText
+                    loadBtn.BackgroundColor3 = THEME.P_MAIN
+                end
+                if success then
+                    status.Text = "✓  Script executed successfully"
+                    status.TextColor3 = THEME.OK
+                    showToast("✓  " .. config.successToast)
+                else
+                    warn("[LYNEX " .. config.title .. "] Failed:", errMsg)
+                    status.Text = "✕  " .. tostring(errMsg or "Unknown error")
+                    status.TextColor3 = THEME.DANGER_HI
+                    showToast("✕  " .. tostring(errMsg or "Unknown error"))
+                end
+            end)
+        end)
+        styleActionButton(loadBtn, loadStroke)
+    end
+
+    local configs = {
+        {
+            id = "autocandy", title = "الحلوى تلقائي", icon = "🍬",
+            url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Auto%20CANDY",
+            buttonText = "🍬  Load Auto CANDY Script", successToast = "Auto CANDY loaded",
+            description = "Auto CANDY Script — اضغط الزر لتحميل وتشغيل سكربت الحلوى التلقائي.",
+            instructionEnglish = "Press the button above to load and run the Auto CANDY script.",
+            instructionArabic = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت الحلوى التلقائي.",
+        },
+        {
+            id = "autoxo", title = "X O تلقائي", icon = "⭕",
+            url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Auto%20X%20O",
+            buttonText = "⭕  Load Auto X O Script", successToast = "Auto X O loaded",
+            description = "Auto X O Script — اضغط الزر لتحميل وتشغيل سكربت X O التلقائي.",
+            instructionEnglish = "Press the button above to load and run the Auto X O script.",
+            instructionArabic = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت X O التلقائي.",
+        },
+        {
+            id = "outside_story", title = "من برا سالفه", icon = "📖",
+            url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/From%20outside%20the%20story",
+            buttonText = "📖  Load From Outside the Story", successToast = "From outside the story loaded",
+            description = "From Outside the Story — اضغط الزر لتحميل وتشغيل السكربت.",
+            instructionEnglish = "Press the button above to load and run the From Outside the Story script.",
+            instructionArabic = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت من برا سالفه.",
+        },
+        {
+            id = "phoneedit", title = "تعديلات على الهاتف", icon = "📱",
+            url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Phone",
+            buttonText = "📱  Load Phone Script", successToast = "Phone script loaded",
+            description = "Phone Script — اضغط الزر لتحميل وتشغيل تعديلات الهاتف.",
+            instructionEnglish = "Press the button above to load and run the Phone script.",
+            instructionArabic = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت تعديلات الهاتف.",
+        },
+        {
+            id = "autocolors", title = "لعبه الوان تلقائي", icon = "🎨",
+            url = "https://raw.githubusercontent.com/LYNEX-NO-KEY/LYNEX-KEYLESS-/refs/heads/main/Automatic%20colors",
+            buttonText = "🎨  Load Automatic Colors Script", successToast = "Automatic colors loaded",
+            description = "Automatic Colors Script — اضغط الزر لتحميل وتشغيل سكربت لعبة الألوان.",
+            instructionEnglish = "Press the button above to load and run the Automatic Colors script.",
+            instructionArabic = "اضغط على الزر أعلاه لتحميل وتشغيل سكربت لعبة الألوان التلقائي.",
+        },
+    }
+
+    for _, config in ipairs(configs) do
+        createRemoteLoaderTab(config)
+    end
 end
 
 --==================================================================
