@@ -4,154 +4,21 @@
 ═══ State #1 ═══
 [1] = {
   visible = true
-  phase = countdown
-  timeLeft = 18
-  timerOnly = true
-}
-═══ State #2 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 17
-  timerOnly = true
-}
-═══ State #3 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 16
-  timerOnly = true
-}
-═══ State #4 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 15
-  timerOnly = true
-}
-═══ State #5 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 14
-  timerOnly = true
-}
-═══ State #6 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 13
-  timerOnly = true
-}
-═══ State #7 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 12
-  timerOnly = true
-}
-═══ State #8 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 11
-  timerOnly = true
-}
-═══ State #9 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 10
-  timerOnly = true
-}
-═══ State #10 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 9
-  timerOnly = true
-}
-═══ State #11 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 8
-  timerOnly = true
-}
-═══ State #12 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 7
-  timerOnly = true
-}
-═══ State #13 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 6
-  timerOnly = true
-}
-═══ State #14 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 5
-  timerOnly = true
-}
-═══ State #15 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 4
-  timerOnly = true
-}
-═══ State #16 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 3
-  timerOnly = true
-}
-═══ State #17 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 2
-  timerOnly = true
-}
-═══ State #18 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 1
-  timerOnly = true
-}
-═══ State #19 ═══
-[1] = {
-  visible = true
-  phase = countdown
-  timeLeft = 0
-  timerOnly = true
-}
-═══ State #20 ═══
-[1] = {
-  visible = true
   totalQuestions = 0
   minPlayers = 3
   hasVoted = false
-  phase = countdown
+  phase = waiting
   players = {
     1 = {
       voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
     }
     2 = {
       voted = false
-      name = Warrd67_67
-      userId = 12171226102
+      name = balequnrash
+      userId = 12253973603
       host = false
     }
     3 = {
@@ -159,12 +26,6 @@
       name = XHM
       userId = 12160699780
       host = false
-    }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
     }
   }
   readySubmitted = 0
@@ -178,7 +39,503 @@
   isHost = false
   openingQuestionsComplete = false
 }
+═══ State #2 ═══
+[1] = {
+  visible = true
+  totalQuestions = 0
+  minPlayers = 3
+  hasVoted = false
+  phase = countdown
+  players = {
+    1 = {
+      voted = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
+    }
+    2 = {
+      voted = false
+      name = balequnrash
+      userId = 12253973603
+      host = false
+    }
+    3 = {
+      voted = false
+      name = XHM
+      userId = 12160699780
+      host = false
+    }
+  }
+  readySubmitted = 0
+  maxPlayers = 8
+  questionNumber = 0
+  timeLeft = 60
+  votesSubmitted = 0
+  questionCandidateUserIds = {
+  }
+  isReady = false
+  isHost = false
+  openingQuestionsComplete = false
+}
+═══ State #3 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 59
+  timerOnly = true
+}
+═══ State #4 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 58
+  timerOnly = true
+}
+═══ State #5 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 57
+  timerOnly = true
+}
+═══ State #6 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 56
+  timerOnly = true
+}
+═══ State #7 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 55
+  timerOnly = true
+}
+═══ State #8 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 54
+  timerOnly = true
+}
+═══ State #9 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 53
+  timerOnly = true
+}
+═══ State #10 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 52
+  timerOnly = true
+}
+═══ State #11 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 51
+  timerOnly = true
+}
+═══ State #12 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 50
+  timerOnly = true
+}
+═══ State #13 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 49
+  timerOnly = true
+}
+═══ State #14 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 48
+  timerOnly = true
+}
+═══ State #15 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 47
+  timerOnly = true
+}
+═══ State #16 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 46
+  timerOnly = true
+}
+═══ State #17 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 45
+  timerOnly = true
+}
+═══ State #18 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 44
+  timerOnly = true
+}
+═══ State #19 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 43
+  timerOnly = true
+}
+═══ State #20 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 42
+  timerOnly = true
+}
 ═══ State #21 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 41
+  timerOnly = true
+}
+═══ State #22 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 40
+  timerOnly = true
+}
+═══ State #23 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 39
+  timerOnly = true
+}
+═══ State #24 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 38
+  timerOnly = true
+}
+═══ State #25 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 37
+  timerOnly = true
+}
+═══ State #26 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 36
+  timerOnly = true
+}
+═══ State #27 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 35
+  timerOnly = true
+}
+═══ State #28 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 34
+  timerOnly = true
+}
+═══ State #29 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 33
+  timerOnly = true
+}
+═══ State #30 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 32
+  timerOnly = true
+}
+═══ State #31 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 31
+  timerOnly = true
+}
+═══ State #32 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 30
+  timerOnly = true
+}
+═══ State #33 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 29
+  timerOnly = true
+}
+═══ State #34 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 28
+  timerOnly = true
+}
+═══ State #35 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 27
+  timerOnly = true
+}
+═══ State #36 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 26
+  timerOnly = true
+}
+═══ State #37 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 25
+  timerOnly = true
+}
+═══ State #38 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 24
+  timerOnly = true
+}
+═══ State #39 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 23
+  timerOnly = true
+}
+═══ State #40 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 22
+  timerOnly = true
+}
+═══ State #41 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 21
+  timerOnly = true
+}
+═══ State #42 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 20
+  timerOnly = true
+}
+═══ State #43 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 19
+  timerOnly = true
+}
+═══ State #44 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 18
+  timerOnly = true
+}
+═══ State #45 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 17
+  timerOnly = true
+}
+═══ State #46 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 16
+  timerOnly = true
+}
+═══ State #47 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 15
+  timerOnly = true
+}
+═══ State #48 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 14
+  timerOnly = true
+}
+═══ State #49 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 13
+  timerOnly = true
+}
+═══ State #50 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 12
+  timerOnly = true
+}
+═══ State #51 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 11
+  timerOnly = true
+}
+═══ State #52 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 10
+  timerOnly = true
+}
+═══ State #53 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 9
+  timerOnly = true
+}
+═══ State #54 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 8
+  timerOnly = true
+}
+═══ State #55 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 7
+  timerOnly = true
+}
+═══ State #56 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 6
+  timerOnly = true
+}
+═══ State #57 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 5
+  timerOnly = true
+}
+═══ State #58 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 4
+  timerOnly = true
+}
+═══ State #59 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 3
+  timerOnly = true
+}
+═══ State #60 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 2
+  timerOnly = true
+}
+═══ State #61 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 1
+  timerOnly = true
+}
+═══ State #62 ═══
+[1] = {
+  visible = true
+  phase = countdown
+  timeLeft = 0
+  timerOnly = true
+}
+═══ State #63 ═══
+[1] = {
+  visible = true
+  totalQuestions = 0
+  minPlayers = 3
+  hasVoted = false
+  phase = countdown
+  players = {
+    1 = {
+      voted = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
+    }
+    2 = {
+      voted = false
+      name = balequnrash
+      userId = 12253973603
+      host = false
+    }
+    3 = {
+      voted = false
+      name = XHM
+      userId = 12160699780
+      host = false
+    }
+  }
+  readySubmitted = 0
+  maxPlayers = 8
+  questionNumber = 0
+  timeLeft = 0
+  votesSubmitted = 0
+  questionCandidateUserIds = {
+  }
+  isReady = false
+  isHost = false
+  openingQuestionsComplete = false
+}
+═══ State #64 ═══
 [1] = {
   visible = true
   totalQuestions = 0
@@ -188,14 +545,14 @@
   players = {
     1 = {
       voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
     }
     2 = {
       voted = false
-      name = Warrd67_67
-      userId = 12171226102
+      name = balequnrash
+      userId = 12253973603
       host = false
     }
     3 = {
@@ -203,12 +560,6 @@
       name = XHM
       userId = 12160699780
       host = false
-    }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
     }
   }
   readySubmitted = 0
@@ -222,185 +573,178 @@
   isHost = false
   openingQuestionsComplete = false
 }
-═══ State #22 ═══
+═══ State #65 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 24
   timerOnly = true
 }
-═══ State #23 ═══
+═══ State #66 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 23
   timerOnly = true
 }
-═══ State #24 ═══
+═══ State #67 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 22
   timerOnly = true
 }
-═══ State #25 ═══
+═══ State #68 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 21
   timerOnly = true
 }
-═══ State #26 ═══
+═══ State #69 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 20
   timerOnly = true
 }
-═══ State #27 ═══
+═══ State #70 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 19
   timerOnly = true
 }
-═══ State #28 ═══
+═══ State #71 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 18
   timerOnly = true
 }
-═══ State #29 ═══
+═══ State #72 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 17
   timerOnly = true
 }
-═══ State #30 ═══
+═══ State #73 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 16
   timerOnly = true
 }
-═══ State #31 ═══
+═══ State #74 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 15
   timerOnly = true
 }
-═══ State #32 ═══
+═══ State #75 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 14
   timerOnly = true
 }
-═══ State #33 ═══
+═══ State #76 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 13
   timerOnly = true
 }
-═══ State #34 ═══
+═══ State #77 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 12
   timerOnly = true
 }
-═══ State #35 ═══
+═══ State #78 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 11
   timerOnly = true
 }
-═══ State #36 ═══
+═══ State #79 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 10
   timerOnly = true
 }
-═══ State #37 ═══
+═══ State #80 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 9
   timerOnly = true
 }
-═══ State #38 ═══
+═══ State #81 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 8
   timerOnly = true
 }
-═══ State #39 ═══
+═══ State #82 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 7
   timerOnly = true
 }
-═══ State #40 ═══
+═══ State #83 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 6
   timerOnly = true
 }
-═══ State #41 ═══
+═══ State #84 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 5
   timerOnly = true
 }
-═══ State #42 ═══
+═══ State #85 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 4
   timerOnly = true
 }
-═══ State #43 ═══
+═══ State #86 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 3
   timerOnly = true
 }
-═══ State #44 ═══
+═══ State #87 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 2
   timerOnly = true
 }
-═══ State #45 ═══
+═══ State #88 ═══
 [1] = {
   visible = true
   phase = category_selection
   timeLeft = 1
   timerOnly = true
 }
-═══ State #46 ═══
+═══ State #89 ═══
 [1] = {
   visible = true
-  phase = category_selection
-  timeLeft = 0
-  timerOnly = true
-}
-═══ State #47 ═══
-[1] = {
-  visible = true
-  word = حصان
+  word = قرش
   isOutsider = false
   readySubmitted = 0
   questionNumber = 0
@@ -413,14 +757,14 @@
   players = {
     1 = {
       voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
     }
     2 = {
       voted = false
-      name = Warrd67_67
-      userId = 12171226102
+      name = balequnrash
+      userId = 12253973603
       host = false
     }
     3 = {
@@ -428,12 +772,6 @@
       name = XHM
       userId = 12160699780
       host = false
-    }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
     }
   }
   totalQuestions = 0
@@ -445,32 +783,83 @@
   isHost = false
   maxPlayers = 8
 }
-🔑 كلمة سرية! حصان
-═══ State #48 ═══
+🔑 كلمة سرية! قرش
+═══ State #90 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 14
   timerOnly = true
 }
-═══ State #49 ═══
+═══ State #91 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 13
   timerOnly = true
 }
-═══ State #50 ═══
+═══ State #92 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 12
   timerOnly = true
 }
-═══ State #51 ═══
+═══ State #93 ═══
 [1] = {
   visible = true
-  word = حصان
+  phase = reveal
+  timeLeft = 11
+  timerOnly = true
+}
+═══ State #94 ═══
+[1] = {
+  visible = true
+  phase = reveal
+  timeLeft = 10
+  timerOnly = true
+}
+═══ State #95 ═══
+[1] = {
+  visible = true
+  phase = reveal
+  timeLeft = 9
+  timerOnly = true
+}
+➡ Action → {
+  action = ready
+}
+═══ State #96 ═══
+[1] = {
+  visible = true
+  phase = reveal
+  timeLeft = 8
+  timerOnly = true
+}
+═══ State #97 ═══
+[1] = {
+  visible = true
+  phase = reveal
+  timeLeft = 7
+  timerOnly = true
+}
+➡ Action → {
+  action = ready
+}
+➡ Action → {
+  action = ready
+}
+═══ State #98 ═══
+[1] = {
+  visible = true
+  phase = reveal
+  timeLeft = 6
+  timerOnly = true
+}
+═══ State #99 ═══
+[1] = {
+  visible = true
+  word = قرش
   isOutsider = false
   readySubmitted = 1
   questionNumber = 0
@@ -478,19 +867,19 @@
   questionCandidateUserIds = {
   }
   isReady = false
-  timeLeft = 12
+  timeLeft = 6
   openingQuestionsComplete = false
   players = {
     1 = {
       voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
     }
     2 = {
       voted = false
-      name = Warrd67_67
-      userId = 12171226102
+      name = balequnrash
+      userId = 12253973603
       host = false
     }
     3 = {
@@ -498,12 +887,6 @@
       name = XHM
       userId = 12160699780
       host = false
-    }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
     }
   }
   totalQuestions = 0
@@ -515,151 +898,11 @@
   isHost = false
   maxPlayers = 8
 }
-🔑 كلمة سرية! حصان
-═══ State #52 ═══
-[1] = {
-  visible = true
-  phase = reveal
-  timeLeft = 11
-  timerOnly = true
-}
-═══ State #53 ═══
-[1] = {
-  visible = true
-  word = حصان
-  isOutsider = false
-  readySubmitted = 2
-  questionNumber = 0
-  votesSubmitted = 0
-  questionCandidateUserIds = {
-  }
-  isReady = false
-  timeLeft = 11
-  openingQuestionsComplete = false
-  players = {
-    1 = {
-      voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
-    }
-    2 = {
-      voted = false
-      name = Warrd67_67
-      userId = 12171226102
-      host = false
-    }
-    3 = {
-      voted = false
-      name = XHM
-      userId = 12160699780
-      host = false
-    }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
-    }
-  }
-  totalQuestions = 0
-  minPlayers = 3
-  hasVoted = false
-  phase = reveal
-  categoryKey = animals
-  category = حيوانات
-  isHost = false
-  maxPlayers = 8
-}
-🔑 كلمة سرية! حصان
-═══ State #54 ═══
-[1] = {
-  visible = true
-  word = حصان
-  isOutsider = false
-  readySubmitted = 3
-  questionNumber = 0
-  votesSubmitted = 0
-  questionCandidateUserIds = {
-  }
-  isReady = false
-  timeLeft = 11
-  openingQuestionsComplete = false
-  players = {
-    1 = {
-      voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
-    }
-    2 = {
-      voted = false
-      name = Warrd67_67
-      userId = 12171226102
-      host = false
-    }
-    3 = {
-      voted = false
-      name = XHM
-      userId = 12160699780
-      host = false
-    }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
-    }
-  }
-  totalQuestions = 0
-  minPlayers = 3
-  hasVoted = false
-  phase = reveal
-  categoryKey = animals
-  category = حيوانات
-  isHost = false
-  maxPlayers = 8
-}
-🔑 كلمة سرية! حصان
-═══ State #55 ═══
-[1] = {
-  visible = true
-  phase = reveal
-  timeLeft = 10
-  timerOnly = true
-}
-═══ State #56 ═══
-[1] = {
-  visible = true
-  phase = reveal
-  timeLeft = 9
-  timerOnly = true
-}
-═══ State #57 ═══
-[1] = {
-  visible = true
-  phase = reveal
-  timeLeft = 8
-  timerOnly = true
-}
+🔑 كلمة سرية! قرش
 ➡ Action → {
   action = ready
 }
-═══ State #58 ═══
-[1] = {
-  visible = true
-  phase = reveal
-  timeLeft = 7
-  timerOnly = true
-}
-═══ State #59 ═══
-[1] = {
-  visible = true
-  phase = reveal
-  timeLeft = 6
-  timerOnly = true
-}
-═══ State #60 ═══
+═══ State #100 ═══
 [1] = {
   visible = true
   phase = reveal
@@ -669,49 +912,92 @@
 ➡ Action → {
   action = ready
 }
-═══ State #61 ═══
+═══ State #101 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 4
   timerOnly = true
 }
-═══ State #62 ═══
+═══ State #102 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 3
   timerOnly = true
 }
-═══ State #63 ═══
+═══ State #103 ═══
+[1] = {
+  visible = true
+  word = قرش
+  isOutsider = false
+  readySubmitted = 2
+  questionNumber = 0
+  votesSubmitted = 0
+  questionCandidateUserIds = {
+  }
+  isReady = false
+  timeLeft = 3
+  openingQuestionsComplete = false
+  players = {
+    1 = {
+      voted = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
+    }
+    2 = {
+      voted = false
+      name = balequnrash
+      userId = 12253973603
+      host = false
+    }
+    3 = {
+      voted = false
+      name = XHM
+      userId = 12160699780
+      host = false
+    }
+  }
+  totalQuestions = 0
+  minPlayers = 3
+  hasVoted = false
+  phase = reveal
+  categoryKey = animals
+  category = حيوانات
+  isHost = false
+  maxPlayers = 8
+}
+🔑 كلمة سرية! قرش
+═══ State #104 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 2
   timerOnly = true
 }
-═══ State #64 ═══
+═══ State #105 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 1
   timerOnly = true
 }
-═══ State #65 ═══
+═══ State #106 ═══
 [1] = {
   visible = true
   phase = reveal
   timeLeft = 0
   timerOnly = true
 }
-═══ State #66 ═══
+═══ State #107 ═══
 [1] = {
   visible = true
-  word = حصان
+  word = قرش
   currentAskerUserId = 12160699780
   isOutsider = false
-  readySubmitted = 3
-  currentAnswererUserId = 11951443626
+  readySubmitted = 2
+  currentAnswererUserId = 11874403244
   questionNumber = 1
   votesSubmitted = 0
   questionCandidateUserIds = {
@@ -722,14 +1008,14 @@
   players = {
     1 = {
       voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
     }
     2 = {
       voted = false
-      name = Warrd67_67
-      userId = 12171226102
+      name = balequnrash
+      userId = 12253973603
       host = false
     }
     3 = {
@@ -738,14 +1024,8 @@
       userId = 12160699780
       host = false
     }
-    4 = {
-      voted = false
-      name = jshsisb611
-      userId = 12219515768
-      host = true
-    }
   }
-  totalQuestions = 4
+  totalQuestions = 3
   minPlayers = 3
   hasVoted = false
   phase = questioning
@@ -754,7 +1034,7 @@
   isHost = false
   maxPlayers = 8
 }
-🔑 كلمة سرية! حصان
+🔑 كلمة سرية! قرش
 ➡ Action → {
   action = finish_question
 }
@@ -767,32 +1047,92 @@
 ➡ Action → {
   action = finish_question
 }
-═══ State #67 ═══
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+➡ Action → {
+  action = finish_question
+}
+═══ State #108 ═══
 [1] = {
   visible = true
-  word = حصان
+  word = قرش
   currentAskerUserId = 12160699780
   isOutsider = false
-  readySubmitted = 2
-  currentAnswererUserId = 11951443626
+  readySubmitted = 1
+  currentAnswererUserId = 11874403244
   questionNumber = 1
   votesSubmitted = 0
   questionCandidateUserIds = {
   }
   isReady = false
-  timeLeft = 25
+  timeLeft = 20
   openingQuestionsComplete = false
   players = {
     1 = {
       voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
+      name = sa7raoui123kick
+      userId = 11874403244
+      host = true
     }
     2 = {
       voted = false
-      name = Warrd67_67
-      userId = 12171226102
+      name = balequnrash
+      userId = 12253973603
       host = false
     }
     3 = {
@@ -802,328 +1142,111 @@
       host = false
     }
   }
-  totalQuestions = 4
+  totalQuestions = 3
   minPlayers = 3
   hasVoted = false
-  phase = voting
+  phase = result
+  outsiderUserId = 12253973603
+  result = {
+    reason = outsider_left
+    winner = group
+  }
   categoryKey = animals
   category = حيوانات
   isHost = false
   maxPlayers = 8
 }
-🔑 كلمة سرية! حصان
-═══ State #68 ═══
+🔑 كلمة سرية! قرش
+🔑 outsiderUserId = 12253973603
+═══ State #109 ═══
 [1] = {
   visible = true
-  phase = voting
-  timeLeft = 24
-  timerOnly = true
-}
-═══ State #69 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 23
-  timerOnly = true
-}
-═══ State #70 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 22
-  timerOnly = true
-}
-═══ State #71 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 21
-  timerOnly = true
-}
-➡ Action → {
-  action = vote
-  targetUserId = 11951443626
-}
-═══ State #72 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 20
-  timerOnly = true
-}
-➡ Action → {
-  action = vote
-  targetUserId = 11951443626
-}
-═══ State #73 ═══
-[1] = {
-  visible = true
-  phase = voting
+  phase = result
   timeLeft = 19
   timerOnly = true
 }
-═══ State #74 ═══
+═══ State #110 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 18
   timerOnly = true
 }
-➡ Action → {
-  action = vote
-  targetUserId = 11951443626
-}
-═══ State #75 ═══
+═══ State #111 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 17
   timerOnly = true
 }
-═══ State #76 ═══
+═══ State #112 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 16
   timerOnly = true
 }
-═══ State #77 ═══
+═══ State #113 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 15
   timerOnly = true
 }
-═══ State #78 ═══
+═══ State #114 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 14
   timerOnly = true
 }
-═══ State #79 ═══
+═══ State #115 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 13
   timerOnly = true
 }
-═══ State #80 ═══
+═══ State #116 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 12
   timerOnly = true
 }
-═══ State #81 ═══
+═══ State #117 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 11
   timerOnly = true
 }
-═══ State #82 ═══
+═══ State #118 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 10
   timerOnly = true
 }
-═══ State #83 ═══
+═══ State #119 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 9
   timerOnly = true
 }
-═══ State #84 ═══
+═══ State #120 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 8
   timerOnly = true
 }
-═══ State #85 ═══
+═══ State #121 ═══
 [1] = {
   visible = true
-  phase = voting
+  phase = result
   timeLeft = 7
   timerOnly = true
 }
-═══ State #86 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 6
-  timerOnly = true
-}
-═══ State #87 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 5
-  timerOnly = true
-}
-═══ State #88 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 4
-  timerOnly = true
-}
-═══ State #89 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 3
-  timerOnly = true
-}
-═══ State #90 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 2
-  timerOnly = true
-}
-═══ State #91 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 1
-  timerOnly = true
-}
-═══ State #92 ═══
-[1] = {
-  visible = true
-  phase = voting
-  timeLeft = 0
-  timerOnly = true
-}
-═══ State #93 ═══
-[1] = {
-  visible = true
-  word = حصان
-  currentAskerUserId = 12160699780
-  isOutsider = false
-  readySubmitted = 2
-  currentAnswererUserId = 11951443626
-  questionNumber = 1
-  votesSubmitted = 0
-  questionCandidateUserIds = {
-  }
-  isReady = false
-  timeLeft = 20
-  openingQuestionsComplete = false
-  players = {
-    1 = {
-      voted = false
-      name = liur11iu
-      userId = 11951443626
-      host = false
-    }
-    2 = {
-      voted = false
-      name = Warrd67_67
-      userId = 12171226102
-      host = false
-    }
-    3 = {
-      voted = false
-      name = XHM
-      userId = 12160699780
-      host = false
-    }
-  }
-  totalQuestions = 4
-  minPlayers = 3
-  hasVoted = false
-  phase = result
-  outsiderUserId = 12171226102
-  result = {
-    reason = tie
-    winner = outsider
-  }
-  categoryKey = animals
-  category = حيوانات
-  isHost = false
-  maxPlayers = 8
-}
-🔑 كلمة سرية! حصان
-🔑 outsiderUserId = 12171226102
-═══ State #94 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 19
-  timerOnly = true
-}
-═══ State #95 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 18
-  timerOnly = true
-}
-═══ State #96 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 17
-  timerOnly = true
-}
-═══ State #97 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 16
-  timerOnly = true
-}
-═══ State #98 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 15
-  timerOnly = true
-}
-═══ State #99 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 14
-  timerOnly = true
-}
-═══ State #100 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 13
-  timerOnly = true
-}
-═══ State #101 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 12
-  timerOnly = true
-}
-═══ State #102 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 11
-  timerOnly = true
-}
-═══ State #103 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 10
-  timerOnly = true
-}
-═══ State #104 ═══
-[1] = {
-  visible = true
-  phase = result
-  timeLeft = 9
-  timerOnly = true
-}
+ 
