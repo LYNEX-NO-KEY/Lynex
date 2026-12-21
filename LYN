@@ -12750,7 +12750,57 @@ local function showWindow()
     updateServerInfo()
 end
 closeBtn.MouseButton1Click:Connect(hideWindow)
-floatingBtn.MouseButton1Click:Connect(showWindow)
+-- Drag the floating L button with mouse or touch; click (without dragging) to reopen.
+do
+    local floatingDragInput, floatingDragStart, floatingStartPos
+    local floatingDragging = false
+    local floatingMoved = false
+    local FLOAT_DRAG_THRESHOLD = 8
+
+    floatingBtn.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1
+            or input.UserInputType == Enum.UserInputType.Touch then
+            floatingDragInput = input
+            floatingDragStart = input.Position
+            floatingStartPos = floatingBtn.Position
+            floatingDragging = true
+            floatingMoved = false
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if not floatingDragging or not floatingDragInput then return end
+        local isMouseMove = floatingDragInput.UserInputType == Enum.UserInputType.MouseButton1
+            and input.UserInputType == Enum.UserInputType.MouseMovement
+        local isTouchMove = floatingDragInput.UserInputType == Enum.UserInputType.Touch
+            and input == floatingDragInput
+        if not (isMouseMove or isTouchMove) then return end
+
+        local delta = input.Position - floatingDragStart
+        if delta.Magnitude >= FLOAT_DRAG_THRESHOLD then floatingMoved = true end
+        if not floatingMoved then return end
+
+        local vp = getViewport()
+        local size = floatingBtn.AbsoluteSize
+        local x = math.clamp(floatingStartPos.X.Offset + delta.X, 0, math.max(0, vp.X - size.X))
+        local y = math.clamp(floatingStartPos.Y.Scale * vp.Y + floatingStartPos.Y.Offset + delta.Y,
+            0, math.max(0, vp.Y - size.Y))
+        floatingBtn.Position = UDim2.fromOffset(x, y)
+    end)
+
+    UserInputService.InputEnded:Connect(function(input)
+        if not floatingDragging or not floatingDragInput then return end
+        local isMouseEnd = floatingDragInput.UserInputType == Enum.UserInputType.MouseButton1
+            and input.UserInputType == Enum.UserInputType.MouseButton1
+        local isTouchEnd = input == floatingDragInput
+        if not (isMouseEnd or isTouchEnd) then return end
+
+        local wasDragged = floatingMoved
+        floatingDragging = false
+        floatingDragInput, floatingDragStart, floatingStartPos = nil, nil, nil
+        if not wasDragged and floatingBtn.Visible then showWindow() end
+    end)
+end
 settings._toggleMainWindow = function()
     if windowHidden then showWindow() else hideWindow() end
 end
